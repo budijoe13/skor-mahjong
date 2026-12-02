@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bandung Rules</title>
-  	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-L60NDEK4M8"></script>
-	<script>
-  		window.dataLayer = window.dataLayer || [];
-  		function gtag(){dataLayer.push(arguments);}
-  		gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L60NDEK4M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  		gtag('config', 'G-L60NDEK4M8');
-	</script>
+    gtag('config', 'G-L60NDEK4M8');
+  </script>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-rules.png">
   <link rel="manifest" href="/manifest-rules.webmanifest">
-  <link rel="icon" href="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/03-red-dragon.svg" />
+  <link rel="icon" href="/svg/03-red-dragon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
@@ -26,13 +26,14 @@
     :root {
       --bg-outer: #082925;
       --bg-main: #0D3B31;
-      --bg-header: #092D26;
+      --bg-header: rgba(9, 45, 38, 0.90);
       --card-bg: #faf8f3;
       --card-border: #e5dec9;
       --text-primary: #18221d;
       --text-secondary: #4a5951;
       --text-muted: #6e7d75;
       --accent-gold: #CCB47A;
+      --accent-gold-bright: #f59e0b;
       --accent-gold-bg: #fef3c7;
       --accent-gold-text: #92400e;
       --accent-red: #b91c1c;
@@ -48,6 +49,11 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -59,35 +65,75 @@
     }
 
     .page-wrapper {
+      position: relative;
       max-width: 430px;
       margin: 0 auto;
       min-height: 100vh;
       background-color: var(--bg-main);
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
-      padding-bottom: 40px;
+      padding-bottom: 84px;
+      overflow-x: clip;
     }
 
-    /* Sticky Top Header & Nav */
+    /* ==========================================
+       12. PARALLAX WATERMARK AKSARA MAHJONG
+       ========================================== */
+    .parallax-watermarks {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .wm-char {
+      position: absolute;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      color: #ffffff;
+      opacity: 0.036;
+      line-height: 1;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    .wm-1 { top: 6%; left: -12px; font-size: 138px; }
+    .wm-2 { top: 22%; right: -16px; font-size: 126px; }
+    .wm-3 { top: 41%; left: 10px; font-size: 144px; }
+    .wm-4 { top: 58%; right: -10px; font-size: 132px; }
+    .wm-5 { top: 75%; left: -14px; font-size: 140px; }
+    .wm-6 { top: 90%; right: 8px; font-size: 124px; }
+
+    /* ==========================================
+       1. STICKY TOP HEADER & TATA LETAK BRAND
+       ========================================== */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 50;
       background-color: var(--bg-header);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 12px 16px 10px;
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
     }
 
     .header-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: 34px 1fr 34px;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
     }
 
     .header-icon-btn {
-      flex: 0 0 34px;
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -99,7 +145,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
     }
 
     .header-icon-btn:hover,
@@ -109,31 +155,63 @@
       border-color: var(--accent-gold);
     }
 
-    .site-title {
-      flex: 1;
-      font-family: 'Bebas Neue', sans-serif; /* <-- Tambahkan ini */
-      color: #ffffff;
-      font-size: calc(22px + var(--font-delta)); /* <-- Naikkan dari 15px ke 22px */
-      font-weight: 400; /* <-- Ubah dari 800 ke 400 */
-      letter-spacing: 0.06em; /* <-- Sedikit direnggangkan agar rapi */
-      text-align: center;
-      line-height: 1.1;
+    .header-icon-btn:active {
+      transform: scale(0.94);
     }
 
-    /* Collapsible Search Bar */
+    .site-title {
+      font-family: 'Bebas Neue', sans-serif;
+      color: #ffffff;
+      font-size: calc(22px + var(--font-delta));
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: font-size 0.18s ease;
+    }
+
+    /* ==========================================
+       2. COLLAPSIBLE LIVE SEARCH DRAWER
+       ========================================== */
+    .search-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-6px);
+      margin-bottom: 0;
+      pointer-events: none;
+      transition:
+        max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-bottom 0.28s ease;
+    }
+
+    .search-drawer.open {
+      max-height: 88px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-bottom: 8px;
+      pointer-events: auto;
+    }
+
     .search-bar-wrap {
-      display: none;
+      display: flex;
       align-items: center;
       gap: 8px;
       background-color: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(204, 180, 122, 0.55);
       border-radius: 10px;
       padding: 6px 10px;
-      margin-bottom: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search-bar-wrap.open {
-      display: flex;
+    .search-bar-wrap:focus-within {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(204, 180, 122, 0.22);
     }
 
     .search-bar-wrap i {
@@ -163,6 +241,15 @@
       font-size: 14px;
       padding: 2px 4px;
       display: none;
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+
+    .search-clear-btn:hover {
+      color: #ffffff;
+    }
+
+    .search-clear-btn:active {
+      transform: scale(0.9);
     }
 
     .search-clear-btn.visible {
@@ -172,16 +259,20 @@
     }
 
     .search-status {
-      display: none;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
       font-size: 11.5px;
       color: #C9BA77;
-      margin-bottom: 10px;
       text-align: center;
       font-weight: 600;
+      transition: max-height 0.22s ease, opacity 0.22s ease, margin-top 0.22s ease;
     }
 
     .search-status.visible {
-      display: block;
+      max-height: 26px;
+      opacity: 1;
+      margin-top: 6px;
     }
 
     mark.search-hl {
@@ -191,7 +282,9 @@
       border-radius: 3px;
     }
 
-    /* Nav Pills */
+    /* ==========================================
+       3. NAV PILLS WITH AUTO-SYNC SCROLL-SPY
+       ========================================== */
     .nav-pills {
       display: flex;
       gap: 6px;
@@ -199,6 +292,7 @@
       padding-bottom: 4px;
       scrollbar-width: none;
       scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
 
     .nav-pills::-webkit-scrollbar {
@@ -216,11 +310,14 @@
       letter-spacing: 0.03em;
       padding: 6px 10px;
       border-radius: 999px;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.96);
     }
 
     .nav-pill:hover,
-    .nav-pill:active,
     .nav-pill.active {
       background-color: var(--accent-gold);
       color: #142218;
@@ -229,6 +326,8 @@
 
     /* Content Container */
     .container {
+      position: relative;
+      z-index: 1;
       padding: 14px 16px;
     }
 
@@ -243,11 +342,12 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     /* Section Header */
     .section-block {
-      scroll-margin-top: 108px;
+      scroll-margin-top: 112px;
       margin-bottom: 24px;
     }
 
@@ -262,28 +362,104 @@
       border-radius: 6px;
       margin-bottom: 10px;
       text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
 
-    /* Rule Card */
+    /* ==========================================
+       4. RULE CARD (SCROLL REVEAL & HOVER)
+       ========================================== */
     .rule-card {
+      position: relative;
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 13px 14px;
       margin-bottom: 10px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s ease,
+        border-color 0.24s ease;
+    }
+
+    .rule-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rule-card.revealed:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+      border-color: rgba(204, 180, 122, 0.85);
+    }
+
+    .rule-card.revealed:active {
+      transform: translateY(0) scale(0.995);
+    }
+
+    /* ==========================================
+       10. CRIMSON BORDER PULSE (SANKSI & PENALTI)
+       ========================================== */
+    .rule-card.penalty-card {
+      border-color: rgba(185, 28, 28, 0.32);
+    }
+
+    @keyframes crimsonShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-4px); }
+      36% { transform: translateX(4px); }
+      54% { transform: translateX(-3px); }
+      72% { transform: translateX(2px); }
+      88% { transform: translateX(-1px); }
+    }
+
+    @keyframes crimsonBorderPulse {
+      0% {
+        border-color: #b91c1c;
+        box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.55), 0 4px 12px rgba(185, 28, 28, 0.22);
+      }
+      50% {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.18), 0 6px 16px rgba(185, 28, 28, 0.32);
+      }
+      100% {
+        border-color: rgba(185, 28, 28, 0.45);
+        box-shadow: 0 2px 8px rgba(185, 28, 28, 0.16);
+      }
+    }
+
+    .rule-card.penalty-card.penalty-alert {
+      animation:
+        crimsonShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.12s both,
+        crimsonBorderPulse 1.35s ease-out 0.12s both;
     }
 
     .rule-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 6px;
     }
 
     .rule-title-group {
       flex: 1;
+      min-width: 0;
+    }
+
+    .rule-num-tag {
+      display: inline-block;
+      font-size: calc(10px + var(--font-delta));
+      font-weight: 800;
+      color: var(--text-muted);
+      background-color: rgba(13, 59, 49, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     .rule-name {
@@ -308,6 +484,56 @@
       letter-spacing: 0.04em;
     }
 
+    .rule-right-controls {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================
+       11. TOMBOL SALIN ATURAN (MORPHING CHECKMARK)
+       ========================================== */
+    .copy-rule-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(13, 59, 49, 0.15);
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #5b6b63;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .copy-rule-btn:hover {
+      background-color: #f3efe4;
+      color: #0D3B31;
+      border-color: var(--accent-gold);
+    }
+
+    .copy-rule-btn:active {
+      transform: scale(0.88);
+    }
+
+    .copy-rule-btn i {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+    }
+
+    .copy-rule-btn.copied {
+      background-color: #142218;
+      border-color: var(--accent-gold);
+      color: #facc15;
+      transform: scale(1.08);
+    }
+
+    .copy-rule-btn.copied i {
+      transform: rotate(360deg) scale(1.15);
+    }
+
     /* Single Point Badge */
     .point-badge {
       flex-shrink: 0;
@@ -329,11 +555,14 @@
       color: #374151;
     }
 
-    /* Dual Points (Ada Kim / Bo Kim) */
+    /* ==========================================
+       8. DUAL POINTS & FLIP/HIGHLIGHT GLOBAL
+       ========================================== */
     .dual-points {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+      perspective: 600px;
     }
 
     .kim-box {
@@ -341,6 +570,12 @@
       padding: 4px 8px;
       text-align: center;
       min-width: 56px;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        opacity 0.25s ease,
+        border-color 0.25s ease;
     }
 
     .kim-box.ada {
@@ -351,6 +586,25 @@
     .kim-box.bo {
       background-color: var(--accent-jade-bg);
       border: 1px solid #6ee7b7;
+    }
+
+    @keyframes kimBoxFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(180deg) scale(1.08); }
+      100% { transform: rotateY(360deg) scale(1.05); }
+    }
+
+    .kim-box.kim-focus {
+      animation: kimBoxFlip 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 4px 12px rgba(245, 158, 11, 0.35);
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .kim-box.kim-dim {
+      opacity: 0.42;
+      transform: scale(0.95);
     }
 
     .kim-label {
@@ -397,31 +651,107 @@
       color: #991b1b;
     }
 
-    /* SVG Mahjong Tiles Container (Rata Kiri / Align Left) */
+    /* ==========================================
+       5. KOMPAS ANGIN MEJA & KURSI INTERAKTIF
+       ========================================== */
+    .wind-compass-bar {
+      margin-top: 9px;
+      padding: 7px 10px;
+      background-color: rgba(13, 59, 49, 0.07);
+      border: 1px solid rgba(13, 59, 49, 0.16);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wind-compass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #0D3B31;
+      color: #faf8f3;
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      font-family: inherit;
+      font-size: calc(11px + var(--font-delta));
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wind-compass-btn:hover {
+      background-color: #134e3e;
+      box-shadow: 0 2px 8px rgba(13, 59, 49, 0.25);
+    }
+
+    .wind-compass-btn:active {
+      transform: scale(0.95);
+    }
+
+    .compass-dial {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #184e41 0%, #082925 100%);
+      border: 1.5px solid var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      color: #facc15;
+      flex-shrink: 0;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wind-compass-status {
+      font-size: calc(11.5px + var(--font-delta));
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .wind-compass-status strong {
+      font-weight: 800;
+      color: #0f5132;
+    }
+
+    /* ==========================================
+       5 & 14. MAHJONG TILES, HOVER & FLIP/ZOOM
+       ========================================== */
     .tile-hand {
       margin-top: 10px;
       background-color: #164938;
       border: 1px solid #0d3326;
       border-radius: 8px;
-      padding: 7px 8px 9px;
+      padding: 8px 8px 10px;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
       justify-content: flex-start;
-      gap: 1.5px;
+      gap: 2px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      perspective: 600px;
     }
 
     .tile-hand::-webkit-scrollbar {
       display: none;
     }
 
-    /* Frame Putih Kartu Mahjong */
     .mahjong-tile {
-      flex: 0 0 20px;
-      width: 20px;
-      height: 28px;
+      flex: 0 0 21px;
+      width: 21px;
+      height: 29px;
       background: linear-gradient(180deg, #ffffff 0%, #f7f5ef 100%);
       border: 1px solid #d6d0c2;
       border-radius: 3.5px;
@@ -430,6 +760,15 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 0 #9a74b0, 0 2.5px 3px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mahjong-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 #9a74b0, 0 5px 7px rgba(0, 0, 0, 0.4);
     }
 
     .mahjong-tile img {
@@ -437,39 +776,107 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      pointer-events: none;
     }
 
-    /* Bagian Belakang Tile (Tertutup - Kode: x) */
     .mahjong-tile.back {
       background: #CCABDE;
       border: 1px solid #b892ce;
       box-shadow: 0 2px 0 #9a74b0, 0 2.5px 3px rgba(0, 0, 0, 0.32);
     }
 
+    /* Highlight dari Kompas Angin/Bunga */
+    .mahjong-tile.wind-highlighted {
+      transform: translateY(-3px) scale(1.1);
+      border: 1.5px solid #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65), 0 4px 8px rgba(0, 0, 0, 0.45);
+      z-index: 3;
+    }
+
+    /* Interactive Tile Flip & Zoom saat Diklik */
+    @keyframes tileFlipZoom {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.26) translateY(-3px); }
+      100% { transform: rotateY(360deg) scale(1.18) translateY(-2px); }
+    }
+
+    .mahjong-tile.tile-flipped {
+      animation: tileFlipZoom 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.65), 0 6px 12px rgba(0, 0, 0, 0.5);
+      z-index: 5;
+    }
+
     .tile-spacer {
-      flex: 0 0 3px;
-      width: 3px;
+      flex: 0 0 4px;
+      width: 4px;
       height: 1px;
+    }
+
+    /* Floating Tile Tooltip (Anti-Clip di luar overflow-x) */
+    .floating-tile-tooltip {
+      position: fixed;
+      z-index: 95;
+      background: linear-gradient(135deg, #142218 0%, #092D26 100%);
+      color: #fef3c7;
+      border: 1px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 4px) scale(0.92);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .floating-tile-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .floating-tile-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--accent-gold) transparent transparent transparent;
     }
 
     /* Empty Search State */
     .no-results-box {
-      display: none;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 16px;
+      margin-bottom: 0;
       background-color: rgba(255, 255, 255, 0.08);
       border: 1px dashed rgba(204, 180, 122, 0.5);
       border-radius: 12px;
-      padding: 24px 16px;
       text-align: center;
       color: #e5e7eb;
       font-size: calc(13px + var(--font-delta));
-      margin-bottom: 20px;
+      transform: translateY(-6px);
+      transition: opacity 0.25s ease, max-height 0.3s ease, padding 0.25s ease, margin-bottom 0.25s ease, transform 0.25s ease;
     }
 
     .no-results-box.visible {
-      display: block;
+      opacity: 1;
+      max-height: 120px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
+      transform: translateY(0);
     }
 
-    /* Bottom Action Buttons */
+    /* ==========================================
+       7. BOTTOM ACTION BUTTONS & TACTILE FEEDBACK
+       ========================================== */
     .actions-section {
       margin-top: 28px;
       display: flex;
@@ -491,7 +898,11 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .action-btn:hover {
+      opacity: 0.94;
     }
 
     .action-btn:active {
@@ -534,20 +945,265 @@
       line-height: 1.7;
     }
 
-    /* Modal Backdrop (Shared for QRIS & Font Settings) */
+    /* ==========================================
+       8 & 13. FLOATING CONTROLS (JOKER TOGGLE & QUICK-JUMP)
+       ========================================== */
+    .floating-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .kim-floating-toggle {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(9, 45, 38, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .kim-toggle-opt {
+      border: none;
+      background: transparent;
+      color: #d1fae5;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .kim-toggle-opt:active {
+      transform: scale(0.95);
+    }
+
+    .kim-toggle-opt.active {
+      background-color: var(--accent-gold);
+      color: #142218;
+    }
+
+    .quick-jump-fab {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      background: linear-gradient(135deg, #134e3e 0%, #082925 100%);
+      color: #fef3c7;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .quick-jump-fab:hover {
+      transform: scale(1.06);
+    }
+
+    .quick-jump-fab:active {
+      transform: scale(0.93);
+    }
+
+    /* Quick-Jump Drawer Overlay & Staggered Grid */
+    .quick-jump-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 20, 17, 0.74);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 90;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .quick-jump-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .quick-jump-sheet {
+      width: 100%;
+      max-width: 430px;
+      background-color: #0b332a;
+      border-top: 2px solid var(--accent-gold);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(28px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quick-jump-backdrop.open .quick-jump-sheet {
+      transform: translateY(0);
+    }
+
+    .qj-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .qj-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .qj-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .qj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .qj-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-decoration: none;
+      background-color: #faf8f3;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: #18221d;
+      font-size: 11.5px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition:
+        opacity 0.28s ease,
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.15s ease;
+    }
+
+    .quick-jump-backdrop.open .qj-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .qj-item:hover {
+      background-color: #fef3c7;
+      border-color: var(--accent-gold);
+    }
+
+    .qj-item:active {
+      transform: scale(0.97);
+    }
+
+    .qj-count {
+      font-size: 10px;
+      font-weight: 800;
+      background-color: #0D3B31;
+      color: #CCB47A;
+      padding: 2px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================
+       11. TOAST NOTIFICATION
+       ========================================== */
+    .copy-toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      background-color: #142218;
+      color: #fef3c7;
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast i {
+      color: #facc15;
+    }
+
+    /* ==========================================
+       6. MODAL BACKDROP & POP-IN ANIMATION
+       ========================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
-      display: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
 
     .modal-backdrop.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .modal-card {
@@ -558,6 +1214,14 @@
       padding: 20px;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transform: scale(0.9) translateY(10px);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
     }
 
     .modal-title {
@@ -621,6 +1285,10 @@
       color: #142218;
     }
 
+    .font-ctrl-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
     .font-ctrl-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
@@ -661,11 +1329,26 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .modal-close:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
 <body id="top">
   <div class="page-wrapper">
+    <!-- 12. PARALLAX WATERMARK AKSARA MAHJONG -->
+    <div class="parallax-watermarks" aria-hidden="true">
+      <span class="wm-char wm-1" data-speed="0.08">東</span>
+      <span class="wm-char wm-2" data-speed="-0.06">南</span>
+      <span class="wm-char wm-3" data-speed="0.11">西</span>
+      <span class="wm-char wm-4" data-speed="-0.09">北</span>
+      <span class="wm-char wm-5" data-speed="0.07">中</span>
+      <span class="wm-char wm-6" data-speed="-0.08">發</span>
+    </div>
+
     <!-- HEADER & NAVIGATION -->
     <header class="top-header" id="topHeader">
       <div class="header-bar">
@@ -680,22 +1363,23 @@
         </button>
       </div>
 
-      <!-- Search Input Drawer -->
-      <div class="search-bar-wrap" id="searchBarWrap">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Cari istilah, poin, atau penjelasan..."
-          autocomplete="off"
-        />
-        <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Hapus pencarian">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      <!-- Collapsible Search Input Drawer -->
+      <div class="search-drawer" id="searchDrawer">
+        <div class="search-bar-wrap" id="searchBarWrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari istilah, poin, atau penjelasan..."
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Hapus pencarian">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="search-status" id="searchStatus"></div>
       </div>
-
-      <div class="search-status" id="searchStatus"></div>
 
       <nav class="nav-pills" id="navPills" aria-label="Kategori Aturan">
         <a class="nav-pill active" href="#cara-menang">CARA MENANG</a>
@@ -930,7 +1614,7 @@
       <section id="bunga" class="section-block">
         <div class="section-title">BUNGA</div>
 
-        <div class="rule-card">
+        <div class="rule-card" data-compass="flower">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Bunga Merah</div>
@@ -943,7 +1627,7 @@
           <div class="tile-hand" data-tiles="1rf_2rf_3rf_4rf"></div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card" data-compass="flower">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Bunga Hitam</div>
@@ -1095,7 +1779,7 @@
           <div class="tile-hand" data-tiles="rrr_ggg_www_1m2m3m_7s7s"></div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card" data-compass="seat">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Angin</div>
@@ -1105,6 +1789,7 @@
             <div class="point-badge">1</div>
           </div>
           <p class="rule-desc">Tris/pung Kartu Angin yang sesuai dengan Angin Duduk atau sesuai dengan Angin Meja.</p>
+          <div class="tile-hand" data-tiles="E_S_W_N"></div>
         </div>
 
         <div class="rule-card">
@@ -1531,7 +2216,7 @@
       <section id="penalti" class="section-block">
         <div class="section-title">PENALTI</div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Ta Cung</div>
@@ -1542,7 +2227,7 @@
           <div class="penalty-effect">Denda (bayar) 2x dari total poin pemenang.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Kartu Lebih atau Kurang</div>
@@ -1552,7 +2237,7 @@
           <div class="penalty-effect">Liu Fit. 流罚 — Hanya boleh liu dan langsung buang sampai akhir ronde, tidak boleh hu, tidak boleh makan.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Salah Cia atau Pung</div>
@@ -1562,7 +2247,7 @@
           <div class="penalty-effect">Liu Fit. 流罚 — Hanya boleh liu dan langsung buang sampai akhir ronde, tidak boleh hu, tidak boleh makan.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Cia atau Pung Pakai Kim</div>
@@ -1572,7 +2257,7 @@
           <div class="penalty-effect">Liu Fit. 流罚 — Hanya boleh liu dan langsung buang sampai akhir ronde, tidak boleh hu, tidak boleh makan.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Sudah Makan 3 kali Pair yang Sama</div>
@@ -1582,7 +2267,7 @@
           <div class="penalty-effect">Pemain yang buang bayar semua.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Sudah Pung Dua dari Tiga Naga</div>
@@ -1592,7 +2277,7 @@
           <div class="penalty-effect">Pemain yang buang bayar semua.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Hu Kurang dari 5 Poin</div>
@@ -1602,7 +2287,7 @@
           <div class="penalty-effect">Denda bayar 10 poin kepada tiap pemain, yang Ta Cung dibayar 20. Jika mengumumkan Hu kurang setelah liu sendiri, pemain lain semua dibayar masing-masing 20.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Angin Sesuai Ronde atau Duduk Dijadikan Kaki (Ciok)</div>
@@ -1612,7 +2297,7 @@
           <div class="penalty-effect">Ping Hu tidak dihitung, NOL.</div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card penalty-card">
           <div class="rule-top">
             <div class="rule-title-group">
               <div class="rule-name">Cung/ Fat/ Pai Dijadikan Kaki Pada Saat Buat Kartu Ping Hu</div>
@@ -1689,7 +2374,7 @@
           <div class="tile-hand" data-tiles="www"></div>
         </div>
 
-        <div class="rule-card">
+        <div class="rule-card" data-compass="prevalent">
           <div class="rule-top"><div class="rule-title-group"><div class="rule-name">Tung Nan Si Pei</div></div></div>
           <p class="rule-desc">Tung 東 = Timur<br />Nan 南 = Selatan<br />Si 西 = Barat<br />Pei 北 = Utara</p>
           <div class="tile-hand" data-tiles="E_S_W_N"></div>
@@ -1782,7 +2467,7 @@
       </section>
 
       <!-- BOTTOM ACTION BUTTONS (PDF, APLIKASI SKOR, QRIS) -->
-      <section id="unduh-pdf" class="actions-section" aria-label="Unduhan dan Aplikasi">
+      <section id="unduh-pdf" class="actions-section section-block" aria-label="Unduhan dan Aplikasi">
         <a class="action-btn btn-pdf" href="docs/YDSP (rev5) INDO.pdf" download>
           UNDUH PDF SIAP CETAK
         </a>
@@ -1821,6 +2506,41 @@
         <div>All Rights Reserved</div>
       </footer>
     </main>
+  </div>
+
+  <!-- 8 & 13. FLOATING DOCK: JOKER FLIP/HIGHLIGHT TOGGLE & QUICK-JUMP MENU -->
+  <div class="floating-dock" aria-label="Kontrol Cepat">
+    <div class="kim-floating-toggle" role="group" aria-label="Filter Sorotan Poin Joker">
+      <button type="button" class="kim-toggle-opt active" data-kim-mode="all">Semua</button>
+      <button type="button" class="kim-toggle-opt" data-kim-mode="ada">Dengan Joker</button>
+      <button type="button" class="kim-toggle-opt" data-kim-mode="bo">Tanpa Joker</button>
+    </div>
+
+    <button type="button" class="quick-jump-fab" id="openQuickJumpBtn" aria-label="Daftar Isi Cepat" title="Lompat ke Kategori">
+      <i class="fa-solid fa-list-ul"></i>
+    </button>
+  </div>
+
+  <!-- 13. QUICK-JUMP CATEGORY DRAWER -->
+  <div class="quick-jump-backdrop" id="quickJumpBackdrop" role="dialog" aria-modal="true" aria-labelledby="quickJumpTitle">
+    <div class="quick-jump-sheet">
+      <div class="qj-header">
+        <div class="qj-title" id="quickJumpTitle"><i class="fa-solid fa-compass"></i> Lompat ke Kategori</div>
+        <button type="button" class="qj-close" id="closeQuickJumpBtn" aria-label="Tutup daftar kategori">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="qj-grid" id="quickJumpGrid"></div>
+    </div>
+  </div>
+
+  <!-- 14. FLOATING TILE TOOLTIP -->
+  <div class="floating-tile-tooltip" id="tileTooltip" role="status" aria-live="polite"></div>
+
+  <!-- 11. COPY TOAST NOTIFICATION -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="copyToastText">Aturan disalin ke clipboard</span>
   </div>
 
   <!-- MODAL PENGATURAN UKURAN HURUF -->
@@ -1874,9 +2594,9 @@
 
   <script>
     // ==========================================
-    // 1. RENDER SVG MAHJONG TILES WITH WHITE FRAME
+    // 1. RENDER SVG MAHJONG TILES + NAMA YDSP (POIN 5 & 14)
     // ==========================================
-    const SVG_MASTER = "https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/";
+    const SVG_MASTER = "/";
 
     const TILE_SVG_MAP = {
       '1m': 'svg/08-characters-1.svg',
@@ -1931,6 +2651,24 @@
       'k': 'svg/44-joker-clown.svg'
     };
 
+    function getYdspTileLabel(token) {
+      if (token === 'x') return 'Kartu Tertutup';
+      if (token === 'k') return 'Kim / Pao (Joker)';
+      if (token === 'r') return 'Cung (Naga Merah)';
+      if (token === 'g') return 'Fat (Naga Hijau)';
+      if (token === 'w') return 'Pai (Naga Putih)';
+      if (token === 'E') return 'Tung (Timur)';
+      if (token === 'S') return 'Nan (Selatan)';
+      if (token === 'W') return 'Si (Barat)';
+      if (token === 'N') return 'Pei (Utara)';
+      if (token.endsWith('rf')) return `${token[0]} Bunga Merah`;
+      if (token.endsWith('bf')) return `${token[0]} Bunga Hitam`;
+      if (token.endsWith('m')) return `${token[0]} Ban (Wan)`;
+      if (token.endsWith('s')) return `${token[0]} Sok`;
+      if (token.endsWith('t')) return `${token[0]} Tong`;
+      return token;
+    }
+
     function renderMahjongTiles() {
       const tokenPattern = /([1-4]+)(rf|bf)|([1-9]+)([stm])|([rgwESWNkx])|([_\s]+)/g;
       const containers = document.querySelectorAll('.tile-hand[data-tiles]');
@@ -1961,18 +2699,27 @@
     }
 
     function appendTile(container, token) {
+      const ydspName = getYdspTileLabel(token);
+
       if (token === 'x') {
         const tileBack = document.createElement('div');
         tileBack.className = 'mahjong-tile back';
-        tileBack.title = 'Tertutup';
+        tileBack.dataset.token = token;
+        tileBack.dataset.tileToken = token;
+        tileBack.dataset.tileLabel = ydspName;
+        tileBack.title = ydspName;
         container.appendChild(tileBack);
       } else if (TILE_SVG_MAP[token]) {
         const tileFrame = document.createElement('div');
         tileFrame.className = 'mahjong-tile';
+        tileFrame.dataset.token = token;
+        tileFrame.dataset.tileToken = token;
+        tileFrame.dataset.tileLabel = ydspName;
+        tileFrame.title = ydspName;
 
         const img = document.createElement('img');
         img.src = SVG_MASTER + TILE_SVG_MAP[token];
-        img.alt = token;
+        img.alt = ydspName;
         img.loading = 'lazy';
 
         tileFrame.appendChild(img);
@@ -1983,10 +2730,263 @@
     renderMahjongTiles();
 
     // ==========================================
-    // 2. HEADER SEARCH FUNCTIONALITY
+    // 14. INTERACTIVE TILE FLIP & ZOOM + FLOATING TOOLTIP
+    // ==========================================
+    const tileTooltip = document.getElementById('tileTooltip');
+    let activeFlippedTile = null;
+    let tooltipHideTimer = null;
+
+    function positionTileTooltip(tileEl) {
+      if (!tileEl) return;
+      const rect = tileEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const clampedX = Math.max(64, Math.min(window.innerWidth - 64, centerX));
+      tileTooltip.style.left = `${clampedX}px`;
+      tileTooltip.style.top = `${Math.max(58, rect.top - 36)}px`;
+    }
+
+    function dismissTileTooltip() {
+      if (activeFlippedTile) {
+        activeFlippedTile.classList.remove('tile-flipped');
+        activeFlippedTile = null;
+      }
+      tileTooltip.classList.remove('visible');
+      clearTimeout(tooltipHideTimer);
+    }
+
+    document.addEventListener('click', (e) => {
+      const clickedTile = e.target.closest('.mahjong-tile');
+      if (!clickedTile) {
+        dismissTileTooltip();
+        return;
+      }
+
+      e.stopPropagation();
+
+      if (activeFlippedTile && activeFlippedTile !== clickedTile) {
+        activeFlippedTile.classList.remove('tile-flipped');
+      }
+
+      // Reset animasi agar bisa dipicu ulang bila ubin yang sama diklik lagi
+      clickedTile.classList.remove('tile-flipped');
+      void clickedTile.offsetWidth;
+      clickedTile.classList.add('tile-flipped');
+      activeFlippedTile = clickedTile;
+
+      tileTooltip.textContent = clickedTile.dataset.tileLabel || 'Ubin Mahjong';
+      positionTileTooltip(clickedTile);
+      tileTooltip.classList.add('visible');
+
+      clearTimeout(tooltipHideTimer);
+      tooltipHideTimer = setTimeout(() => {
+        dismissTileTooltip();
+      }, 2400);
+    });
+
+    window.addEventListener('scroll', () => {
+      if (activeFlippedTile && tileTooltip.classList.contains('visible')) {
+        positionTileTooltip(activeFlippedTile);
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // 5. KOMPAS ANGIN MEJA & KURSI INTERAKTIF (#22, #23, #31)
+    // ==========================================
+    const WIND_STATES = [
+      { code: 'E', cn: '東', name: 'Timur (Tung)', num: '1' },
+      { code: 'S', cn: '南', name: 'Selatan (Nan)', num: '2' },
+      { code: 'W', cn: '西', name: 'Barat (Si)', num: '3' },
+      { code: 'N', cn: '北', name: 'Utara (Pei)', num: '4' }
+    ];
+
+    function initWindCompasses() {
+      const compassCards = document.querySelectorAll('.rule-card[data-compass]');
+
+      compassCards.forEach((card) => {
+        const mode = card.getAttribute('data-compass');
+        let idx = 0;
+        let rotation = 0;
+
+        const bar = document.createElement('div');
+        bar.className = 'wind-compass-bar';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wind-compass-btn';
+        btn.innerHTML = `<span class="compass-dial">東</span><span>Putar Kompas</span>`;
+
+        const status = document.createElement('div');
+        status.className = 'wind-compass-status';
+
+        const dialEl = btn.querySelector('.compass-dial');
+
+        function applyWindState() {
+          const state = WIND_STATES[idx];
+          dialEl.textContent = state.cn;
+          dialEl.style.transform = `rotate(${rotation}deg)`;
+
+          if (mode === 'flower') {
+            status.innerHTML = `Kursi ${state.name} → <strong>Bunga No. ${state.num}</strong>`;
+          } else {
+            const roleLabel = mode === 'prevalent' ? 'Angin Meja' : 'Angin Kursi';
+            status.innerHTML = `${roleLabel}: <strong>${state.cn} ${state.name}</strong>`;
+          }
+
+          const tiles = card.querySelectorAll('.mahjong-tile');
+          tiles.forEach((t) => {
+            const tok = t.dataset.token || '';
+            const isMatch =
+              mode === 'flower'
+                ? tok === `${state.num}rf` || tok === `${state.num}bf`
+                : tok === state.code;
+            t.classList.toggle('wind-highlighted', isMatch);
+          });
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          idx = (idx + 1) % WIND_STATES.length;
+          rotation -= 90;
+          applyWindState();
+        });
+
+        bar.appendChild(btn);
+        bar.appendChild(status);
+
+        const tileHand = card.querySelector('.tile-hand');
+        if (tileHand) {
+          card.insertBefore(bar, tileHand);
+        } else {
+          card.appendChild(bar);
+        }
+
+        applyWindState();
+      });
+    }
+
+    initWindCompasses();
+
+    // ==========================================
+    // 11. NOMOR ATURAN & TOMBOL SALIN DENGAN MORPHING CHECKMARK + TOAST
+    // ==========================================
+    const copyToast = document.getElementById('copyToast');
+    const copyToastText = document.getElementById('copyToastText');
+    let toastTimer = null;
+
+    function showCopyToast(message) {
+      copyToastText.textContent = message;
+      copyToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToast.classList.remove('show');
+      }, 2400);
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(textarea);
+    }
+
+    function initRuleNumbersAndCopyButtons() {
+      const cards = Array.from(document.querySelectorAll('.rule-card'));
+
+      cards.forEach((card, idx) => {
+        const ruleNumber = idx + 1;
+        card.dataset.ruleNumber = String(ruleNumber);
+
+        const ruleNameEl = card.querySelector('.rule-name');
+        const rawRuleName = ruleNameEl ? ruleNameEl.textContent.trim() : `Aturan #${ruleNumber}`;
+
+        if (ruleNameEl) {
+          const numSpan = document.createElement('span');
+          numSpan.className = 'rule-num-tag';
+          numSpan.textContent = `#${ruleNumber}`;
+          ruleNameEl.insertBefore(numSpan, ruleNameEl.firstChild);
+        }
+
+        const ruleTop = card.querySelector('.rule-top');
+        if (!ruleTop) return;
+
+        let rightWrap = ruleTop.querySelector('.rule-right-controls');
+        if (!rightWrap) {
+          rightWrap = document.createElement('div');
+          rightWrap.className = 'rule-right-controls';
+
+          const existingBadge = ruleTop.querySelector('.point-badge, .dual-points');
+          if (existingBadge) {
+            rightWrap.appendChild(existingBadge);
+          }
+          ruleTop.appendChild(rightWrap);
+        }
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-rule-btn';
+        copyBtn.title = `Salin Aturan #${ruleNumber}`;
+        copyBtn.setAttribute('aria-label', `Salin Aturan #${ruleNumber}`);
+        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+
+        let resetIconTimer = null;
+
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+
+          const enText = card.querySelector('.rule-en')?.textContent.trim() || '';
+          const cnText = card.querySelector('.rule-cn')?.textContent.trim() || '';
+          const singlePt = card.querySelector('.point-badge')?.textContent.trim() || '';
+          const adaPt = card.querySelector('.kim-box.ada .kim-val')?.textContent.trim() || '';
+          const boPt = card.querySelector('.kim-box.bo .kim-val')?.textContent.trim() || '';
+          const descs = Array.from(card.querySelectorAll('.rule-desc'))
+            .map((p) => p.textContent.trim())
+            .join(' ');
+          const penalty = card.querySelector('.penalty-effect')?.textContent.trim() || '';
+
+          let ptLine = '';
+          if (singlePt) {
+            ptLine = ` • Poin: ${singlePt} Tay`;
+          } else if (adaPt || boPt) {
+            ptLine = ` • Poin: Ada Kim ${adaPt} / Bo Kim ${boPt} Tay`;
+          }
+
+          const titleLine = `[Aturan YDSP #${ruleNumber}] ${rawRuleName}${enText ? ' ' + enText : ''}${cnText ? ' (' + cnText + ')' : ''}${ptLine}`;
+          const fullCopy = penalty ? `${titleLine}\n${descs}\nSanksi: ${penalty}` : `${titleLine}\n${descs}`;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullCopy).catch(() => fallbackCopyText(fullCopy));
+          } else {
+            fallbackCopyText(fullCopy);
+          }
+
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+          showCopyToast(`Aturan #${ruleNumber} (${rawRuleName}) disalin ke clipboard`);
+
+          clearTimeout(resetIconTimer);
+          resetIconTimer = setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+          }, 1900);
+        });
+
+        rightWrap.appendChild(copyBtn);
+      });
+    }
+
+    initRuleNumbersAndCopyButtons();
+
+    // ==========================================
+    // 2. HEADER LIVE SEARCH FUNCTIONALITY
     // ==========================================
     const toggleSearchBtn = document.getElementById('toggleSearchBtn');
-    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchDrawer = document.getElementById('searchDrawer');
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const searchStatus = document.getElementById('searchStatus');
@@ -1994,7 +2994,6 @@
     const allSections = Array.from(document.querySelectorAll('.section-block'));
     const allCards = Array.from(document.querySelectorAll('.rule-card'));
 
-    // Simpan HTML asli tiap teks agar highlight dapat dibersihkan dengan aman
     const searchableTargets = [];
     allCards.forEach((card) => {
       card.querySelectorAll('.rule-name, .rule-en, .rule-cn, .rule-desc, .penalty-effect').forEach((el) => {
@@ -2045,13 +3044,15 @@
       const query = rawQuery.trim();
       clearSearchBtn.classList.toggle('visible', query.length > 0);
 
-      // Kembalikan teks asli sebelum filter ulang
       searchableTargets.forEach((item) => {
         item.el.innerHTML = item.originalHTML;
       });
 
       if (!query) {
-        allCards.forEach((card) => (card.style.display = ''));
+        allCards.forEach((card) => {
+          card.style.display = '';
+          card.classList.add('revealed');
+        });
         allSections.forEach((sec) => (sec.style.display = ''));
         searchStatus.classList.remove('visible');
         noResultsBox.classList.remove('visible');
@@ -2070,6 +3071,7 @@
 
         if (isMatch) {
           matchCount++;
+          card.classList.add('revealed');
           card.querySelectorAll('.rule-name, .rule-en, .rule-cn, .rule-desc, .penalty-effect').forEach((el) => {
             highlightTextNodes(el, highlightRegex);
           });
@@ -2077,6 +3079,7 @@
       });
 
       allSections.forEach((sec) => {
+        if (sec.id === 'unduh-pdf') return;
         const visibleCard = sec.querySelector('.rule-card:not([style*="display: none"])');
         sec.style.display = visibleCard ? '' : 'none';
       });
@@ -2088,10 +3091,10 @@
     }
 
     toggleSearchBtn.addEventListener('click', () => {
-      const isOpen = searchBarWrap.classList.toggle('open');
+      const isOpen = searchDrawer.classList.toggle('open');
       toggleSearchBtn.classList.toggle('active', isOpen);
       if (isOpen) {
-        searchInput.focus();
+        setTimeout(() => searchInput.focus(), 140);
       } else {
         searchInput.value = '';
         filterRules('');
@@ -2128,7 +3131,6 @@
         pill.classList.toggle('active', isTarget);
 
         if (isTarget) {
-          // Geser nav-pills agar pill aktif selalu terlihat rapi di tengah
           const containerRect = navPillsContainer.getBoundingClientRect();
           const pillRect = pill.getBoundingClientRect();
           const offset =
@@ -2154,7 +3156,6 @@
       const headerOffset = topHeader.offsetHeight + 28;
       let activeSection = visibleSections[0];
 
-      // Jika sudah mentok di paling bawah halaman, aktifkan kategori terakhir
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
         activeSection = visibleSections[visibleSections.length - 1];
       } else {
@@ -2180,7 +3181,7 @@
         clearTimeout(clickScrollTimer);
         clickScrollTimer = setTimeout(() => {
           isClickScrolling = false;
-        }, 700);
+        }, 750);
       });
     });
 
@@ -2188,11 +3189,181 @@
     window.addEventListener('resize', updateActiveNavOnScroll, { passive: true });
 
     // ==========================================
-    // 4. PERSISTENT FONT SIZE SETTINGS (±1px)
+    // 4 & 10. SCROLL REVEAL & CRIMSON PENALTY PULSE (INTERSECTION OBSERVER)
+    // ==========================================
+    if ('IntersectionObserver' in window) {
+      const cardObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const card = entry.target;
+              card.classList.add('revealed');
+
+              if (card.classList.contains('penalty-card')) {
+                card.classList.add('penalty-alert');
+              }
+
+              observer.unobserve(card);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -24px 0px',
+          threshold: 0.08
+        }
+      );
+
+      allCards.forEach((card) => cardObserver.observe(card));
+    } else {
+      allCards.forEach((card) => {
+        card.classList.add('revealed');
+        if (card.classList.contains('penalty-card')) {
+          card.classList.add('penalty-alert');
+        }
+      });
+    }
+
+    // ==========================================
+    // 8. GLOBAL FLIP & HIGHLIGHT "DENGAN JOKER VS TANPA JOKER"
+    // ==========================================
+    const kimToggleButtons = Array.from(document.querySelectorAll('.kim-toggle-opt'));
+    const allAdaBoxes = Array.from(document.querySelectorAll('.kim-box.ada'));
+    const allBoBoxes = Array.from(document.querySelectorAll('.kim-box.bo'));
+    let activeKimMode = 'all';
+
+    function applyGlobalKimHighlight(mode) {
+      activeKimMode = mode;
+
+      kimToggleButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.kimMode === mode);
+      });
+
+      allAdaBoxes.forEach((box) => {
+        box.classList.remove('kim-focus', 'kim-dim');
+        void box.offsetWidth;
+        if (mode === 'ada') {
+          box.classList.add('kim-focus');
+        } else if (mode === 'bo') {
+          box.classList.add('kim-dim');
+        }
+      });
+
+      allBoBoxes.forEach((box) => {
+        box.classList.remove('kim-focus', 'kim-dim');
+        void box.offsetWidth;
+        if (mode === 'bo') {
+          box.classList.add('kim-focus');
+        } else if (mode === 'ada') {
+          box.classList.add('kim-dim');
+        }
+      });
+    }
+
+    kimToggleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyGlobalKimHighlight(btn.dataset.kimMode);
+      });
+    });
+
+    // ==========================================
+    // 12. PARALLAX WATERMARK AKSARA MAHJONG
+    // ==========================================
+    const watermarkChars = Array.from(document.querySelectorAll('.wm-char'));
+    let parallaxTicking = false;
+
+    function updateParallaxWatermarks() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      watermarkChars.forEach((el) => {
+        const speed = parseFloat(el.dataset.speed || '0.08');
+        const offsetY = Math.round(scrollY * speed * 10) / 10;
+        el.style.transform = `translate3d(0, ${-offsetY}px, 0)`;
+      });
+      parallaxTicking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!parallaxTicking) {
+          window.requestAnimationFrame(updateParallaxWatermarks);
+          parallaxTicking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    // ==========================================
+    // 13. FLOATING QUICK-JUMP MENU (STAGGERED GRID DRAWER)
+    // ==========================================
+    const openQuickJumpBtn = document.getElementById('openQuickJumpBtn');
+    const closeQuickJumpBtn = document.getElementById('closeQuickJumpBtn');
+    const quickJumpBackdrop = document.getElementById('quickJumpBackdrop');
+    const quickJumpGrid = document.getElementById('quickJumpGrid');
+
+    function buildQuickJumpItems() {
+      quickJumpGrid.innerHTML = '';
+
+      navPills.forEach((pill, idx) => {
+        const href = pill.getAttribute('href');
+        const secId = href.replace('#', '');
+        const targetSection = document.getElementById(secId);
+        const cardCount = targetSection ? targetSection.querySelectorAll('.rule-card').length : 0;
+
+        const item = document.createElement('a');
+        item.className = 'qj-item';
+        item.href = href;
+        item.style.transitionDelay = `${idx * 32}ms`;
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = pill.textContent.trim();
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'qj-count';
+        countSpan.textContent = cardCount > 0 ? `${cardCount}` : 'PDF';
+
+        item.appendChild(labelSpan);
+        item.appendChild(countSpan);
+
+        item.addEventListener('click', () => {
+          closeQuickJumpDrawer();
+          isClickScrolling = true;
+          activateNavPill(secId);
+          clearTimeout(clickScrollTimer);
+          clickScrollTimer = setTimeout(() => {
+            isClickScrolling = false;
+          }, 750);
+        });
+
+        quickJumpGrid.appendChild(item);
+      });
+    }
+
+    function openQuickJumpDrawer() {
+      buildQuickJumpItems();
+      requestAnimationFrame(() => {
+        quickJumpBackdrop.classList.add('open');
+      });
+    }
+
+    function closeQuickJumpDrawer() {
+      quickJumpBackdrop.classList.remove('open');
+    }
+
+    openQuickJumpBtn.addEventListener('click', openQuickJumpDrawer);
+    closeQuickJumpBtn.addEventListener('click', closeQuickJumpDrawer);
+    quickJumpBackdrop.addEventListener('click', (e) => {
+      if (e.target === quickJumpBackdrop) {
+        closeQuickJumpDrawer();
+      }
+    });
+
+    // ==========================================
+    // 6. PERSISTENT FONT SIZE SETTINGS (±1px) & MODAL POP-IN
     // ==========================================
     const FONT_STORAGE_KEY = 'ydsp_font_delta_px';
-    const MIN_FONT_DELTA = -2; // Minimal 11px pada rule-desc
-    const MAX_FONT_DELTA = 6;  // Maksimal 19px pada rule-desc
+    const MIN_FONT_DELTA = -2;
+    const MAX_FONT_DELTA = 6;
     const BASE_DESC_SIZE = 13;
 
     const openFontModalBtn = document.getElementById('openFontModalBtn');
@@ -2265,7 +3436,7 @@
     loadSavedFontDelta();
 
     // ==========================================
-    // 5. QRIS MODAL HANDLER
+    // 6. QRIS MODAL HANDLER
     // ==========================================
     const openQrisBtn = document.getElementById('openQrisBtn');
     const closeQrisBtn = document.getElementById('closeQrisBtn');
@@ -2282,6 +3453,16 @@
     qrisModal.addEventListener('click', (e) => {
       if (e.target === qrisModal) {
         qrisModal.classList.remove('open');
+      }
+    });
+
+    // Tutup modal/drawer dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        fontModal.classList.remove('open');
+        qrisModal.classList.remove('open');
+        closeQuickJumpDrawer();
+        dismissTileTooltip();
       }
     });
   </script>
