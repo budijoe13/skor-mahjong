@@ -1,26 +1,38 @@
 {
-  "id": "/skor-mahjong/",
+  "id": "/",
   "name": "Skor Mahjong - Sistem Bandung YDSP",
   "short_name": "Skor Mahjong",
   "description": "Aplikasi pencatat skor dan kalkulator tangan Mahjong Sistem Bandung YDSP",
-  "scope": "/skor-mahjong/",
-  "start_url": "/skor-mahjong/",
+  "scope": "/",
+  "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0F3333",
-  "theme_color": "#0A2626",
+  "theme_color": "#082424",
   "icons": [
     {
-      "src": "/skor-mahjong/icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/skor-mahjong/icon-512.png",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
