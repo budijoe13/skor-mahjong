@@ -7,7 +7,7 @@
     <meta name="description" content="Pencatat skor dan kalkulator tay Mahjong Sistem Bandung YDSP untuk smartphone dengan sinkronisasi TV real-time.">
     
     <!-- Home screen & browser icons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/skor-mahjong/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 	<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="shortcut icon" href="/favicon.ico" />
@@ -16,8 +16,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Skor Mahjong">
     <meta name="theme-color" content="#082424">
-    <link rel="canonical" href="https://budijoe13.github.io/skor-mahjong/" />
-    <link rel="manifest" href="/skor-mahjong/manifest.webmanifest">
+    <link rel="canonical" href="https://skormahjong.com" />
+    <link rel="manifest" href="/manifest.webmanifest">
 
 	<!-- Open Graph / WhatsApp Link Preview -->
     <meta property="og:type" content="website">
@@ -4301,8 +4301,8 @@ async function captureFinal() {
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/skor-mahjong/sw.js', {
-            scope: '/skor-mahjong/'
+          navigator.serviceWorker.register('/sw.js', {
+            scope: '/'
           }).catch((err) => console.error('SW gagal terdaftar:', err));
         });
       }
