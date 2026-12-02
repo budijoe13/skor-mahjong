@@ -1,9 +1,9 @@
-const GHPATH = '/skor-mahjong';
+const GHPATH = '';
 const APP_PREFIX = 'skormj_';
-const VERSION = 'version_06';
+const VERSION = 'version_07';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
-const SVG_MASTER = 'https://raw.githubusercontent.com/budijoe/skor-mahjong/main';
+const SVG_MASTER = 'https://raw.githubusercontent.com/budijoe13/skor-mahjong/main';
 
 // Aset lokal utama
 const LOCAL_URLS = [
@@ -12,7 +12,7 @@ const LOCAL_URLS = [
   `${GHPATH}/manifest.webmanifest`,
   `${GHPATH}/icon-192.png`,
   `${GHPATH}/icon-512.png`,
-  `${GHPATH}/apple-touch-icon.png`
+  `${GHPATH}/apple-touch-icon.png`,
   `${GHPATH}/icon-192-rules.png`,
   `${GHPATH}/icon-512-rules.png`,
   `${GHPATH}/apple-touch-icon-rules.png`
