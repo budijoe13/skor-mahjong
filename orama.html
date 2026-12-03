@@ -1,0 +1,3972 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peraturan Poin 108 - PB Orama</title>
+  <meta name="description" content="Panduan lengkap sistem perhitungan Peraturan Poin 108 PB Orama — Majiang Sport Indonesia." />
+
+  <!-- Open Graph untuk WhatsApp, Facebook, Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PB Orama" />
+  <meta property="og:title" content="Peraturan Poin 108 - PB Orama" />
+  <meta property="og:description" content="Panduan lengkap sistem perhitungan Peraturan Poin 108 PB Orama — Majiang Sport Indonesia." />
+  <meta property="og:url" content="https://domain-anda.com/orama" />
+  <meta property="og:image" content="https://domain-anda.com/icon-512-orama.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L60NDEK4M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-L60NDEK4M8');
+  </script>
+  <meta name="theme-color" content="#360E06" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ORAMA 108" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-orama.png" />
+  <link rel="manifest" href="/manifest-orama.webmanifest">
+  <link rel="icon" href="./logo-orama.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-outer: #1A0501;
+      --bg-main: #360E06;
+      --bg-header: #240803;
+      --card-bg: #faf8f3;
+      --card-border: #e5dec9;
+      --text-primary: #22120f;
+      --text-secondary: #543f3b;
+      --text-muted: #7a6460;
+      --accent-gold: #CCB47A;
+      --accent-gold-bg: #fef3c7;
+      --accent-gold-text: #92400e;
+      --accent-red: #b91c1c;
+      --accent-red-bg: #fee2e2;
+      --accent-theme: #360E06;
+      --accent-theme-bg: #f6eae7;
+      --pill-bg: rgba(255, 255, 255, 0.1);
+      --pill-hover: rgba(255, 255, 255, 0.22);
+      --font-delta: 0px;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================
+       2. SPLASH SCREEN PEMBUKA (0.8s CURTAIN LIFT)
+       ========================================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #3b0f06 0%, #160401 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.55s ease, visibility 0.65s;
+    }
+
+    .splash-screen.lift-up {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashPop 0.5s var(--ease-spring) both;
+    }
+
+    .splash-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: var(--accent-gold);
+      border-right-color: rgba(204, 180, 122, 0.45);
+      box-shadow: 0 0 24px rgba(204, 180, 122, 0.35);
+      animation: splashSpin 1.1s linear infinite;
+    }
+
+    .splash-ring-inner {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(204, 180, 122, 0.55);
+    }
+
+    .splash-logo {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent-gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .splash-title {
+      font-family: 'Bebas Neue', sans-serif;
+      color: #ffffff;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      text-align: center;
+      line-height: 1.1;
+      animation: splashTextIn 0.45s var(--ease-out-expo) 0.1s both;
+    }
+
+    .splash-sub {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      animation: splashTextIn 0.45s var(--ease-out-expo) 0.18s both;
+    }
+
+    @keyframes splashSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes splashTextIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       MAIN WRAPPER & 8. PARALLAX WATERMARK
+       ========================================== */
+    .page-wrapper {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      padding-bottom: 78px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .parallax-watermark-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wm-char {
+      position: absolute;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 165px;
+      line-height: 1;
+      color: var(--accent-gold);
+      opacity: 0.036;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .wm-char:nth-child(1) { top: 140px; right: -24px; }
+    .wm-char:nth-child(2) { top: 920px; left: -26px; }
+    .wm-char:nth-child(3) { top: 1850px; right: -20px; }
+    .wm-char:nth-child(4) { top: 2800px; left: -22px; }
+    .wm-char:nth-child(5) { top: 3750px; right: -24px; }
+    .wm-char:nth-child(6) { top: 4700px; left: -20px; }
+
+    /* Sticky Top Header & Nav */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(36, 8, 3, 0.95);
+      border-bottom: 1px solid rgba(204, 180, 122, 0.22);
+      padding: 12px 16px 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .top-header.scrolled {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: rgba(204, 180, 122, 0.12);
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #92400e, #CCB47A, #fde68a);
+      transition: width 0.12s ease-out;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .header-icon-btn {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #f3f4f6;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .header-icon-btn:hover,
+    .header-icon-btn.active {
+      background-color: var(--accent-gold);
+      color: #240803;
+      border-color: var(--accent-gold);
+    }
+
+    .header-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Centered Logo + Two-Line Left-Aligned Title */
+    .header-brand {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .header-logo {
+      height: calc(40px + (var(--font-delta) * 2));
+      width: calc(40px + (var(--font-delta) * 2));
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(204, 180, 122, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    .header-brand:hover .header-logo {
+      transform: rotate(-6deg) scale(1.06);
+    }
+
+    .site-title {
+      font-family: 'Bebas Neue', sans-serif;
+      color: #ffffff;
+      font-size: calc(19px + var(--font-delta));
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-align: left;
+      line-height: 1.05;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-title span {
+      display: block;
+    }
+
+    /* Collapsible Search Bar */
+    .search-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(204, 180, 122, 0.55);
+      border-radius: 10px;
+      padding: 0 10px;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition:
+        max-height 0.3s var(--ease-out-expo),
+        opacity 0.25s ease,
+        margin-bottom 0.3s var(--ease-out-expo),
+        padding 0.3s var(--ease-out-expo),
+        transform 0.3s var(--ease-out-expo);
+    }
+
+    .search-bar-wrap.open {
+      max-height: 46px;
+      opacity: 1;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .search-bar-wrap i {
+      color: var(--accent-gold);
+      font-size: 13px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .search-clear-btn {
+      background: none;
+      border: none;
+      color: #d1d5db;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-status {
+      display: none;
+      font-size: 11.5px;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .search-status.visible {
+      display: block;
+    }
+
+    mark.search-hl {
+      background-color: #fde047;
+      color: #240803;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Nav Pills */
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: #f3f4f6;
+      background-color: var(--pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: calc(11px + var(--font-delta));
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition:
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.2s var(--ease-spring),
+        box-shadow 0.22s ease;
+    }
+
+    .nav-pill:hover {
+      background-color: var(--pill-hover);
+      border-color: rgba(204, 180, 122, 0.45);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.94);
+    }
+
+    .nav-pill.active {
+      background-color: var(--accent-gold);
+      color: #240803;
+      border-color: var(--accent-gold);
+      box-shadow: 0 2px 10px rgba(204, 180, 122, 0.38);
+    }
+
+    /* Content Container */
+    .container {
+      padding: 14px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .subtitle-banner {
+      background: linear-gradient(135deg, #471308 0%, #220702 100%);
+      border: 1px solid rgba(204, 180, 122, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      color: var(--accent-gold);
+      font-size: calc(12px + var(--font-delta));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subtitle-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(204, 180, 122, 0.16), transparent);
+      animation: bannerShimmer 4.5s infinite ease-in-out;
+    }
+
+    @keyframes bannerShimmer {
+      0%, 55% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Section Header */
+    .section-block {
+      scroll-margin-top: 126px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      display: inline-block;
+      background-color: var(--accent-gold);
+      color: #240803;
+      font-size: calc(12px + var(--font-delta));
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-title.pulse-highlight {
+      animation: sectionTitlePulse 0.85s var(--ease-out-expo);
+    }
+
+    @keyframes sectionTitlePulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(204, 180, 122, 0.75); }
+      35% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(204, 180, 122, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(204, 180, 122, 0); }
+    }
+
+    /* Rule Card + Stagger Entrance */
+    .rule-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      position: relative;
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.52s var(--ease-out-expo) calc(var(--stagger-i, 0) * 75ms),
+        transform 0.56s var(--ease-out-expo) calc(var(--stagger-i, 0) * 75ms),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .rule-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .rule-card.is-visible:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      transform: translateY(-2px);
+      transition-delay: 0ms;
+    }
+
+    /* ==========================================
+       6. CRIMSON BORDER PULSE FOR PENALTY CARDS
+       ========================================== */
+    #sanksi-dan-penalti .rule-card {
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+
+    #sanksi-dan-penalti .rule-card.is-visible {
+      animation:
+        crimsonShake 0.48s ease-in-out calc(var(--stagger-i, 0) * 75ms + 180ms) 1,
+        crimsonBorderPulse 2.4s ease-in-out calc(var(--stagger-i, 0) * 75ms + 250ms) 2;
+    }
+
+    #sanksi-dan-penalti .rule-card.is-visible:hover {
+      border-color: var(--accent-red);
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.28);
+    }
+
+    @keyframes crimsonShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3.5px); }
+      40% { transform: translateX(3.5px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+
+    @keyframes crimsonBorderPulse {
+      0%, 100% {
+        border-color: rgba(185, 28, 28, 0.35);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      }
+      50% {
+        border-color: #b91c1c;
+        box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2), 0 4px 14px rgba(185, 28, 28, 0.25);
+      }
+    }
+
+    .rule-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    /* Sequence Number Badge on Left */
+    .rule-num {
+      flex-shrink: 0;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background-color: var(--accent-gold);
+      color: #240803;
+      font-size: calc(13px + var(--font-delta));
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .rule-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rule-name {
+      font-size: calc(15px + var(--font-delta));
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    
+    .rule-namered {
+      font-size: calc(15px + var(--font-delta));
+      font-weight: 800;
+      color: var(--accent-red);
+    }
+
+    .rule-en {
+      font-size: calc(12px + var(--font-delta));
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .rule-cn {
+      font-family: 'Noto Serif SC', serif;
+      font-size: calc(16px + var(--font-delta));
+      font-weight: 700;
+      color: var(--accent-gold-text);
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================
+       7. TOMBOL SALIN ATURAN + MORPHING CHECKMARK
+       ========================================== */
+    .card-right-cluster {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-rule-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #dfd6c1;
+      background-color: #f3eee2;
+      color: #6b534e;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.22s var(--ease-spring);
+    }
+
+    .copy-rule-btn:hover {
+      background-color: #e9dfc8;
+      color: #240803;
+      border-color: var(--accent-gold);
+    }
+
+    .copy-rule-btn:active {
+      transform: scale(0.88);
+    }
+
+    .copy-rule-btn i {
+      transition: transform 0.28s var(--ease-spring);
+    }
+
+    .copy-rule-btn.copied {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #240803;
+      box-shadow: 0 2px 8px rgba(204, 180, 122, 0.5);
+    }
+
+    .copy-rule-btn.copied i {
+      transform: scale(1.18) rotate(360deg);
+    }
+
+    /* Single Point Badge */
+    .point-badge {
+      flex-shrink: 0;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background-color: var(--accent-theme);
+      color: #ffffff;
+      font-size: calc(16px + var(--font-delta));
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .point-badge.neutral {
+      background-color: #e5e7eb;
+      color: #374151;
+    }
+
+    /* ==========================================
+       4. DUAL POINTS + GLOBAL JOKER FLIP/HIGHLIGHT
+       ========================================== */
+    .dual-points {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+      perspective: 500px;
+    }
+
+    .kim-box {
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      min-width: 55px;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.5s var(--ease-spring),
+        opacity 0.28s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .kim-box.ada {
+      background-color: var(--accent-gold-bg);
+      border: 1px solid #fcd34d;
+    }
+
+    .kim-box.bo {
+      background-color: var(--accent-theme-bg);
+      border: 1px solid #d4a398;
+    }
+
+    .kim-box.joker-flip-focus {
+      transform: rotateY(360deg) scale(1.07);
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(204, 180, 122, 0.8), 0 4px 12px rgba(146, 64, 14, 0.32);
+      z-index: 2;
+    }
+
+    .kim-box.joker-dimmed {
+      opacity: 0.38;
+      transform: scale(0.95);
+    }
+
+    .kim-label {
+      font-size: calc(8.5px + var(--font-delta));
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .kim-box.ada .kim-label {
+      color: var(--accent-gold-text);
+    }
+
+    .kim-box.bo .kim-label {
+      color: var(--accent-theme);
+    }
+
+    .kim-val {
+      font-size: calc(15px + var(--font-delta));
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .rule-des-en {
+      font-size: calc(13px + var(--font-delta));
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .rule-desc {
+      font-size: calc(13px + var(--font-delta));
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .rule-desc2 {
+      font-size: calc(10px + var(--font-delta));
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-style: italic;
+      padding-left: 16px;
+    }
+
+    .rule-desc + .rule-desc {
+      margin-top: 4px;
+    }
+
+    /* Penalty Highlight */
+    .penalty-effect {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background-color: var(--accent-red-bg);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 6px;
+      font-size: calc(12.5px + var(--font-delta));
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    /* ==========================================
+       5. KOMPAS ANGIN MEJA & KURSI INTERAKTIF
+       ========================================== */
+    .wind-compass-bar {
+      margin-top: 8px;
+      padding: 6px 9px;
+      background-color: #f3ede0;
+      border: 1px solid #dfd4bc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wind-compass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #240803;
+      color: var(--accent-gold);
+      border: 1px solid rgba(204, 180, 122, 0.55);
+      border-radius: 999px;
+      padding: 4px 10px 4px 6px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.2s ease;
+    }
+
+    .wind-compass-btn:active {
+      transform: scale(0.95);
+    }
+
+    .compass-dial {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #471308, #1A0501);
+      border: 1.5px solid var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fde68a;
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    .wind-compass-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #543f3b;
+      text-align: right;
+    }
+
+    .wind-compass-status strong {
+      color: #92400e;
+    }
+
+    /* ==========================================
+       1. SVG MAHJONG TILES + INTERACTIVE FLIP & ZOOM
+       ========================================== */
+    .tile-hand {
+      margin-top: 10px;
+      background-color: #240803;
+      border: 1px solid #160401;
+      border-radius: 8px;
+      padding: 7px 8px 9px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      perspective: 600px;
+    }
+
+    .tile-hand::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mahjong-tile {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f5ef 100%);
+      border: 1px solid #d6d0c2;
+      border-radius: 3.5px;
+      padding: 1.5px 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #9a74b0, 0 2.5px 3px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+      transition:
+        opacity 0.32s var(--ease-out-expo) calc(var(--stagger-i, 0) * 75ms + var(--tile-i, 0) * 24ms + 100ms),
+        transform 0.38s var(--ease-spring) calc(var(--stagger-i, 0) * 75ms + var(--tile-i, 0) * 24ms + 100ms),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .rule-card.is-visible .mahjong-tile {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .rule-card.is-visible .mahjong-tile:hover {
+      transform: translateY(-3px) scale(1.12);
+      transition-delay: 0ms;
+      z-index: 3;
+    }
+
+    /* Active Clicked Tile: 3D Flip + Zoom */
+    .rule-card.is-visible .mahjong-tile.tile-inspected {
+      transform: translateY(-6px) scale(1.3) rotateY(360deg);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px var(--accent-gold), 0 6px 14px rgba(0, 0, 0, 0.65);
+      transition-delay: 0ms;
+      z-index: 10;
+    }
+
+    /* Compass Wind Highlight on Matching Tiles */
+    .rule-card.is-visible .mahjong-tile.wind-highlighted {
+      transform: translateY(-4px) scale(1.16);
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px #fbbf24, 0 4px 12px rgba(251, 191, 36, 0.65);
+      transition-delay: 0ms;
+      z-index: 5;
+    }
+
+    .mahjong-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .mahjong-tile.back {
+      background: #CCABDE;
+      border: 1px solid #b892ce;
+      box-shadow: 0 2px 0 #9a74b0, 0 2.5px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .tile-spacer {
+      flex: 0 0 3px;
+      width: 3px;
+      height: 1px;
+    }
+
+    /* Floating Tile Tooltip */
+    .tile-tooltip {
+      position: fixed;
+      z-index: 120;
+      background: linear-gradient(135deg, #240803 0%, #3d1107 100%);
+      color: #ffffff;
+      border: 1px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.92);
+      transition: opacity 0.18s ease, transform 0.22s var(--ease-spring);
+    }
+
+    .tile-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .tile-tooltip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 8px;
+      height: 8px;
+      background: #240803;
+      border-right: 1px solid var(--accent-gold);
+      border-bottom: 1px solid var(--accent-gold);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* Empty Search State */
+    .no-results-box {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(204, 180, 122, 0.5);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      color: #e5e7eb;
+      font-size: calc(13px + var(--font-delta));
+      margin-bottom: 20px;
+    }
+
+    .no-results-box.visible {
+      display: block;
+    }
+
+    /* Bottom Action Buttons */
+    .actions-section {
+      scroll-margin-top: 126px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: calc(13px + var(--font-delta));
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s var(--ease-spring), opacity 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pdf {
+      background-color: #faf8f3;
+      color: #360E06;
+      border: 1.5px solid var(--accent-gold);
+    }
+
+    .btn-app {
+      background-color: var(--accent-gold);
+      color: #240803;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-qris {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: calc(13.5px + var(--font-delta));
+      margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-top {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: #cbb2a8;
+      font-size: calc(12px + var(--font-delta));
+      line-height: 1.7;
+    }
+
+    /* ==========================================
+       3 & 4. FLOATING QUICK-JUMP & JOKER TOGGLE
+       ========================================== */
+    .floating-joker-toggle {
+      position: fixed;
+      bottom: 16px;
+      left: max(14px, calc((100vw - 430px) / 2 + 14px));
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(36, 8, 3, 0.94);
+      border: 1.5px solid rgba(204, 180, 122, 0.65);
+      color: #f3f4f6;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .floating-joker-toggle:active {
+      transform: scale(0.93);
+    }
+
+    .floating-joker-toggle.mode-ada {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .floating-joker-toggle.mode-bo {
+      background: var(--accent-gold);
+      color: #240803;
+      border-color: #ffffff;
+    }
+
+    .floating-quick-btn {
+      position: fixed;
+      bottom: 16px;
+      right: max(14px, calc((100vw - 430px) / 2 + 14px));
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #CCB47A 0%, #b59856 100%);
+      color: #240803;
+      border: 1px solid #fde68a;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    .floating-quick-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .floating-quick-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Quick-Jump Drawer Overlay + Staggered Grid */
+    .quick-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(12, 2, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .quick-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .quick-drawer-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 78vh;
+      background: linear-gradient(180deg, #2b0a04 0%, #1c0501 100%);
+      border-top: 1.5px solid var(--accent-gold);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px 24px;
+      overflow-y: auto;
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.65);
+      transform: translateY(100%);
+      transition: transform 0.36s var(--ease-out-expo);
+    }
+
+    .quick-drawer-backdrop.open .quick-drawer-sheet {
+      transform: translateY(0);
+    }
+
+    .quick-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(204, 180, 122, 0.22);
+    }
+
+    .quick-drawer-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .quick-drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-grid-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(204, 180, 122, 0.22);
+      color: #f9fafb;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+      transition:
+        opacity 0.3s var(--ease-out-expo) calc(var(--q-i, 0) * 28ms + 60ms),
+        transform 0.34s var(--ease-spring) calc(var(--q-i, 0) * 28ms + 60ms),
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .quick-drawer-backdrop.open .quick-grid-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .quick-grid-item:hover,
+    .quick-grid-item.active-cat {
+      background: var(--accent-gold);
+      color: #240803;
+      border-color: var(--accent-gold);
+    }
+
+    .quick-num-pill {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(204, 180, 122, 0.2);
+      color: var(--accent-gold);
+      font-size: 10.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-grid-item:hover .quick-num-pill,
+    .quick-grid-item.active-cat .quick-num-pill {
+      background: #240803;
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================
+       7. TOAST NOTIFICATION
+       ========================================== */
+    .copy-toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translate(-50%, 18px) scale(0.94);
+      z-index: 130;
+      background: #240803;
+      color: #ffffff;
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 390px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .copy-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .copy-toast i {
+      color: var(--accent-gold);
+    }
+
+    /* Modal Backdrop (Shared for QRIS & Font Settings) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 350px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: scale(0.92) translateY(14px);
+      transition: opacity 0.28s var(--ease-out-expo), transform 0.32s var(--ease-spring);
+    }
+
+    .modal-backdrop.open .modal-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #22120f;
+      margin-bottom: 12px;
+    }
+
+    .qris-box {
+      background: #f9fafb;
+      border: 1px dashed #9ca3af;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .qris-box img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Font Settings Dialog Specifics */
+    .font-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .font-ctrl-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      color: #22120f;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-ctrl-btn i {
+      font-size: 16px;
+      color: #360E06;
+    }
+
+    .font-ctrl-btn:hover:not(:disabled) {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #240803;
+    }
+
+    .font-ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .font-size-indicator {
+      font-size: 12px;
+      font-weight: 700;
+      color: #360E06;
+      margin-bottom: 10px;
+    }
+
+    .font-preview-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .font-preview-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7a6460;
+      margin-bottom: 4px;
+    }
+
+    .modal-close {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #360E06;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .splash-screen { display: none !important; }
+      .rule-card, .mahjong-tile, .modal-card, .quick-grid-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .subtitle-banner::after { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- 2. SPLASH SCREEN PEMBUKA MEJA MAHJONG -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-ring-wrap">
+      <div class="splash-ring"></div>
+      <div class="splash-ring-inner"></div>
+      <img src="./logo-orama.png" alt="Logo PB Orama" class="splash-logo" />
+    </div>
+    <div class="splash-title">PERATURAN POIN 108</div>
+    <div class="splash-sub">PB ORAMA • MAJIANG SPORT</div>
+  </div>
+
+  <div class="page-wrapper" id="pageWrapper">
+    <!-- 8. PARALLAX WATERMARK AKSARA MAHJONG -->
+    <div class="parallax-watermark-layer" aria-hidden="true">
+      <span class="wm-char" data-speed="0.12">東</span>
+      <span class="wm-char" data-speed="0.16">南</span>
+      <span class="wm-char" data-speed="0.11">西</span>
+      <span class="wm-char" data-speed="0.15">北</span>
+      <span class="wm-char" data-speed="0.13">中</span>
+      <span class="wm-char" data-speed="0.14">發</span>
+    </div>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="top-header" id="topHeader">
+      <div class="header-bar">
+        <button type="button" class="header-icon-btn" id="toggleSearchBtn" aria-label="Cari aturan" title="Cari aturan">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <div class="header-brand">
+          <img src="./logo-orama.png" alt="Logo PB Orama" class="header-logo" />
+          <div class="site-title">
+            <span>PERATURAN POIN 108</span>
+            <span>PB ORAMA</span>
+          </div>
+        </div>
+
+        <button type="button" class="header-icon-btn" id="openFontModalBtn" aria-label="Pengaturan ukuran huruf" title="Ukuran Huruf">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+      </div>
+
+      <!-- Search Input Drawer -->
+      <div class="search-bar-wrap" id="searchBarWrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari istilah, poin, atau penjelasan..."
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Hapus pencarian">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="search-status" id="searchStatus"></div>
+
+      <nav class="nav-pills" id="navPills" aria-label="Kategori Aturan">
+        <a class="nav-pill active" href="#poin-struktur-utama">POIN DARI STRUKTUR UTAMA</a>
+        <a class="nav-pill" href="#poin-cara-menang">POIN DARI CARA MENANG</a>
+        <a class="nav-pill" href="#poin-kelompok-khusus">POIN KELOMPOK KHUSUS</a>
+        <a class="nav-pill" href="#poin-kepemilikan-joker">POIN DARI JOKER</a>
+        <a class="nav-pill" href="#poin-ubin-bunga">POIN DARI BUNGA</a>
+        <a class="nav-pill" href="#konversi-poin-skor">KONVERSI POIN KE SKOR</a>
+        <a class="nav-pill" href="#poin-langsung-kuartet">POIN DARI KUARTET</a>
+        <a class="nav-pill" href="#contoh-perhitungan">CONTOH PERHITUNGAN</a>
+        <a class="nav-pill" href="#prinsip-dasar-poin">PRINSIP DASAR</a>
+        <a class="nav-pill" href="#jumlah-permainan">JUMLAH PERMAINAN</a>
+        <a class="nav-pill" href="#waktu-permainan">WAKTU PERMAINAN</a>
+        <a class="nav-pill" href="#etika-permainan">ETIKA PERMAINAN</a>
+        <a class="nav-pill" href="#sanksi-dan-penalti">SANKSI DAN PENALTI</a>
+        <a class="nav-pill" href="#daftar-istilah">DAFTAR ISTILAH</a>
+        <a class="nav-pill" href="#unduh-pdf">UNDUH PDF</a>
+      </nav>
+
+      <!-- Reading Progress Bar -->
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="subtitle-banner">
+        SISTEM PERHITUNGAN PERATURAN POIN 108 PB ORAMA
+      </div>
+
+      <div class="no-results-box" id="noResultsBox">
+        Tidak ada aturan atau istilah yang cocok dengan pencarian Anda.
+      </div>
+
+      <!-- TAB 1: POIN DARI STRUKTUR UTAMA -->
+      <section id="poin-struktur-utama" class="section-block">
+        <div class="section-title">POIN DARI STRUKTUR UTAMA</div>
+
+        <!-- No 1-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Deret Urut</div>
+              <div class="rule-en">All Sequences</div>
+            </div>
+            <div class="point-badge">+2</div>
+          </div>
+          <p class="rule-desc">Empat kelompok berupa deret urut (tiga keping dengan angka berurutan dengan motif yang sama).</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak boleh terdapat angin meja/angin kursi pemain tersebut.</li>
+                <li>Tidak boleh terdapat surat.</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="345m_789s_567t_678m_33s"></div>
+        </div>
+        
+        <!-- No 1-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Trio</div>
+              <div class="rule-en">All Triplets</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Empat kelompok berupa trio (masing-masing terdiri atas tiga ubin identik: angka dan motif, angin, atau surat yang sama). Setiap kuartet yang terbentuk juga dapat dihitung sebagai trio.</p>
+          <div class="tile-hand" data-tiles="444t_999t_888s_ggg_55m"></div>
+        </div>
+        
+        <!-- No 1-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Setengah Seragam</div>
+              <div class="rule-en">Mixed Flush</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Tangan kemenangan hanya terdiri atas satu motif (aksara, bambu, atau koin), dengan tambahan ubin angin dan/atau surat. Kombinasi dapat berupa deret urut dan trio.</p>
+          <div class="tile-hand" data-tiles="111t_456t_789t_rrr_SS"></div>
+        </div>
+
+        <!-- No 1-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Urutan Lengkap</div>
+              <div class="rule-en">Pure Sequences</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Terdapat tiga kelompok deret urut yang mencakup angka 1 sampai 9 dengan motif yang sama. Satu kelompok lainnya dapat berupa deret urut atau trio dengan motif apa pun.</p>
+          <div class="tile-hand" data-tiles="123m_456m_789m_444t_WW"></div>
+        </div>
+        
+        <!-- No 1-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Campuran Terminal (Ujung)</div>
+              <div class="rule-en">Mixed Terminals</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Tangan kemenangan hanya terdiri atas ubin angka ujung (bernomor 1 dan/atau 9), serta ubin angin dan/atau surat.</p>
+          <div class="tile-hand" data-tiles="111t_999s_ggg_www_NN"></div>
+        </div>
+        
+        <!-- No 1-6 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">6</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tiga Surat Kecil</div>
+              <div class="rule-en">Small Three Dragons</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Memiliki dua kelompok trio/kuartet surat dan satu pasangan surat lainnya.</p>
+          <div class="tile-hand" data-tiles="rrr_ggg_123m_789t_ww"></div>
+        </div>
+
+        <!-- No 1-7 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">7</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tujuh Pasangan</div>
+              <div class="rule-en">Seven Pairs</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+10</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+20</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Tujuh pasangan kembar dua. Dapat menggunakan kembar dua yang sama (selama belum dideklarasikan sebagai kuartet).</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan Pasangan Angka 2 atau 8 (no. 24).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="11m_33m_55s_88s_22t_EE_rr"></div>
+        </div>
+        
+        <!-- No 1-8 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">8</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Seragam Lengkap (Murni)</div>
+              <div class="rule-en">All Flush / Full Flush</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+15</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+25</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Seluruh ubin hanya terdiri atas satu motif yang sama. Kombinasi dapat berupa deret urut dan trio.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="222s_333s_567s_789s_99s"></div>
+        </div>
+        
+        <!-- No 1-9 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">9</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tiga Surat Besar</div>
+              <div class="rule-en">Big Three Dragons</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+20</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+30</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Memiliki tiga trio/kuartet surat. Satu kelompok lainnya dapat merupakan deret urut atau trio dengan motif apa pun.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Trio/Kuartet surat (no. 20 atau no. 21).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="rrr_ggg_www_123m_99s"></div>
+        </div>
+        
+        <!-- No 1-10 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">10</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Semua Angin–Surat</div>
+              <div class="rule-en">All Honors</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+20</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+30</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Tangan kemenangan hanya terdiri atas angin dan surat.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Empat Trio (no. 2).</li>
+                <li>Tidak diakumulasi dengan poin Trio/Kuartet surat (no. 20 atau no. 21).</li>
+                <li>Tidak diakumulasi dengan poin Trio/Kuartet Angin (no. 22 atau no. 23).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="ggg_www_EEE_SSS_WW"></div>
+        </div>
+        
+        <!-- No 1-11 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">11</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Semua Terminal (Ujung)</div>
+              <div class="rule-en">All Terminals</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+20</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+30</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Tangan kemenangan hanya terdiri atas ubin bernomor 1 dan/atau 9.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="111t_111s_999s_999m_11m"></div>
+        </div>
+        
+        <!-- No 1-12 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">12</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Angin Kecil</div>
+              <div class="rule-en">Small Four Winds</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+25</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+35</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Terdapat tiga kelompok trio/kuartet angin dan satu pasang angin lainnya. Satu kelompok lainnya dapat berupa deret urut atau trio dengan motif apa pun.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Trio/Kuartet Angin (no. 22 atau no. 23).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="EEE_SSS_WWW_123m_NN"></div>
+        </div>
+        
+        <!-- No 1-13 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">13</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Angin Besar</div>
+              <div class="rule-en">Big Four Winds</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+30</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+40</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Terdapat empat kelompok trio/kuartet angin.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Trio/Kuartet Angin (no. 22 atau no. 23).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="EEE_SSS_WWW_NNN_11t"></div>
+        </div>
+        
+        <!-- No 1-14 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">14</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tiga Belas Pusaka</div>
+              <div class="rule-en">Thirteen Orphans</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+30</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+40</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Terdiri atas ubin angka ujung (angka 1 dan 9) dari setiap motif, ketiga jenis ubin surat, keempat jenis ubin angin, serta satu ubin tambahan yang sama dengan salah satu ubin tersebut.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="19m_19t_19s_rgw_ESWN_9t"></div>
+        </div>
+        
+        <!-- No 1-15 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">15</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Sembilan Pintu (Gerbang)</div>
+              <div class="rule-en">Nine Gates</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+30</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+40</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Memiliki susunan 1-1-1, 2-3-4-5-6-7-8, dan 9-9-9, serta satu ubin tambahan bernomor 1–9 dengan motif yang sama. Harus berupa Tangan Tertutup.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Seragam Lengkap (no. 8).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="111s_2345678s_999s_5s"></div>
+        </div>
+        
+        <!-- No 1-16 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">16</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Semua Kuartet</div>
+              <div class="rule-en">All Quadruplets</div>
+            </div>
+            <div class="dual-points">
+              <div class="kim-box ada"><span class="kim-label">Dengan<br />Joker</span><span class="kim-val">+40</span></div>
+              <div class="kim-box bo"><span class="kim-label">Tanpa<br />Joker</span><span class="kim-val">+50</span></div>
+            </div>
+          </div>
+          <p class="rule-desc">Tangan kemenangan terdiri atas empat kelompok kuartet dan satu pasangan.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Empat Trio (no. 2).</li>
+                <li>Untuk perolehan poin tanpa joker, tidak diakumulasi dengan poin Tanpa Joker (no. 26).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="2222m_7777s_8888t_SSSS_rr"></div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 2: POIN DARI CARA MENANG -->
+      <section id="poin-cara-menang" class="section-block">
+        <div class="section-title">POIN DARI CARA MENANG</div>
+
+        <!-- 2-17 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">17</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Menang Sendiri</div>
+              <div class="rule-en">Self-draw</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Memperoleh ubin kemenangan dari dinding (mengambil ubin sendiri).</p>
+        </div>
+        
+        <!-- 2-18 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">18</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tangan Tertutup</div>
+              <div class="rule-en">Concealed Hand</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Tidak pernah mengambil ubin buangan pemain lain, kecuali sebagai ubin kemenangan terakhir.</p>
+        </div>
+        
+        <!-- 2-19 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">19</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Menang dari Dinding Seluruhnya</div>
+              <div class="rule-en">Pure Win from Wall</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Keseluruhan tangan kemenangan didapatkan dari dinding (ambil/cangkul sendiri).</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak diakumulasi dengan poin Menang Sendiri dan Tangan Tertutup (no. 17 dan 18).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 3: POIN DARI KELOMPOK KHUSUS -->
+      <section id="poin-kelompok-khusus" class="section-block">
+        <div class="section-title">POIN DARI KELOMPOK KHUSUS</div>
+
+        <!-- 3-20 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">20</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Trio/Kuartet Surat Merah</div>
+              <div class="rule-en">Red Dragon Triplet</div>
+            </div>
+            <div class="point-badge">+2</div>
+          </div>
+          <p class="rule-desc">Trio atau kuartet dari surat merah.</p>
+          <div class="tile-hand" data-tiles="rrr"></div>
+        </div>
+        
+        <!-- 3-21 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">21</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Trio/Kuartet Surat Lainnya</div>
+              <div class="rule-en">Other Dragon Triplet</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Trio atau kuartet dari surat hijau atau surat putih.</p>
+          <div class="tile-hand" data-tiles="ggg_s_x_s_www"></div>
+        </div>
+        
+        <!-- 3-22 -->
+        <div class="rule-card" data-compass="prevalent">
+          <div class="rule-top">
+            <div class="rule-num">22</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Trio/Kuartet Angin Meja</div>
+              <div class="rule-en">Prevalent Wind</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Trio atau kuartet dari ubin angin yang sesuai dengan angin meja saat itu.</p>
+          <div class="tile-hand" data-tiles="EEE_x_SSS_x_WWW_x_NNN"></div>
+        </div>
+        
+        <!-- 3-23 -->
+        <div class="rule-card" data-compass="seat">
+          <div class="rule-top">
+            <div class="rule-num">23</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Trio/Kuartet Angin Kursi</div>
+              <div class="rule-en">Seat Wind</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Trio atau kuartet dari ubin angin yang sesuai dengan angin kursi pemain bersangkutan saat itu.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Dapat diakumulasi dengan poin Angin Meja (no. 22).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="EEE_x_SSS_x_WWW_x_NNN"></div>
+        </div>
+        
+        <!-- 3-24 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">24</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Pasangan Angka 2 atau 8</div>
+              <div class="rule-en">2–8 Pair</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Menang dengan pasangan kembar dua yang terdiri atas ubin bernomor 2 atau 8, dengan motif apa pun.</p>
+          <div class="tile-hand" data-tiles="xxx_xxx_xxx_xxx_22t"></div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 4: POIN DARI KEPEMILIKAN JOKER -->
+      <section id="poin-kepemilikan-joker" class="section-block">
+        <div class="section-title">POIN DARI KEPEMILIKAN JOKER</div>
+
+        <!-- 4-25 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">25</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Setiap Joker</div>
+              <div class="rule-en">Joker / Wildcard</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Untuk setiap joker yang dimiliki; dapat diakumulasikan.</p>
+          <div class="tile-hand" data-tiles="k"></div>
+        </div>
+        
+        <!-- 4-26 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">26</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tanpa Joker</div>
+              <div class="rule-en">No Joker</div>
+            </div>
+            <div class="point-badge">+2</div>
+          </div>
+          <p class="rule-desc">Tidak terdapat joker dalam tangan kemenangan.</p>
+        </div>
+        
+        <!-- 4-27 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">27</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Pasangan Joker</div>
+              <div class="rule-en">Two Jokers as Pair</div>
+            </div>
+            <div class="point-badge">+10</div>
+          </div>
+          <p class="rule-desc">Dua buah ubin Joker digunakan sebagai pasangan kembar dua.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak dapat diakumulasikan dengan poin Pasangan Angka 2 atau 8 (no. 24) dan poin Setiap Joker (no. 25).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="xxx_xxx_xxx_xxx_kk"></div>
+        </div>
+        
+        <!-- 4-28 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">28</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Trio Joker</div>
+              <div class="rule-en">Three Jokers as a Triplet</div>
+            </div>
+            <div class="point-badge">+20</div>
+          </div>
+          <p class="rule-desc">Tiga buah ubin Joker digunakan sebagai trio.</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak dapat diakumulasikan dengan poin Setiap Joker (no. 25).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="xxx_xxx_xxx_kkk_xx"></div>
+        </div>
+        
+        <!-- 4-29 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">29</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Joker</div>
+              <div class="rule-en">Four Jokers</div>
+            </div>
+            <div class="point-badge">+10</div>
+          </div>
+          <p class="rule-desc">Saat memperoleh ubin joker keempat, pemain dapat langsung mendeklarasikan kemenangan (tanpa struktur kemenangan).</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Jika pemain memutuskan melanjutkan permainan, deklarasi menang langsung hanya dapat dilakukan pada giliran sendiri berikutnya.</li>
+                <li>Poin tidak diberikan jika pemain lain menang atau ubin dinding sudah habis sebelum giliran sendiri.</li>
+                <li>Tidak dapat diakumulasikan dengan poin Setiap Joker (no. 25).</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="xxx_xxx_xxx_x_kkkk"></div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 5: POIN DARI UBIN BUNGA -->
+      <section id="poin-ubin-bunga" class="section-block">
+        <div class="section-title">POIN DARI UBIN BUNGA</div>
+
+        <!-- 4-30 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">30</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Bunga Merah</div>
+              <div class="rule-en">Red Flowers</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Poin untuk setiap ubin bunga merah yang dimiliki pemain.</p>
+          <div class="tile-hand" data-tiles="1rf_s_2rf_s_3rf_s_4rf"></div>
+        </div>
+        
+        <!-- 4-31 -->
+        <div class="rule-card" data-compass="flower">
+          <div class="rule-top">
+            <div class="rule-num">31</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Bunga Nomor</div>
+              <div class="rule-en">Seat Flower</div>
+            </div>
+            <div class="point-badge">+1</div>
+          </div>
+          <p class="rule-desc">Poin untuk setiap ubin bunga dengan nomor yang sesuai dengan posisi angin kursi pemain. Dapat diakumulasikan dengan poin Bunga Merah (no. 30).</p>
+          <div class="tile-hand" data-tiles="1rf_1bf_s_2rf_2bf_s_3rf_3bf_s_4rf_4bf"></div>
+        </div>
+        
+        <!-- 4-32 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">32</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Bunga Hitam</div>
+              <div class="rule-en">Four Black Flowers</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Memiliki keempat ubin bunga hitam. Tidak dapat diakumulasikan dengan poin Bunga Nomor (no. 31).</p>
+          <div class="tile-hand" data-tiles="1bf_s_2bf_s_3bf_s_4bf"></div>
+        </div>
+        
+        <!-- 4-33 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">33</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Empat Bunga Merah</div>
+              <div class="rule-en">Four Red Flowers</div>
+            </div>
+            <div class="point-badge">+7</div>
+          </div>
+          <p class="rule-desc">Memiliki keempat ubin bunga merah. Tidak dapat diakumulasikan dengan poin Bunga Merah (no. 30) dan poin Bunga Nomor (no. 31).</p>
+          <div class="tile-hand" data-tiles="1rf_s_2rf_s_3rf_s_4rf"></div>
+        </div>
+        
+        <!-- 4-34 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">34</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Delapan Bunga Lengkap</div>
+              <div class="rule-en">Eight Flowers</div>
+            </div>
+            <div class="point-badge">+10</div>
+          </div>
+          <p class="rule-desc">Saat mendapatkan ubin bunga kedelapan, pemain dapat langsung mendeklarasikan kemenangan (tanpa struktur kemenangan).</p>
+          <div class="rule-desc2">CATATAN:
+            <ul>
+                <li>Tidak dapat diakumulasi dengan poin Bunga Merah (no. 30), poin Bunga Nomor (no. 31), poin Empat Bunga Hitam (no. 32), dan poin Empat Bunga Merah (no. 33).</li>
+                <li>Jika melanjutkan permainan, deklarasi menang langsung hanya dapat dilakukan pada giliran sendiri. Poin tidak diberikan jika pemain lain yang menang atau ubin dinding sudah habis sebelum giliran sendiri berikutnya.</li>
+            </ul>
+          </div>
+          <div class="tile-hand" data-tiles="1rf_2rf_3rf_4rf_s_1bf_2bf_3bf_4bf"></div>
+        </div>
+        
+        <!-- 4-35 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">35</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Tanpa Bunga–Surat–Angin</div>
+              <div class="rule-en">No Flowers and Honors</div>
+            </div>
+            <div class="point-badge">+2</div>
+          </div>
+          <p class="rule-desc">Tidak pernah memperoleh ubin bunga serta tidak memiliki ubin angin maupun surat dalam tangan kemenangan.</p>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 6: KONVERSI POIN KE SKOR PERTANDINGAN -->
+      <section id="konversi-poin-skor" class="section-block">
+        <div class="section-title">KONVERSI POIN KE SKOR PERTANDINGAN</div>
+
+        <!-- 6-0 -->
+        <div class="rule-card">
+          <p class="rule-desc">Pemain yang mendeklarasikan kemenangan secara sah dalam suatu permainan memperoleh skor pertandingan berdasarkan jumlah poin yang dimilikinya, dengan ketentuan sebagai berikut:</p>
+        </div>
+    
+        <!-- 6-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Menang Sendiri</div>
+              <div class="rule-en">Self-draw (Zimo)</div>
+              <div class="rule-desc">
+                <ul style="padding-left: 16px; font-size: inherit;">
+                  <li>Pemenang = Total Poin x 8</li>
+                  <li>Pemain Lainnya = 0</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point-badge">x8</div>
+          </div>
+        </div>
+        
+        <!-- 6-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-name">Menang dari Buangan</div>
+              <div class="rule-en">Hu</div>
+              <div class="rule-desc">
+                <ul style="padding-left: 16px; font-size: inherit;">
+                  <li>Pemenang = Total Poin x 6</li>
+                  <li>Pemain yang Membuang Ubin Kemenangan = 0</li>
+                  <li>Pemain Lainnya = Total Poin x 1</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point-badge">x6</div>
+          </div>
+        </div>
+        
+        <!-- 6-3 -->
+        <div class="rule-card">
+          <p class="rule-desc">Sebagaimana ditunjukkan pada tabel di atas, Sistem Penilaian Poin 108 PB ORAMA menerapkan prinsip non-negative scoring, yaitu:</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">a</div>
+            <div class="rule-title-group">
+                <div class="rule-desc">Pemain yang kalah tidak dikenai pengurangan poin.</div>
+            </div>
+          </div>
+          <div class="rule-top">
+            <div class="rule-num">b</div>
+            <div class="rule-title-group">
+                <div class="rule-desc">Pemain yang berhasil bertahan dengan baik (tidak memberikan ubin kemenangan kepada pemain lain) memperoleh tambahan poin sebagai bentuk apresiasi. Tambahan poin tersebut tidak diberikan kepada pemain yang membuang ubin kemenangan.</div>
+            </div>
+          </div>
+          <div class="rule-top">
+            <div class="rule-num">c</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Poin yang diperoleh peserta dalam suatu permainan bersifat tetap dan menjadi bagian dari akumulasi skor keseluruhan kompetisi.</div>
+            </div>
+          </div>
+          <div class="rule-top">
+            <div class="rule-num">d</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Ketentuan mengenai sanksi atas pelanggaran peraturan, tindakan tidak sportif, atau pelanggaran disiplin diatur secara terpisah dalam peraturan disiplin dan tata tertib kompetisi.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 7: POIN LANGSUNG DARI KUARTET -->
+      <section id="poin-langsung-kuartet" class="section-block">
+        <div class="section-title">POIN LANGSUNG DARI KUARTET</div>
+
+        <!-- 7-0 -->
+        <div class="rule-card">
+          <p class="rule-desc">Poin langsung diberikan atas pembentukan kuartet tertentu dan tetap dicatat meskipun pemain tidak memenangkan permainan.</p>
+        </div>
+        
+        <!-- 7-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-title-group">
+              <div class="rule-name">Kuartet Terbuka</div>
+              <div class="rule-en">Open/Promoted Quadruplet</div>
+            </div>
+            <div class="point-badge">+3</div>
+          </div>
+          <p class="rule-desc">Salah satu ubin pada kuartet didapatkan dari buangan pemain lain, atau trio yang dipromosikan menjadi kuartet ketika mendapat ubin keempat trio tersebut dari dinding.</p>
+          <div class="tile-hand" data-tiles="111t_s_1t"></div>
+        </div>
+        
+        <!-- 7-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-title-group">
+              <div class="rule-name">Kuartet Tertutup</div>
+              <div class="rule-en">Concealed Quadruplet</div>
+            </div>
+            <div class="point-badge">+6</div>
+          </div>
+          <p class="rule-desc">Seluruh ubin pada kuartet tersebut didapatkan sendiri (dari dinding), baik pada saat pembagian awal dan/atau giliran sendiri.</p>
+          <div class="tile-hand" data-tiles="x33sx"></div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 8: CONTOH PERHITUNGAN -->
+      <section id="contoh-perhitungan" class="section-block">
+        <div class="section-title">CONTOH PERHITUNGAN</div>
+
+        <!-- 8-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">CONTOH 1</div>
+            <div class="rule-title-group">
+              <div class="rule-en">Menang Sendiri (Zimo)</div>
+            </div>
+          </div>
+          <div class="rule-desc">Pemain A menang sendiri (Zimo) dengan kombinasi:
+            <ul style="padding-left: 16px; font-size: inherit;">
+              <li>Empat Trio (+3)</li>
+              <li>Menang Sendiri (+1)</li>
+              <li>Trio Surat Merah (+2)</li>
+              <li>Tanpa Joker (+2)</li>
+              <li>Bunga Merah dengan nomor sesuai nomor kursi (+1 dan +1)</li>
+            </ul>
+          </div>
+          <div class="rule-desc">Pemain A memperoleh 10 poin (3 + 1 + 2 + 2 + 1 + 1).</div>
+          <div class="rule-desc">Dengan demikian, Pemain A memperoleh 80 skor pertandingan (10 poin × 8), sedangkan pemain lainnya tidak mengalami perubahan skor pertandingan.</div>
+        </div>
+       
+        <!-- 8-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">CONTOH 2</div>
+            <div class="rule-title-group">
+              <div class="rule-en">Menang dari Buangan (Hu)</div>
+            </div>
+          </div>
+          <div class="rule-desc">Pemain B menang dari ubin buangan Pemain C (HU) dengan kombinasi:
+            <ul style="padding-left: 16px; font-size: inherit;">
+              <li>Setengah Seragam (+3)</li>
+              <li>Trio Surat Hijau (+1)</li>
+              <li>Satu buah Joker (+1)</li>
+            </ul>
+          </div>
+          <div class="rule-desc">Pemain B memperoleh 5 poin (3 + 1 + 1).</div>
+          <div class="rule-desc">Dengan demikian, Pemain B memperoleh 30 skor pertandingan (5 poin × 6). Pemain C tidak mengalami perubahan skor pertandingan, sedangkan dua pemain lainnya masing-masing memperoleh 5 skor pertandingan (5 poin × 1) sebagai apresiasi karena berhasil bertahan dengan baik (tidak membuang ubin kemenangan).</div>
+        </div>
+       
+        <!-- 8-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">CONTOH 3</div>
+            <div class="rule-title-group">
+              <div class="rule-en">Poin Langsung Kuartet</div>
+            </div>
+          </div>
+          <div class="rule-desc">Poin langsung: Dalam contoh nomor 2, Pemain C tetap memperoleh poin meskipun tidak menang karena telah membentuk Kuartet Tertutup.</div>
+          <div class="rule-desc">Pemain C tetap memperoleh poin langsung sebesar +6.</div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 9: PRINSIP DASAR PERHITUNGAN POIN -->
+      <section id="prinsip-dasar-poin" class="section-block">
+        <div class="section-title">PRINSIP DASAR PERHITUNGAN POIN</div>
+
+        <!-- 9-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Poin kemenangan dihitung berdasarkan kombinasi dan kondisi yang sah pada saat seorang pemain melakukan deklarasi kemenangan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 9-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Dalam suatu permainan, penyelenggara pertandingan akan menetapkan poin kemenangan minimum yang harus dimiliki untuk melakukan deklarasi kemenangan yang sah. Poin minimum tersebut akan ditetapkan sesuai dengan tingkatan pemain (tingkat pemula atau tingkat lanjutan).</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 9-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Untuk tingkat pemula, tidak ada poin minimum. Sementara itu, untuk tingkat lanjutan, poin minimum yang ditetapkan adalah 5.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 9-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Hampir semua poin kemenangan dapat diakumulasikan (stackable). Poin kemenangan yang tidak dapat diakumulasikan (non-stackable) dicantumkan secara tegas dalam dokumen ini.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 9-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Poin yang ditulis dengan dua angka menunjukkan poin pertama atau poin kedua, bergantung pada ada atau tidaknya joker dalam tangan kemenangan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 9-6 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">6</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Poin langsung dari pembuatan kuartet tetap diberikan meskipun pemain yang memperolehnya tidak memenangkan permainan.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 10: JUMLAH PERMAINAN -->
+      <section id="jumlah-permainan" class="section-block">
+        <div class="section-title">JUMLAH PERMAINAN</div>
+
+        <!-- 10-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Dalam satu babak, setiap meja memainkan delapan permainan untuk menentukan pemain dengan skor pertandingan tertinggi. Hal ini sesuai dengan nama Peraturan Poin 108, yang berarti “1 Pemenang, 0 Toleransi Pelanggaran, 8 Permainan”.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 10-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Jumlah permainan tetap 8 kali dalam satu babak, baik ketika Tuan Rumah menang maupun ketika tidak ada pemain yang menang dalam suatu permainan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 10-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Tuan Rumah (dealer) akan selalu bergeser / berpindah ke pemain yang duduk di sebelah kanan dari Tuan Rumah pada permainan sebelumnya.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 10-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Jika ubin di dinding telah habis (hanya tersisa ubin penanda joker) dan tidak ada pemain yang dapat mendeklarasikan kemenangan secara sah, permainan dinyatakan berakhir imbang.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 11: WAKTU PERMAINAN -->
+      <section id="waktu-permainan" class="section-block">
+        <div class="section-title">WAKTU PERMAINAN</div>
+
+        <!-- 11-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Tidak ada batas waktu untuk menyelesaikan satu babak. Setiap meja wajib menyelesaikan delapan permainan dalam satu babak.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 11-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Tuan Rumah (dealer), sebagai pemain yang memulai permainan, wajib menanyakan kepada pemain lain apakah mereka memiliki ubin bunga dan telah menukarkannya dengan ubin dari ekor dinding. Tuan Rumah wajib memberikan waktu 10 detik kepada seluruh pemain untuk menukarkan ubin bunga dan menyusun tangan sebelum mengakhiri giliran pertama dengan membuang satu ubin ke kolam pembuangan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 11-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pada setiap giliran, pemain wajib menunggu sekurang-kurangnya 3 detik sebelum mengambil ubin dari kepala dinding atau melakukan CHI. Jeda ini memberikan kesempatan kepada pemain lain untuk memanggil PONG, KANG, atau HU atas ubin yang dibuang oleh pemain sebelumnya. Panggilan PONG, KANG, atau HU yang disampaikan setelah 3 detik dianggap tidak sah dan dapat diabaikan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 11-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Setiap pemain memiliki waktu paling lama 5 detik (tingkat lanjutan) atau 8 detik (tingkat pemula) untuk menyelesaikan gilirannya, terhitung sejak mengambil ubin dari kepala dinding. Pemain yang melampaui batas waktu tersebut akan menerima peringatan pertama.<br>Jika pelanggaran terulang dalam pertandingan yang sama, setiap pemain lainnya memperoleh tambahan 5 skor pertandingan, sedangkan pemain yang melanggar tidak dapat mendeklarasikan kemenangan serta tidak dapat membentuk kelompok terbuka (CHI, PONG, KANG) maupun kuartet tertutup dalam permainan tersebut.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 11-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Dalam setiap permainan, pemain dapat meminta tambahan waktu (extension) sebanyak dua kali, masing-masing selama 15 detik, untuk berpikir pada gilirannya sendiri. Ketentuan ini berlaku bagi pemain tingkat lanjutan maupun tingkat pemula.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 12: ETIKA PERMAINAN -->
+      <section id="etika-permainan" class="section-block">
+        <div class="section-title">ETIKA PERMAINAN</div>
+
+        <!-- 12-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain wajib mengambil ubin sendiri dari dinding, baik pada saat pembagian ubin awal maupun pada gilirannya sendiri, tanpa bantuan pemain lain.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain yang telah membentuk kelompok terbuka dari ubin buangan pemain lain wajib meletakkan kelompok tersebut dengan rapi dan sejajar, tepat di depan bagian tangan yang masih tertutup. Kelompok terbuka harus diletakkan terpisah dari ubin-ubin di kolam pembuangan agar tidak tercampur dengan ubin buangan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain tidak boleh menyentuh dinding, ubin yang telah dibuka di kolam pembuangan, maupun kelompok terbuka. Jika ingin merapikan dinding atau ubin yang telah dibuka, pemain wajib meminta izin dan memperoleh persetujuan dari ketiga pemain lainnya.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain dilarang berbicara selama pertandingan berlangsung, sejak pembagian ubin awal pada permainan pertama dimulai hingga ada pemain yang memenangkan permainan atau ubin di dinding habis pada permainan terakhir (ke-8), terkecuali untuk melakukan panggilan CHI, PONG, KANG, HU, ZI-MO, konfirmasi skor pertandingan dengan wasit, serta meminta izin untuk merapikan dinding atau kolam pembuangan.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Selama permainan berlangsung, pemain harus berfokus kepada meja permainan masing-masing tanpa melihat pemain di meja lain atau penonton untuk mendapatkan isyarat atau bantuan tertentu.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-6 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">6</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain wajib hadir tepat waktu dan tidak boleh meninggalkan kursi atau meja permainan selama satu babak berlangsung. Jika terdapat keperluan khusus, seperti ke toilet atau beristirahat karena alasan medis, pemain wajib memanggil dan meminta persetujuan wasit. Wasit akan mengambil keputusan yang sesuai.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-7 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">7</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain yang telah membuang ubin untuk mengakhiri gilirannya tidak boleh mengambil kembali ubin tersebut. Jika terjadi perselisihan, ubin dianggap telah dibuang apabila wasit atau minimal dua pemain lain telah melihat jenis ubin tersebut.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 12-8 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">8</div>
+            <div class="rule-title-group">
+              <div class="rule-desc">Pemain yang melewatkan kesempatan untuk memanggil HU secara sah (telah memiliki struktur kemenangan dan jumlah poin yang cukup), dengan alasan apa pun, tidak boleh memanggil HU lagi sampai memperoleh giliran sendiri dan menyelesaikan giliran tersebut.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 13: SANKSI DAN PENALTI -->
+      <section id="sanksi-dan-penalti" class="section-block">
+        <div class="section-title">SANKSI DAN PENALTI</div>
+
+        <!-- 13-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Kemenangan Palsu (Salah Panggil CHI, PONG, KANG, atau HU)</div>
+              <div class="rule-desc">Setiap pemain lainnya masing-masing memperoleh tambahan 5 skor pertandingan. Pemain yang melakukan pelanggaran tidak dapat memenangkan permainan tersebut, tetapi tetap boleh memilih ubin buangan pada gilirannya sendiri. Selain itu, pemain tersebut tidak dapat membentuk kelompok terbuka (CHI, PONG, KANG) maupun kuartet tertutup selama permainan tersebut.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Membuka Dinding Permainan yang Seharusnya Tidak Dibuka</div>
+              <div class="rule-desc">Setiap pemain lain masing-masing mendapatkan tambahan 5 skor pertandingan. Pemain yang melakukan pelanggaran tidak dapat memenangkan permainan pada ronde tersebut. Dinding yang terbuka wajib diambil/dicangkul dan dibuang pada giliran-giliran sendiri selanjutnya, setelahnya pemain dapat memilih ubin buangan pada giliran sendiri.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Pelanggaran Ringan</div>
+              <div class="rule-desc">Pelanggaran yang tidak mengganggu jalannya atau hasil permainan. Contoh: berbicara dalam bahasa Indonesia di luar keperluan permainan selain komunikasi teknis yang diperbolehkan.</div><br>
+              <div class="rule-namered">Sanksi:</div>
+              <div class="rule-desc">Peringatan pertama.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Pelanggaran Sedang</div>
+              <div class="rule-desc">Pelanggaran yang dapat atau berpotensi mengganggu jalannya atau hasil permainan. Contoh: berbicara dalam bahasa asing atau bahasa Indonesia di luar keperluan permainan, atau mengulangi pelanggaran ringan setelah menerima peringatan.</div><br>
+              <div class="rule-namered">Sanksi:</div>
+              <div class="rule-desc">Setiap pemain lainnya masing-masing memperoleh tambahan 5 skor pertandingan, sedangkan pemain yang melanggar tidak dapat memenangkan dalam permainan tersebut. Selain itu, pemain tersebut tidak dapat membentuk kelompok terbuka (CHI, PONG, KANG) maupun kuartet tertutup selama permainan tersebut.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Pelanggaran Berat</div>
+              <div class="rule-desc">Melakukan kecurangan, menggunakan kata-kata kasar yang ditujukan kepada pemain lain, atau mengganggu keamanan pemain, wasit, maupun panitia pertandingan.</div><br>
+              <div class="rule-namered">Sanksi:</div>
+              <div class="rule-desc">Diskualifikasi. Seluruh poin dan skor pemain menjadi 0 dalam turnamen tersebut.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-6 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">6</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Keterlambatan</div>
+              <div class="rule-desc">Pemain yang terlambat hadir dianggap tidak bermain sampai tiba di arena pertandingan. Jika pemain tiba ketika suatu permainan sedang berlangsung, pemain tersebut baru dapat mengikuti permainan berikutnya, setelah permainan yang sedang berlangsung berakhir karena ada pemain yang menang atau ubin di dinding habis.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 13-7 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">7</div>
+            <div class="rule-title-group">
+              <div class="rule-namered">Membuang / Membuka Joker</div>
+              <div class="rule-desc">Pemain yang membuang joker ke kolam pembuangan atau menggunakan joker yang dibuka untuk membentuk deret urut, trio, atau kuartet dari ubin buangan pemain lain tidak dapat memenangkan permainan tersebut. Namun, pemain tersebut tetap boleh memilih ubin buangan pada gilirannya sendiri. Selain itu, pemain tersebut tidak dapat membentuk kelompok terbuka (CHI, PONG, KANG) maupun kuartet tertutup selama permainan tersebut.</div>
+            </div>
+          </div>
+        </div>      
+      </section>
+      <br>
+      
+      <!-- TAB 14: DAFTAR ISTILAH -->
+      <section id="daftar-istilah" class="section-block">
+        <div class="section-title">DAFTAR ISTILAH</div>
+
+        <!-- 14-1 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">1</div>
+            <div class="rule-title-group">
+              <div class="rule-name">HU</div>
+              <div class="rule-desc">Istilah yang diucapkan untuk menyatakan kondisi menang ketika mengambil ubin buangan dari pemain lain.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 14-2 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">2</div>
+            <div class="rule-title-group">
+              <div class="rule-name">ZIMO</div>
+              <div class="rule-desc">Istilah yang diucapkan untuk menyatakan kondisi menang ketika mengambil ubin kemenangan dari dinding.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 14-3 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">3</div>
+            <div class="rule-title-group">
+              <div class="rule-name">CHI</div>
+              <div class="rule-desc">Istilah yang diucapkan untuk mengambil ubin yang dibuang oleh pemain sebelah kiri demi membentuk kelompok deret urut (tiga ubin berurutan).</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 14-4 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">4</div>
+            <div class="rule-title-group">
+              <div class="rule-name">PONG</div>
+              <div class="rule-desc">Istilah yang diucapkan untuk mengambil ubin yang dibuang oleh pemain lain (posisi mana saja, tidak harus sebelah kiri) demi membentuk kelompok trio (tiga ubin yang sama).</div>
+            </div>
+          </div>
+        </div>
+      
+        <!-- 14-5 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">5</div>
+            <div class="rule-title-group">
+              <div class="rule-name">KANG</div>
+              <div class="rule-desc">Istilah yang diucapkan untuk melengkapi kelompok empat ubin yang sama, baik dari ubin buangan pemain lain maupun dari tumpukan dinding. Setelah melakukan Kang, pemain wajib mengambil satu ubin pengganti dari ujung belakang dinding.</div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- 14-6 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">6</div>
+            <div class="rule-title-group">
+              <div class="rule-name">AKSARA</div>
+              <div class="rule-desc">Salah satu motif dari ubin mahjong, memiliki angka dari 1 sampai dengan 9.</div>
+            </div>
+          </div>
+          <div class="tile-hand" data-tiles="1m_2m_3m_4m_5m_6m_7m_8m_9m"></div>
+        </div>
+       
+        <!-- 14-7 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">7</div>
+            <div class="rule-title-group">
+              <div class="rule-name">KOIN</div>
+              <div class="rule-desc">Salah satu motif dari ubin mahjong, memiliki angka dari 1 sampai dengan 9.</div>
+            </div>
+          </div>
+          <div class="tile-hand" data-tiles="1t_2t_3t_4t_5t_6t_7t_8t_9t"></div>
+        </div>
+       
+        <!-- 14-8 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">8</div>
+            <div class="rule-title-group">
+              <div class="rule-name">BAMBU</div>
+              <div class="rule-desc">Salah satu motif dari ubin mahjong, memiliki angka dari 1 sampai dengan 9.</div>
+            </div>
+          </div>
+          <div class="tile-hand" data-tiles="1s_2s_3s_4s_5s_6s_7s_8s_9s"></div>
+        </div>
+       
+        <!-- 14-9 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">9</div>
+            <div class="rule-title-group">
+              <div class="rule-name">UBIN ANGIN</div>
+              <div class="rule-desc">Ubin arah angin:
+                <ul style="padding-left: 16px; font-size: inherit;">
+                  <li>Tung 東 = Timur</li>
+                  <li>Nan 南 = Selatan</li>
+                  <li>Si 西 = Barat</li>
+                  <li>Pei 北 = Utara</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="tile-hand" data-tiles="E_S_W_N"></div>
+        </div>
+       
+        <!-- 14-10 -->
+        <div class="rule-card">
+          <div class="rule-top">
+            <div class="rule-num">10</div>
+            <div class="rule-title-group">
+              <div class="rule-name">TERMINAL</div>
+              <div class="rule-desc">Istilah umum yang artinya angka paling ujung dari sebuah motif ubin. Yaitu ubin angka 1 dan 9.</div>
+            </div>
+          </div>
+          <div class="tile-hand" data-tiles="19m_19s_19t"></div>
+        </div>
+      </section>
+      <br>
+
+      <!-- TAB 15: UNDUH PDF (BOTTOM ACTION BUTTONS) -->
+      <section id="unduh-pdf" class="actions-section" aria-label="Unduhan dan Aplikasi">
+        <!--
+        <a class="action-btn btn-pdf" href="docs/YDSP (rev5) INDO.pdf" download>
+          UNDUH PDF SIAP CETAK
+        </a>
+        <a class="action-btn btn-pdf" href="docs/YDSP (rev5) English.pdf" download>
+          Download Printable PDF [English Version]
+        </a>
+        <a class="action-btn btn-pdf" href="docs/YDSP (rev5) Chinese.pdf" download>
+          下载 PDF （中文版）
+        </a>
+
+        <a class="action-btn btn-app" href="https://iniberapa.skormahjong.com" target="_blank" rel="noopener">
+          APLIKASI HITUNG DAPAT BERAPA TAY OTOMATIS
+        </a>
+        <a class="action-btn btn-app" href="https://skormahjong.com" target="_blank" rel="noopener">
+          APLIKASI PENCATAT SKOR MAHJONG (HP)
+        </a>
+        <a class="action-btn btn-app" href="https://skormahjong.com/desktop" target="_blank" rel="noopener">
+          APLIKASI PENCATAT SKOR MAHJONG (DESKTOP)
+        </a>
+        -->
+
+        <!-- Tombol Popup QRIS -->
+        <button type="button" class="action-btn btn-qris" id="openQrisBtn">
+          ☕ Traktir kopi untuk BUDIJOE [QRIS] ☕
+        </button>
+
+        <a class="action-btn btn-top" id="backToTopBtn" href="#top">
+          Return to Top
+        </a>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>Updated on December 2026</div>
+        <div>PB Orama — Majiang Sport Indonesia</div>
+        <div>All Rights Reserved</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 4. FLOATING GLOBAL JOKER FLIP/HIGHLIGHT TOGGLE -->
+  <button type="button" class="floating-joker-toggle" id="jokerModeBtn" title="Sorot Poin Dengan Joker vs Tanpa Joker">
+    <i class="fa-solid fa-repeat"></i>
+    <span id="jokerModeLabel">Poin: Semua</span>
+  </button>
+
+  <!-- 3. FLOATING QUICK-JUMP BUTTON -->
+  <button type="button" class="floating-quick-btn" id="openQuickDrawerBtn" aria-label="Buka menu kategori cepat">
+    <i class="fa-solid fa-layer-group"></i>
+    <span>Kategori</span>
+  </button>
+
+  <!-- 3. QUICK-JUMP DRAWER (STAGGERED GRID) -->
+  <div class="quick-drawer-backdrop" id="quickDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="quickDrawerTitle">
+    <div class="quick-drawer-sheet">
+      <div class="quick-drawer-header">
+        <div class="quick-drawer-title" id="quickDrawerTitle">Lompat Cepat ke Kategori</div>
+        <button type="button" class="quick-drawer-close" id="closeQuickDrawerBtn" aria-label="Tutup menu kategori">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </div>
+  </div>
+
+  <!-- 1. FLOATING TILE TOOLTIP -->
+  <div class="tile-tooltip" id="tileTooltip" role="status" aria-live="polite"></div>
+
+  <!-- 7. TOAST NOTIFICATION -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="copyToastText">Aturan disalin ke clipboard</span>
+  </div>
+
+  <!-- MODAL PENGATURAN UKURAN HURUF -->
+  <div class="modal-backdrop" id="fontModal" role="dialog" aria-modal="true" aria-labelledby="fontModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="fontModalTitle">Pengaturan Ukuran Huruf</div>
+
+      <div class="font-controls">
+        <button type="button" class="font-ctrl-btn" id="decreaseFontBtn" title="Kecilkan font (-1px)">
+          <i class="fa-solid fa-magnifying-glass-minus"></i>
+          <span>Kecilkan</span>
+        </button>
+
+        <button type="button" class="font-ctrl-btn" id="resetFontBtn" title="Reset ukuran font">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Reset</span>
+        </button>
+
+        <button type="button" class="font-ctrl-btn" id="increaseFontBtn" title="Perbesar font (+1px)">
+          <i class="fa-solid fa-magnifying-glass-plus"></i>
+          <span>Perbesar</span>
+        </button>
+      </div>
+
+      <div class="font-size-indicator" id="fontSizeIndicator">Ukuran Deskripsi: 13px (Standar)</div>
+
+      <div class="font-preview-box">
+        <div class="font-preview-label">Contoh Tampilan Deskripsi:</div>
+        <p class="rule-desc">
+          Contoh tampilan deskripsi aturan pada Peraturan Poin 108 PB Orama. Ukuran huruf dapat disesuaikan.
+        </p>
+      </div>
+
+      <button type="button" class="modal-close" id="closeFontBtn">Selesai</button>
+    </div>
+  </div>
+
+  <!-- MODAL QRIS -->
+  <div class="modal-backdrop" id="qrisModal" role="dialog" aria-modal="true" aria-labelledby="qrisModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="qrisModalTitle">☕ Traktir kopi untuk BUDIJOE [QRIS] ☕</div>
+      <div class="qris-box">
+        <img src="./qris.png" alt="QRIS BUDIJOE" onerror="this.style.display='none'; document.getElementById('qrisFallback').style.display='block';" />
+        <p id="qrisFallback" style="display:none; font-size:12px; color:#4b5563; padding:20px 8px;">
+          Upload gambar QRIS Anda ke server dengan nama <strong>qris.png</strong> (sejajar dengan <code>orama.html</code>) agar muncul otomatis di kotak ini.
+        </p>
+      </div>
+      <button type="button" class="modal-close" id="closeQrisBtn">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ==========================================
+    // 2. SPLASH SCREEN CURTAIN LIFT (0.8s)
+    // ==========================================
+    const splashScreen = document.getElementById('splashScreen');
+    if (splashScreen && !prefersReducedMotion) {
+      setTimeout(() => {
+        splashScreen.classList.add('lift-up');
+      }, 800);
+    } else if (splashScreen) {
+      splashScreen.style.display = 'none';
+    }
+
+    // ==========================================
+    // 1. RENDER SVG MAHJONG TILES + TILE NAMES
+    // ==========================================
+    const SVG_MASTER = "./";
+
+    const TILE_SVG_MAP = {
+      '1m': 'svg/08-characters-1.svg',
+      '2m': 'svg/09-characters-2.svg',
+      '3m': 'svg/10-characters-3.svg',
+      '4m': 'svg/11-characters-4.svg',
+      '5m': 'svg/12-characters-5.svg',
+      '6m': 'svg/13-characters-6.svg',
+      '7m': 'svg/14-characters-7.svg',
+      '8m': 'svg/15-characters-8.svg',
+      '9m': 'svg/16-characters-9.svg',
+
+      '1s': 'svg/26-bamboos-1.svg',
+      '2s': 'svg/27-bamboos-2.svg',
+      '3s': 'svg/28-bamboos-3.svg',
+      '4s': 'svg/29-bamboos-4.svg',
+      '5s': 'svg/30-bamboos-5.svg',
+      '6s': 'svg/31-bamboos-6.svg',
+      '7s': 'svg/32-bamboos-7.svg',
+      '8s': 'svg/33-bamboos-8.svg',
+      '9s': 'svg/34-bamboos-9.svg',
+
+      '1t': 'svg/17-circles-1-variant-4.svg',
+      '2t': 'svg/18-circles-2.svg',
+      '3t': 'svg/19-circles-3.svg',
+      '4t': 'svg/20-circles-4.svg',
+      '5t': 'svg/21-circles-5.svg',
+      '6t': 'svg/22-circles-6.svg',
+      '7t': 'svg/23-circles-7.svg',
+      '8t': 'svg/24-circles-8.svg',
+      '9t': 'svg/25-circles-9.svg',
+
+      'r': 'svg/03-red-dragon.svg',
+      'g': 'svg/02-green-dragon.svg',
+      'w': 'svg/01-white-dragon.svg',
+
+      'E': 'svg/04-east-wind.svg',
+      'S': 'svg/05-south-wind.svg',
+      'W': 'svg/06-west-wind.svg',
+      'N': 'svg/07-north-wind.svg',
+
+      '1rf': 'svg/35-spring.svg',
+      '2rf': 'svg/36-summer.svg',
+      '3rf': 'svg/37-autumn.svg',
+      '4rf': 'svg/38-winter.svg',
+
+      '1bf': 'svg/39-plum.svg',
+      '2bf': 'svg/40-orchid.svg',
+      '3bf': 'svg/41-chrysanthemum.svg',
+      '4bf': 'svg/42-bamboo.svg',
+
+      'k': 'svg/44-joker-clown.svg'
+    };
+
+    const TILE_LABEL_MAP = {
+      'r': 'Surat Merah (Zhong)',
+      'g': 'Surat Hijau (Fa)',
+      'w': 'Surat Putih (Bai)',
+      'E': 'Angin Timur (Dong • 1)',
+      'S': 'Angin Selatan (Nan • 2)',
+      'W': 'Angin Barat (Xi • 3)',
+      'N': 'Angin Utara (Bei • 4)',
+      '1rf': 'Bunga Merah 1 (Semi)',
+      '2rf': 'Bunga Merah 2 (Panas)',
+      '3rf': 'Bunga Merah 3 (Gugur)',
+      '4rf': 'Bunga Merah 4 (Dingin)',
+      '1bf': 'Bunga Hitam 1 (Plum)',
+      '2bf': 'Bunga Hitam 2 (Anggrek)',
+      '3bf': 'Bunga Hitam 3 (Krisan)',
+      '4bf': 'Bunga Hitam 4 (Bambu)',
+      'k': 'Joker (Wildcard)',
+      'x': 'Ubin Tertutup'
+    };
+
+    function getTileDisplayName(token) {
+      if (TILE_LABEL_MAP[token]) return TILE_LABEL_MAP[token];
+      const match = /^([1-9])([mst])$/.exec(token);
+      if (match) {
+        const suitNames = { m: 'Aksara', s: 'Bambu', t: 'Koin' };
+        return `${match[1]} ${suitNames[match[2]]}`;
+      }
+      return token;
+    }
+
+    function renderMahjongTiles() {
+      const tokenPattern = /([1-4]+)(rf|bf)|([1-9]+)([stm])|([rgwESWNkx])|([_\s]+)/g;
+      const containers = document.querySelectorAll('.tile-hand[data-tiles]');
+
+      containers.forEach((container) => {
+        const codeStr = (container.getAttribute('data-tiles') || '').trim();
+        container.innerHTML = '';
+        let tileCounter = 0;
+
+        let match;
+        while ((match = tokenPattern.exec(codeStr)) !== null) {
+          if (match[1] && match[2]) {
+            for (const digit of match[1]) {
+              appendTile(container, digit + match[2], tileCounter++);
+            }
+          } else if (match[3] && match[4]) {
+            for (const digit of match[3]) {
+              appendTile(container, digit + match[4], tileCounter++);
+            }
+          } else if (match[5]) {
+            appendTile(container, match[5], tileCounter++);
+          } else if (match[6]) {
+            const spacer = document.createElement('span');
+            spacer.className = 'tile-spacer';
+            container.appendChild(spacer);
+          }
+        }
+      });
+    }
+
+    function appendTile(container, token, tileIndex) {
+      const tileName = getTileDisplayName(token);
+
+      if (token === 'x') {
+        const tileBack = document.createElement('div');
+        tileBack.className = 'mahjong-tile back';
+        tileBack.dataset.token = token;
+        tileBack.dataset.tileName = tileName;
+        tileBack.title = tileName;
+        tileBack.style.setProperty('--tile-i', tileIndex);
+        container.appendChild(tileBack);
+      } else if (TILE_SVG_MAP[token]) {
+        const tileFrame = document.createElement('div');
+        tileFrame.className = 'mahjong-tile';
+        tileFrame.dataset.token = token;
+        tileFrame.dataset.tileName = tileName;
+        tileFrame.title = tileName;
+        tileFrame.style.setProperty('--tile-i', tileIndex);
+
+        const img = document.createElement('img');
+        img.src = SVG_MASTER + TILE_SVG_MAP[token];
+        img.alt = tileName;
+        img.loading = 'lazy';
+
+        tileFrame.appendChild(img);
+        container.appendChild(tileFrame);
+      }
+    }
+
+    renderMahjongTiles();
+
+    // Interactive Tile Flip & Zoom + Smart Tooltip on Click
+    const tileTooltip = document.getElementById('tileTooltip');
+    let activeInspectedTile = null;
+    let tooltipHideTimer = null;
+
+    function hideTileTooltip() {
+      if (activeInspectedTile) {
+        activeInspectedTile.classList.remove('tile-inspected');
+        activeInspectedTile = null;
+      }
+      tileTooltip.classList.remove('visible');
+    }
+
+    function showTileTooltip(tileEl) {
+      if (activeInspectedTile && activeInspectedTile !== tileEl) {
+        activeInspectedTile.classList.remove('tile-inspected');
+      }
+
+      activeInspectedTile = tileEl;
+      tileEl.classList.remove('tile-inspected');
+      void tileEl.offsetWidth;
+      tileEl.classList.add('tile-inspected');
+
+      tileTooltip.textContent = tileEl.dataset.tileName || 'Ubin Mahjong';
+      tileTooltip.classList.add('visible');
+
+      const rect = tileEl.getBoundingClientRect();
+      const tipRect = tileTooltip.getBoundingClientRect();
+      const halfTip = tipRect.width / 2;
+      const minCenter = halfTip + 10;
+      const maxCenter = window.innerWidth - halfTip - 10;
+      const clampedX = Math.max(minCenter, Math.min(maxCenter, rect.left + rect.width / 2));
+      const topY = Math.max(12, rect.top - tipRect.height - 12);
+
+      tileTooltip.style.left = `${clampedX}px`;
+      tileTooltip.style.top = `${topY}px`;
+
+      clearTimeout(tooltipHideTimer);
+      tooltipHideTimer = setTimeout(hideTileTooltip, 2600);
+    }
+
+    document.addEventListener('click', (e) => {
+      const clickedTile = e.target.closest('.mahjong-tile');
+      if (clickedTile) {
+        e.stopPropagation();
+        showTileTooltip(clickedTile);
+      } else {
+        hideTileTooltip();
+      }
+    });
+
+    // ==========================================
+    // 5. KOMPAS ANGIN MEJA & KURSI INTERAKTIF (#22, #23, #31)
+    // ==========================================
+    const WIND_STATES = [
+      { code: 'E', cn: '東', name: 'Timur (Tung)', num: '1' },
+      { code: 'S', cn: '南', name: 'Selatan (Nan)', num: '2' },
+      { code: 'W', cn: '西', name: 'Barat (Si)', num: '3' },
+      { code: 'N', cn: '北', name: 'Utara (Pei)', num: '4' }
+    ];
+
+    function initWindCompasses() {
+      const compassCards = document.querySelectorAll('.rule-card[data-compass]');
+
+      compassCards.forEach((card) => {
+        const mode = card.getAttribute('data-compass');
+        let idx = 0;
+        let rotation = 0;
+
+        const bar = document.createElement('div');
+        bar.className = 'wind-compass-bar';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wind-compass-btn';
+        btn.innerHTML = `<span class="compass-dial">東</span><span>Putar Kompas</span>`;
+
+        const status = document.createElement('div');
+        status.className = 'wind-compass-status';
+
+        const dialEl = btn.querySelector('.compass-dial');
+
+        function applyWindState() {
+          const state = WIND_STATES[idx];
+          dialEl.textContent = state.cn;
+          dialEl.style.transform = `rotate(${rotation}deg)`;
+
+          if (mode === 'flower') {
+            status.innerHTML = `Kursi ${state.name} → <strong>Bunga No. ${state.num}</strong>`;
+          } else {
+            const roleLabel = mode === 'prevalent' ? 'Angin Meja' : 'Angin Kursi';
+            status.innerHTML = `${roleLabel}: <strong>${state.cn} ${state.name}</strong>`;
+          }
+
+          const tiles = card.querySelectorAll('.mahjong-tile');
+          tiles.forEach((t) => {
+            const tok = t.dataset.token || '';
+            const isMatch =
+              mode === 'flower'
+                ? tok === `${state.num}rf` || tok === `${state.num}bf`
+                : tok === state.code;
+            t.classList.toggle('wind-highlighted', isMatch);
+          });
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          idx = (idx + 1) % WIND_STATES.length;
+          rotation -= 90;
+          applyWindState();
+        });
+
+        bar.appendChild(btn);
+        bar.appendChild(status);
+
+        const tileHand = card.querySelector('.tile-hand');
+        if (tileHand) {
+          card.insertBefore(bar, tileHand);
+        } else {
+          card.appendChild(bar);
+        }
+
+        applyWindState();
+      });
+    }
+
+    initWindCompasses();
+
+    // ==========================================
+    // 7. TOMBOL SALIN ATURAN + MORPHING CHECKMARK & TOAST
+    // ==========================================
+    const copyToast = document.getElementById('copyToast');
+    const copyToastText = document.getElementById('copyToastText');
+    let toastTimer = null;
+
+    function showCopyToast(message) {
+      copyToastText.textContent = message;
+      copyToast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToast.classList.remove('visible');
+      }, 2400);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function initCopyButtons() {
+      const cards = document.querySelectorAll('.rule-card');
+
+      cards.forEach((card) => {
+        const ruleTop = card.querySelector('.rule-top');
+        if (!ruleTop) return;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-rule-btn';
+        copyBtn.title = 'Salin aturan ini';
+        copyBtn.setAttribute('aria-label', 'Salin aturan ini');
+        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+
+        // Kelompokkan badge poin (jika ada) bersama tombol salin di sisi kanan
+        const existingBadge =
+          ruleTop.querySelector('.point-badge') || ruleTop.querySelector('.dual-points');
+
+        const cluster = document.createElement('div');
+        cluster.className = 'card-right-cluster';
+        if (existingBadge) {
+          cluster.appendChild(existingBadge);
+        }
+        cluster.appendChild(copyBtn);
+        ruleTop.appendChild(cluster);
+
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+
+          const numText = (card.querySelector('.rule-num')?.textContent || '').trim();
+          const nameText = (
+            card.querySelector('.rule-name, .rule-namered')?.textContent || ''
+          ).trim();
+          const sectionTitle = (
+            card.closest('.section-block')?.querySelector('.section-title')?.textContent || ''
+          ).trim();
+
+          let pointInfo = '';
+          const singleBadge = card.querySelector('.point-badge');
+          const dualBoxes = card.querySelectorAll('.kim-box');
+          if (singleBadge) {
+            pointInfo = ` [${singleBadge.textContent.trim()} Poin]`;
+          } else if (dualBoxes.length === 2) {
+            const adaVal = dualBoxes[0].querySelector('.kim-val')?.textContent.trim();
+            const boVal = dualBoxes[1].querySelector('.kim-val')?.textContent.trim();
+            pointInfo = ` [Dengan Joker: ${adaVal} | Tanpa Joker: ${boVal}]`;
+          }
+
+          const descParts = Array.from(card.querySelectorAll('.rule-desc'))
+            .map((el) => el.innerText.trim())
+            .filter(Boolean);
+
+          const headerLine = nameText
+            ? `${numText ? `#${numText} ` : ''}${nameText}${pointInfo}`
+            : `${sectionTitle}${numText ? ` (${numText})` : ''}`;
+
+          const sharePayload = `${headerLine}\n${descParts.join('\n')}\n— Peraturan Poin 108 PB Orama`;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sharePayload).catch(() => copyTextFallback(sharePayload));
+          } else {
+            copyTextFallback(sharePayload);
+          }
+
+          const iconEl = copyBtn.querySelector('i');
+          copyBtn.classList.add('copied');
+          iconEl.className = 'fa-solid fa-check';
+
+          const toastLabel = nameText
+            ? `Aturan ${numText ? `#${numText} ` : ''}"${nameText}" disalin`
+            : `Ketentuan ${sectionTitle} disalin`;
+          showCopyToast(toastLabel);
+
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            iconEl.className = 'fa-regular fa-copy';
+          }, 1800);
+        });
+      });
+    }
+
+    initCopyButtons();
+
+    // ==========================================
+    // 4. GLOBAL JOKER VS TANPA JOKER FLIP/HIGHLIGHT
+    // ==========================================
+    const jokerModeBtn = document.getElementById('jokerModeBtn');
+    const jokerModeLabel = document.getElementById('jokerModeLabel');
+    const JOKER_MODES = ['all', 'ada', 'bo'];
+    let currentJokerModeIdx = 0;
+
+    function applyJokerHighlightMode(mode) {
+      const adaBoxes = document.querySelectorAll('.kim-box.ada');
+      const boBoxes = document.querySelectorAll('.kim-box.bo');
+
+      jokerModeBtn.classList.remove('mode-ada', 'mode-bo');
+
+      if (mode === 'all') {
+        jokerModeLabel.textContent = 'Poin: Semua';
+        adaBoxes.forEach((b) => b.classList.remove('joker-flip-focus', 'joker-dimmed'));
+        boBoxes.forEach((b) => b.classList.remove('joker-flip-focus', 'joker-dimmed'));
+      } else if (mode === 'ada') {
+        jokerModeBtn.classList.add('mode-ada');
+        jokerModeLabel.textContent = 'Dengan Joker';
+        adaBoxes.forEach((b) => {
+          b.classList.remove('joker-dimmed', 'joker-flip-focus');
+          void b.offsetWidth;
+          b.classList.add('joker-flip-focus');
+        });
+        boBoxes.forEach((b) => {
+          b.classList.remove('joker-flip-focus');
+          b.classList.add('joker-dimmed');
+        });
+      } else if (mode === 'bo') {
+        jokerModeBtn.classList.add('mode-bo');
+        jokerModeLabel.textContent = 'Tanpa Joker';
+        boBoxes.forEach((b) => {
+          b.classList.remove('joker-dimmed', 'joker-flip-focus');
+          void b.offsetWidth;
+          b.classList.add('joker-flip-focus');
+        });
+        adaBoxes.forEach((b) => {
+          b.classList.remove('joker-flip-focus');
+          b.classList.add('joker-dimmed');
+        });
+      }
+    }
+
+    jokerModeBtn.addEventListener('click', () => {
+      currentJokerModeIdx = (currentJokerModeIdx + 1) % JOKER_MODES.length;
+      const nextMode = JOKER_MODES[currentJokerModeIdx];
+      applyJokerHighlightMode(nextMode);
+
+      // Jika user belum berada di sekitar aturan poin ganda (#7-#16), bantu gulir ke aturan #7
+      if (nextMode !== 'all') {
+        const sevenPairsCard = document.querySelectorAll('#poin-struktur-utama .rule-card')[6];
+        if (sevenPairsCard) {
+          const rect = sevenPairsCard.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) {
+            const headerH = document.getElementById('topHeader').offsetHeight;
+            window.scrollTo({
+              top: Math.max(0, rect.top + window.scrollY - headerH - 18),
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+    });
+
+    // ==========================================
+    // STAGGER REVEAL OBSERVER FOR RULE CARDS
+    // ==========================================
+    const allSections = Array.from(document.querySelectorAll('.section-block'));
+    const allCards = Array.from(document.querySelectorAll('.rule-card'));
+
+    function initStaggerObserver() {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        allCards.forEach((card) => card.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const newlyVisible = entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target)
+            .sort((a, b) => allCards.indexOf(a) - allCards.indexOf(b));
+
+          if (newlyVisible.length === 0) return;
+
+          newlyVisible.forEach((card, batchIdx) => {
+            card.style.setProperty('--stagger-i', Math.min(batchIdx, 6));
+            requestAnimationFrame(() => {
+              card.classList.add('is-visible');
+            });
+            observer.unobserve(card);
+          });
+        },
+        {
+          threshold: 0.06,
+          rootMargin: '0px 0px -18px 0px'
+        }
+      );
+
+      allCards.forEach((card) => observer.observe(card));
+    }
+
+    function replaySectionStagger(sectionEl) {
+      if (!sectionEl || prefersReducedMotion) return;
+
+      const titleEl = sectionEl.querySelector('.section-title');
+      if (titleEl) {
+        titleEl.classList.remove('pulse-highlight');
+        void titleEl.offsetWidth;
+        titleEl.classList.add('pulse-highlight');
+      }
+
+      const cardsInSection = Array.from(sectionEl.querySelectorAll('.rule-card')).filter(
+        (c) => c.style.display !== 'none'
+      );
+
+      cardsInSection.forEach((card, idx) => {
+        card.classList.remove('is-visible');
+        card.style.setProperty('--stagger-i', Math.min(idx, 7));
+        void card.offsetWidth;
+      });
+
+      requestAnimationFrame(() => {
+        cardsInSection.forEach((card) => {
+          card.classList.add('is-visible');
+        });
+      });
+    }
+
+    initStaggerObserver();
+
+    // ==========================================
+    // HEADER SEARCH FUNCTIONALITY
+    // ==========================================
+    const toggleSearchBtn = document.getElementById('toggleSearchBtn');
+    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchStatus = document.getElementById('searchStatus');
+    const noResultsBox = document.getElementById('noResultsBox');
+
+    const searchableTargets = [];
+    allCards.forEach((card) => {
+      card.querySelectorAll('.rule-name, .rule-namered, .rule-en, .rule-cn, .rule-desc, .rule-desc2, .penalty-effect').forEach((el) => {
+        searchableTargets.push({ el, originalHTML: el.innerHTML });
+      });
+    });
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightTextNodes(element, regex) {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.trim() !== '') {
+          textNodes.push(node);
+        }
+      }
+
+      textNodes.forEach((textNode) => {
+        const text = textNode.nodeValue;
+        if (!regex.test(text)) return;
+        regex.lastIndex = 0;
+
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIndex) {
+            frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    function filterRules(rawQuery) {
+      const query = rawQuery.trim();
+      clearSearchBtn.classList.toggle('visible', query.length > 0);
+
+      searchableTargets.forEach((item) => {
+        item.el.innerHTML = item.originalHTML;
+      });
+
+      if (!query) {
+        allCards.forEach((card) => {
+          card.style.display = '';
+          card.classList.add('is-visible');
+        });
+        allSections.forEach((sec) => (sec.style.display = ''));
+        searchStatus.classList.remove('visible');
+        noResultsBox.classList.remove('visible');
+        updateScrollAndParallax();
+        return;
+      }
+
+      const lowerQuery = query.toLowerCase();
+      const highlightRegex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+      let matchCount = 0;
+
+      allCards.forEach((card) => {
+        const textContent = card.textContent.toLowerCase();
+        const isMatch = textContent.includes(lowerQuery);
+        card.style.display = isMatch ? '' : 'none';
+
+        if (isMatch) {
+          card.style.setProperty('--stagger-i', Math.min(matchCount, 6));
+          card.classList.add('is-visible');
+          matchCount++;
+          card.querySelectorAll('.rule-name, .rule-namered, .rule-en, .rule-cn, .rule-desc, .rule-desc2, .penalty-effect').forEach((el) => {
+            highlightTextNodes(el, highlightRegex);
+          });
+        }
+      });
+
+      allSections.forEach((sec) => {
+        const visibleCard = sec.querySelector('.rule-card:not([style*="display: none"])');
+        sec.style.display = visibleCard ? '' : 'none';
+      });
+
+      searchStatus.textContent = `Ditemukan ${matchCount} aturan untuk "${query}"`;
+      searchStatus.classList.add('visible');
+      noResultsBox.classList.toggle('visible', matchCount === 0);
+      updateScrollAndParallax();
+    }
+
+    toggleSearchBtn.addEventListener('click', () => {
+      const isOpen = searchBarWrap.classList.toggle('open');
+      toggleSearchBtn.classList.toggle('active', isOpen);
+      if (isOpen) {
+        searchInput.focus();
+      } else {
+        searchInput.value = '';
+        filterRules('');
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      filterRules(e.target.value);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterRules('');
+      searchInput.focus();
+    });
+
+    // ==========================================
+    // SMOOTH NAV PILL SCROLL, QUICK-JUMP & PARALLAX
+    // ==========================================
+    const navPillsContainer = document.getElementById('navPills');
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const topHeader = document.getElementById('topHeader');
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const watermarkChars = Array.from(document.querySelectorAll('.wm-char'));
+
+    let currentActiveId = 'poin-struktur-utama';
+    let isClickScrolling = false;
+    let clickScrollTimer = null;
+
+    function activateNavPill(sectionId, forceCenter = false) {
+      if (!sectionId) return;
+      if (currentActiveId === sectionId && !forceCenter) return;
+      currentActiveId = sectionId;
+
+      navPills.forEach((pill) => {
+        const targetId = pill.getAttribute('href').replace('#', '');
+        const isTarget = targetId === sectionId;
+        pill.classList.toggle('active', isTarget);
+
+        if (isTarget) {
+          const containerRect = navPillsContainer.getBoundingClientRect();
+          const pillRect = pill.getBoundingClientRect();
+          const offset =
+            pillRect.left -
+            containerRect.left -
+            containerRect.width / 2 +
+            pillRect.width / 2;
+
+          navPillsContainer.scrollBy({
+            left: offset,
+            behavior: 'smooth'
+          });
+        }
+      });
+
+      document.querySelectorAll('.quick-grid-item').forEach((item) => {
+        item.classList.toggle('active-cat', item.dataset.target === sectionId);
+      });
+    }
+
+    function updateScrollAndParallax() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progressPct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+      if (scrollProgressBar) {
+        scrollProgressBar.style.width = `${progressPct}%`;
+      }
+      topHeader.classList.toggle('scrolled', scrollTop > 12);
+
+      // 8. Parallax Watermark Aksara Mahjong
+      if (!prefersReducedMotion) {
+        watermarkChars.forEach((charEl) => {
+          const speed = parseFloat(charEl.dataset.speed || '0.12');
+          charEl.style.transform = `translate3d(0, ${(scrollTop * speed).toFixed(1)}px, 0)`;
+        });
+      }
+
+      if (isClickScrolling) return;
+
+      const visibleSections = allSections.filter((sec) => sec.style.display !== 'none');
+      if (visibleSections.length === 0) return;
+
+      const headerOffset = topHeader.offsetHeight + 28;
+      let activeSection = visibleSections[0];
+
+      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+        activateNavPill('unduh-pdf');
+        return;
+      } else {
+        for (const sec of visibleSections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= headerOffset) {
+            activeSection = sec;
+          } else {
+            break;
+          }
+        }
+      }
+
+      activateNavPill(activeSection.id);
+    }
+
+    function smoothScrollToSection(targetId) {
+      if (searchInput.value.trim() !== '') {
+        searchInput.value = '';
+        filterRules('');
+      }
+
+      const targetSection = document.getElementById(targetId);
+      if (!targetSection) return;
+
+      isClickScrolling = true;
+      activateNavPill(targetId, true);
+
+      const headerHeight = topHeader.getBoundingClientRect().height;
+      const targetY = targetSection.getBoundingClientRect().top + window.scrollY - headerHeight - 14;
+
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
+
+      if (history.replaceState) {
+        history.replaceState(null, '', `#${targetId}`);
+      }
+
+      replaySectionStagger(targetSection);
+
+      clearTimeout(clickScrollTimer);
+      clickScrollTimer = setTimeout(() => {
+        isClickScrolling = false;
+      }, 850);
+    }
+
+    navPills.forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = pill.getAttribute('href').replace('#', '');
+        smoothScrollToSection(targetId);
+      });
+    });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        isClickScrolling = true;
+        activateNavPill('poin-struktur-utama', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        clearTimeout(clickScrollTimer);
+        clickScrollTimer = setTimeout(() => {
+          isClickScrolling = false;
+        }, 850);
+      });
+    }
+
+    // 3. Quick-Jump Drawer Builder & Handlers
+    const openQuickDrawerBtn = document.getElementById('openQuickDrawerBtn');
+    const closeQuickDrawerBtn = document.getElementById('closeQuickDrawerBtn');
+    const quickDrawerBackdrop = document.getElementById('quickDrawerBackdrop');
+    const quickGrid = document.getElementById('quickGrid');
+
+    navPills.forEach((pill, index) => {
+      const targetId = pill.getAttribute('href').replace('#', '');
+      const label = pill.textContent.trim();
+
+      const itemBtn = document.createElement('button');
+      itemBtn.type = 'button';
+      itemBtn.className = 'quick-grid-item' + (index === 0 ? ' active-cat' : '');
+      itemBtn.dataset.target = targetId;
+      itemBtn.style.setProperty('--q-i', index);
+      itemBtn.innerHTML = `<span class="quick-num-pill">${index + 1}</span><span>${label}</span>`;
+
+      itemBtn.addEventListener('click', () => {
+        quickDrawerBackdrop.classList.remove('open');
+        smoothScrollToSection(targetId);
+      });
+
+      quickGrid.appendChild(itemBtn);
+    });
+
+    openQuickDrawerBtn.addEventListener('click', () => {
+      quickDrawerBackdrop.classList.add('open');
+    });
+
+    closeQuickDrawerBtn.addEventListener('click', () => {
+      quickDrawerBackdrop.classList.remove('open');
+    });
+
+    quickDrawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === quickDrawerBackdrop) {
+        quickDrawerBackdrop.classList.remove('open');
+      }
+    });
+
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        hideTileTooltip();
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            updateScrollAndParallax();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateScrollAndParallax, { passive: true });
+    updateScrollAndParallax();
+
+    // ==========================================
+    // PERSISTENT FONT SIZE SETTINGS (±1px)
+    // ==========================================
+    const FONT_STORAGE_KEY = 'orama_font_delta_px';
+    const MIN_FONT_DELTA = -2;
+    const MAX_FONT_DELTA = 6;
+    const BASE_DESC_SIZE = 13;
+
+    const openFontModalBtn = document.getElementById('openFontModalBtn');
+    const closeFontBtn = document.getElementById('closeFontBtn');
+    const fontModal = document.getElementById('fontModal');
+    const decreaseFontBtn = document.getElementById('decreaseFontBtn');
+    const resetFontBtn = document.getElementById('resetFontBtn');
+    const increaseFontBtn = document.getElementById('increaseFontBtn');
+    const fontSizeIndicator = document.getElementById('fontSizeIndicator');
+
+    let currentFontDelta = 0;
+
+    function loadSavedFontDelta() {
+      const saved = parseInt(localStorage.getItem(FONT_STORAGE_KEY), 10);
+      if (!isNaN(saved)) {
+        currentFontDelta = Math.min(MAX_FONT_DELTA, Math.max(MIN_FONT_DELTA, saved));
+      }
+      applyFontDelta(currentFontDelta, false);
+    }
+
+    function applyFontDelta(delta, save = true) {
+      currentFontDelta = Math.min(MAX_FONT_DELTA, Math.max(MIN_FONT_DELTA, delta));
+      document.documentElement.style.setProperty('--font-delta', `${currentFontDelta}px`);
+
+      const activeSize = BASE_DESC_SIZE + currentFontDelta;
+      const diffLabel =
+        currentFontDelta === 0
+          ? 'Standar'
+          : currentFontDelta > 0
+          ? `+${currentFontDelta}px`
+          : `${currentFontDelta}px`;
+
+      fontSizeIndicator.textContent = `Ukuran Deskripsi: ${activeSize}px (${diffLabel})`;
+
+      decreaseFontBtn.disabled = currentFontDelta <= MIN_FONT_DELTA;
+      increaseFontBtn.disabled = currentFontDelta >= MAX_FONT_DELTA;
+      resetFontBtn.disabled = currentFontDelta === 0;
+
+      if (save) {
+        localStorage.setItem(FONT_STORAGE_KEY, String(currentFontDelta));
+      }
+    }
+
+    decreaseFontBtn.addEventListener('click', () => applyFontDelta(currentFontDelta - 1));
+    increaseFontBtn.addEventListener('click', () => applyFontDelta(currentFontDelta + 1));
+    resetFontBtn.addEventListener('click', () => applyFontDelta(0));
+
+    openFontModalBtn.addEventListener('click', () => fontModal.classList.add('open'));
+    closeFontBtn.addEventListener('click', () => fontModal.classList.remove('open'));
+    fontModal.addEventListener('click', (e) => {
+      if (e.target === fontModal) fontModal.classList.remove('open');
+    });
+
+    loadSavedFontDelta();
+
+    // ==========================================
+    // QRIS MODAL HANDLER
+    // ==========================================
+    const openQrisBtn = document.getElementById('openQrisBtn');
+    const closeQrisBtn = document.getElementById('closeQrisBtn');
+    const qrisModal = document.getElementById('qrisModal');
+
+    openQrisBtn.addEventListener('click', () => qrisModal.classList.add('open'));
+    closeQrisBtn.addEventListener('click', () => qrisModal.classList.remove('open'));
+    qrisModal.addEventListener('click', (e) => {
+      if (e.target === qrisModal) qrisModal.classList.remove('open');
+    });
+    
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('SW gagal terdaftar:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
