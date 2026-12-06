@@ -4681,123 +4681,190 @@
         }
 
         async function captureFinal() {
-            if (typeof html2canvas === 'undefined') {
-                return null;
+    if (typeof html2canvas === 'undefined') {
+        return null;
+    }
+    const canvas = await html2canvas(document.getElementById('final-capture'), {
+        backgroundColor: '#0F3333',
+        scale: Math.max(2, window.devicePixelRatio || 1),
+        useCORS: true,
+        onclone: (doc) => {
+            // 0. Rasterisasi SVG Joker ke <canvas> agar tidak ter-zoom raksasa
+            const origJokerImg = document.querySelector('#final-capture img[alt="Joker"]');
+            const clonedJokerImg = doc.querySelector('#final-capture img[alt="Joker"]');
+            if (origJokerImg && clonedJokerImg && origJokerImg.complete && origJokerImg.naturalWidth > 0) {
+                const c = doc.createElement('canvas');
+                const dpr = 3;
+                c.width = 52 * dpr;
+                c.height = 72 * dpr;
+                c.style.width = '52px';
+                c.style.height = '72px';
+                c.style.display = 'block';
+                c.style.margin = 'auto';
+
+                const ctx = c.getContext('2d');
+                const ratio = Math.min(c.width / origJokerImg.naturalWidth, c.height / origJokerImg.naturalHeight);
+                const drawW = origJokerImg.naturalWidth * ratio;
+                const drawH = origJokerImg.naturalHeight * ratio;
+                ctx.drawImage(origJokerImg, (c.width - drawW) / 2, (c.height - drawH) / 2, drawW, drawH);
+
+                clonedJokerImg.parentNode.replaceChild(c, clonedJokerImg);
             }
-            const canvas = await html2canvas(document.getElementById('final-capture'), {
-                backgroundColor: '#0F3333',
-                scale: Math.max(2, window.devicePixelRatio || 1),
-                useCORS: true,
-                onclone: (doc) => {
-                    // Konversi SVG Joker ke <canvas> agar ukurannya tidak ter-zoom raksasa oleh html2canvas
-                    const origJokerImg = document.querySelector('#final-capture img[alt="Joker"]');
-                    const clonedJokerImg = doc.querySelector('#final-capture img[alt="Joker"]');
-                    if (origJokerImg && clonedJokerImg && origJokerImg.complete && origJokerImg.naturalWidth > 0) {
-                        const c = doc.createElement('canvas');
-                        const dpr = 3;
-                        c.width = 52 * dpr;
-                        c.height = 72 * dpr;
-                        c.style.width = '52px';
-                        c.style.height = '72px';
-                        c.style.display = 'block';
-                        c.style.margin = 'auto';
 
-                        const ctx = c.getContext('2d');
-                        const ratio = Math.min(c.width / origJokerImg.naturalWidth, c.height / origJokerImg.naturalHeight);
-                        const drawW = origJokerImg.naturalWidth * ratio;
-                        const drawH = origJokerImg.naturalHeight * ratio;
-                        ctx.drawImage(origJokerImg, (c.width - drawW) / 2, (c.height - drawH) / 2, drawW, drawH);
+            // 1. Matikan seluruh animasi & kilau shimmer agar posisi & opacity 100% stabil
+            const fixStyle = doc.createElement('style');
+            fixStyle.textContent = `
+                .podium-reveal,
+                .win-count-reveal,
+                .badge-pop-in,
+                .records-reveal {
+                    opacity: 1 !important;
+                    transform: none !important;
+                    animation: none !important;
+                }
+                .champion-shimmer::after,
+                .title-shine-wrap::after {
+                    display: none !important;
+                    content: none !important;
+                }
+                .sparkle-dot {
+                    display: none !important;
+                }
+            `;
+            doc.head.appendChild(fixStyle);
 
-                        clonedJokerImg.parentNode.replaceChild(c, clonedJokerImg);
+            // 2. Sembunyikan accordion detail & ikon panah chevron saat ekspor gambar
+            doc.querySelectorAll('#final-capture [id^="podium-detail-"]').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            doc.querySelectorAll('#final-capture .fa-chevron-down').forEach(chev => {
+                chev.style.display = 'none';
+            });
+
+            // 3. Layout table-cell agar lingkaran peringkat, nama, & skor sejajar presisi
+            doc.querySelectorAll('#final-ranking > div').forEach(card => {
+                const mainRow = card.querySelector('.flex.items-center') || card;
+                const badge = mainRow.children[0];
+                const nameEl = mainRow.children[1];
+                const scoreEl = mainRow.children[2];
+
+                mainRow.style.display = 'table';
+                mainRow.style.width = '100%';
+                mainRow.style.boxSizing = 'border-box';
+
+                if (badge) {
+                    const badgeCell = doc.createElement('div');
+                    badgeCell.style.display = 'table-cell';
+                    badgeCell.style.verticalAlign = 'middle';
+                    badgeCell.style.width = '40px';
+
+                    badge.style.display = 'block';
+                    badge.style.width = '40px';
+                    badge.style.height = '40px';
+                    badge.style.textAlign = 'center';
+                    badge.style.lineHeight = '28px';
+                    badge.style.padding = '0';
+
+                    mainRow.insertBefore(badgeCell, badge);
+                    badgeCell.appendChild(badge);
+                }
+
+                if (nameEl) {
+                    nameEl.style.display = 'table-cell';
+                    nameEl.style.verticalAlign = 'middle';
+                    nameEl.style.width = '100%';
+                    nameEl.style.overflow = 'visible';
+                    nameEl.style.whiteSpace = 'normal';
+                    nameEl.style.wordBreak = 'break-word';
+                    nameEl.style.padding = '2px 12px 10px 12px';
+
+                    // Baris 1: Nama pemain (hapus overflow:hidden & flex tanpa memecah span menjadi block)
+                    const titleRow = nameEl.children[0];
+                    if (titleRow) {
+                        titleRow.style.display = 'block';
+                        titleRow.style.overflow = 'visible';
+                        titleRow.style.textOverflow = 'clip';
+                        titleRow.style.whiteSpace = 'normal';
+                        titleRow.style.lineHeight = '1.35';
+                        titleRow.style.paddingBottom = '2px';
+                        titleRow.querySelectorAll('span').forEach(sp => {
+                            sp.style.display = 'inline';
+                            sp.style.overflow = 'visible';
+                            sp.style.textOverflow = 'clip';
+                            sp.style.whiteSpace = 'normal';
+                        });
                     }
 
-                    // Matikan seluruh animasi, sparkles, dan efek gradient text pada dokumen kloning agar screenshot PNG bersih
-                    const fixStyle = doc.createElement('style');
-                    fixStyle.textContent = `
-                        .podium-reveal, .win-count-reveal, .fun-badge-pop, .records-reveal-anim, .joker-flip-anim {
-                            opacity: 1 !important;
-                            transform: none !important;
-                            animation: none !important;
-                        }
-                        .final-title-shine {
-                            background: none !important;
-                            -webkit-text-fill-color: #B5FFEB !important;
-                            color: #B5FFEB !important;
-                            animation: none !important;
-                        }
-                        .champion-shimmer::after, .champion-sparkle, .player-detail-accordion, .accordion-chevron {
-                            display: none !important;
-                            content: none !important;
-                        }
-                    `;
-                    doc.head.appendChild(fixStyle);
+                    // Baris 2: "Menang X kali dari Y ronde." (tetap inline agar 1 baris)
+                    const winRow = nameEl.children[1];
+                    if (winRow) {
+                        winRow.style.display = 'block';
+                        winRow.style.whiteSpace = 'normal';
+                        winRow.style.lineHeight = '1.35';
+                        winRow.querySelectorAll('span').forEach(sp => {
+                            sp.style.display = 'inline';
+                        });
+                    }
 
-                    doc.querySelectorAll('#final-ranking > div').forEach(outerCard => {
-                        const row = outerCard.querySelector('.final-card-main-row') || outerCard;
-                        const badge = row.children[0];
-                        const nameEl = row.children[1];
-                        const scoreEl = row.children[2];
+                    // Baris 3: Wadah pill gelar
+                    const badgesWrap = nameEl.children[2];
+                    if (badgesWrap) {
+                        badgesWrap.style.display = 'block';
+                        badgesWrap.style.marginTop = '4px';
+                    }
+                }
 
-                        row.style.display = 'table';
-                        row.style.width = '100%';
-                        row.style.boxSizing = 'border-box';
-
-                        if (badge) {
-                            const badgeCell = doc.createElement('div');
-                            badgeCell.style.display = 'table-cell';
-                            badgeCell.style.verticalAlign = 'middle';
-                            badgeCell.style.width = '40px';
-
-                            badge.style.display = 'block';
-                            badge.style.width = '40px';
-                            badge.style.height = '40px';
-                            badge.style.textAlign = 'center';
-                            badge.style.lineHeight = '28px';
-                            badge.style.padding = '0';
-
-                            row.insertBefore(badgeCell, badge);
-                            badgeCell.appendChild(badge);
-                        }
-
-                        if (nameEl) {
-                            nameEl.style.display = 'table-cell';
-                            nameEl.style.verticalAlign = 'middle';
-                            nameEl.style.width = '100%';
-                            nameEl.style.overflow = 'visible';
-                            nameEl.style.whiteSpace = 'normal';
-                            nameEl.style.wordBreak = 'break-word';
-                            nameEl.style.lineHeight = '1.3';
-                            nameEl.style.padding = '2px 12px 10px 12px';
-
-                            nameEl.querySelectorAll('span').forEach(span => {
-                                span.style.overflow = 'visible';
-                                span.style.textOverflow = 'clip';
-                                span.style.whiteSpace = 'normal';
-                                span.style.lineHeight = '1.3';
-                            });
-                        }
-
-                        if (scoreEl) {
-                            scoreEl.style.display = 'table-cell';
-                            scoreEl.style.verticalAlign = 'middle';
-                            scoreEl.style.textAlign = 'right';
-                            scoreEl.style.whiteSpace = 'nowrap';
-                            scoreEl.style.lineHeight = '1';
-                            scoreEl.style.paddingBottom = '18px';
-                            scoreEl.style.paddingRight = '10px';
-                            scoreEl.style.position = 'static';
-                        }
-                    });
-
-                    doc.querySelectorAll('#final-capture .crown-badge').forEach(crown => {
-                        crown.style.display = 'inline-block';
-                        crown.style.marginBottom = '4px';
-                        crown.style.marginRight = '4px';
-                    });
+                if (scoreEl) {
+                    scoreEl.style.display = 'table-cell';
+                    scoreEl.style.verticalAlign = 'middle';
+                    scoreEl.style.textAlign = 'right';
+                    scoreEl.style.whiteSpace = 'nowrap';
+                    scoreEl.style.lineHeight = '1';
+                    scoreEl.style.paddingBottom = '18px';
+                    scoreEl.style.paddingRight = '8px';
+                    scoreEl.style.position = 'static';
                 }
             });
-            return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+
+            // 4. Rapikan pill Fun Badges (targetkan semua pill rounded-full di dalam .final-name)
+            doc.querySelectorAll('#final-capture .final-name .rounded-full').forEach(pill => {
+                pill.style.setProperty('display', 'inline-block', 'important');
+                pill.style.setProperty('width', 'auto', 'important');
+                pill.style.setProperty('height', '22px', 'important');
+                pill.style.setProperty('line-height', '22px', 'important');
+                pill.style.setProperty('padding', '0 9px', 'important');
+                pill.style.setProperty('vertical-align', 'middle', 'important');
+                pill.style.setProperty('white-space', 'nowrap', 'important');
+                pill.style.setProperty('margin-top', '3px', 'important');
+                pill.style.setProperty('margin-right', '4px', 'important');
+
+                // Bungkus teks mentah & angkat seluruh isi pill ke tengah vertikal
+                Array.from(pill.childNodes).forEach(node => {
+                    if (node.nodeType === 3 && node.textContent.trim()) {
+                        const wrap = doc.createElement('span');
+                        wrap.textContent = node.textContent;
+                        node.parentNode.replaceChild(wrap, node);
+                    }
+                });
+                pill.querySelectorAll('span, i').forEach(el => {
+                    el.style.setProperty('display', 'inline-block', 'important');
+                    el.style.setProperty('position', 'relative', 'important');
+                    el.style.setProperty('top', '-5px', 'important');
+                    el.style.setProperty('line-height', '1', 'important');
+                });
+            });
+
+            // 5. Sejajarkan ikon mahkota
+            doc.querySelectorAll('#final-capture .crown-badge').forEach(crown => {
+                crown.style.display = 'inline-block';
+                crown.style.verticalAlign = 'middle';
+                crown.style.marginBottom = '3px';
+                crown.style.marginRight = '4px';
+            });
         }
+    });
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
 
         function finalFileName() {
             const d = new Date(finishedAt || Date.now());
