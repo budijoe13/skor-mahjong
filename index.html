@@ -848,6 +848,80 @@
         .record-holder-glow {
             animation: recordNameGoldGlow 1.1s ease-out forwards;
         }
+
+        /* ========================================================= */
+        /* 12. INTRO MEJA MAHJONG & MORPH KE PAPAN SKOR UTAMA        */
+        /* ========================================================= */
+        #mj-intro-table {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+            will-change: opacity, transform;
+        }
+        #mj-intro-table.table-fading {
+            opacity: 0;
+            transform: scale(0.84);
+        }
+        #mj-intro-rotator {
+            transform: rotate(0deg);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        #mj-intro-rotator.rotated-45 {
+            transform: rotate(45deg);
+        }
+        .mj-wind-badge {
+            transform: translate(-50%, -50%) rotate(0deg);
+            opacity: 1;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-radius 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.5s ease,
+                        border-color 0.5s ease,
+                        opacity 0.34s ease-out,
+                        box-shadow 0.4s ease;
+            will-change: transform, left, top, width, height, opacity;
+        }
+        .mj-wind-badge img,
+        .mj-wind-badge span {
+            transition: opacity 0.28s ease-out, transform 0.35s ease-out;
+        }
+        #mj-intro-rotator.rotated-45 .mj-wind-badge {
+            transform: translate(-50%, -50%) rotate(-45deg);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.8), 0 6px 14px rgba(0, 0, 0, 0.45);
+        }
+        /* Fase morph: 4 bingkai pemain bergerak ke posisi masing-masing sambil resize ke ukuran kartu papan skor */
+        #mj-intro-rotator.players-morphing .mj-wind-badge {
+            background-color: #0c3333;
+            border-color: rgba(52, 211, 153, 0.35);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+        }
+        #mj-intro-rotator.players-morphing .mj-badge-p1 {
+            border-color: rgba(245, 158, 11, 0.7);
+        }
+        #mj-intro-rotator.players-morphing .mj-wind-badge img,
+        #mj-intro-rotator.players-morphing .mj-wind-badge span {
+            opacity: 0;
+            transform: scale(0.82);
+        }
+        #mj-intro-rotator.players-morph-fade .mj-wind-badge {
+            opacity: 0;
+        }
+        @keyframes scoreboardCardsReveal {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        .scoreboard-reveal-anim {
+            animation: scoreboardCardsReveal 0.38s ease-out forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -994,9 +1068,54 @@
                 </div>
             </div>
 
-            <!-- Scoreboard Grid (2x2 Mahjong Seating) -->
-            <div class="grid grid-cols-2 gap-3" id="scoreboard-grid">
-                <!-- Dynamic Player Cards -->
+            <!-- Scoreboard Wrapper + Intro Meja Mahjong -->
+            <div id="scoreboard-stage-wrapper" class="relative">
+                <!-- Overlay Intro Meja Mahjong -->
+                <div id="mahjong-table-intro" onclick="finishMahjongTableIntro()" title="Ketuk untuk lewati animasi"
+                     class="hidden absolute inset-0 z-20 flex items-center justify-center cursor-pointer select-none">
+                    <!-- Wadah Rotasi (Ruang Orbit Pemain di Luar Meja) -->
+                    <div id="mj-intro-rotator" class="relative w-[240px] h-[240px] sm:w-[260px] sm:h-[260px] flex items-center justify-center">
+                        <!-- Gambar Meja Mahjong (Fade Out Lebih Dulu) -->
+                        <img id="mj-intro-table"
+                             src="table.svg"
+                             onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/table.svg';"
+                             alt="Meja Mahjong"
+                             class="w-[106px] h-[106px] sm:w-[118px] sm:h-[118px] object-contain rounded-2xl shadow-2xl">
+
+                        <!-- KIRI (Di Luar Meja): Timur -> Pemain 1 (Kartu Kiri-Atas) -->
+                        <div id="mj-intro-badge-0" data-init-left="9%" data-init-top="50%" style="left: 9%; top: 50%;"
+                             class="mj-wind-badge mj-badge-p1 w-[68px] h-[62px] sm:w-[76px] sm:h-[68px] overflow-hidden absolute flex flex-col items-center justify-center bg-white border-2 border-amber-400 rounded-xl p-1 shadow-lg">
+                            <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/04-east-wind.svg" alt="Timur" class="w-8 h-10 sm:w-9 sm:h-11 object-contain shrink-0">
+                            <span id="mj-intro-name-0" class="w-full text-center truncate text-[9px] font-black tracking-tight text-[#082424] leading-tight mt-0.5 px-0.5">Pemain 1</span>
+                        </div>
+
+                        <!-- BAWAH (Di Luar Meja): Selatan -> Pemain 2 (Kartu Kiri-Bawah) -->
+                        <div id="mj-intro-badge-1" data-init-left="50%" data-init-top="91%" style="left: 50%; top: 91%;"
+                             class="mj-wind-badge mj-badge-p2 w-[68px] h-[62px] sm:w-[76px] sm:h-[68px] overflow-hidden absolute flex flex-col items-center justify-center bg-white border-2 border-emerald-400 rounded-xl p-1 shadow-lg">
+                            <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/05-south-wind.svg" alt="Selatan" class="w-8 h-10 sm:w-9 sm:h-11 object-contain shrink-0">
+                            <span id="mj-intro-name-1" class="w-full text-center truncate text-[9px] font-black tracking-tight text-[#082424] leading-tight mt-0.5 px-0.5">Pemain 2</span>
+                        </div>
+
+                        <!-- KANAN (Di Luar Meja): Barat -> Pemain 3 (Kartu Kanan-Bawah) -->
+                        <div id="mj-intro-badge-2" data-init-left="91%" data-init-top="50%" style="left: 91%; top: 50%;"
+                             class="mj-wind-badge mj-badge-p3 w-[68px] h-[62px] sm:w-[76px] sm:h-[68px] overflow-hidden absolute flex flex-col items-center justify-center bg-white border-2 border-emerald-400 rounded-xl p-1 shadow-lg">
+                            <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/06-west-wind.svg" alt="Barat" class="w-8 h-10 sm:w-9 sm:h-11 object-contain shrink-0">
+                            <span id="mj-intro-name-2" class="w-full text-center truncate text-[9px] font-black tracking-tight text-[#082424] leading-tight mt-0.5 px-0.5">Pemain 3</span>
+                        </div>
+
+                        <!-- ATAS (Di Luar Meja): Utara -> Pemain 4 (Kartu Kanan-Atas) -->
+                        <div id="mj-intro-badge-3" data-init-left="50%" data-init-top="9%" style="left: 50%; top: 9%;"
+                             class="mj-wind-badge mj-badge-p4 w-[68px] h-[62px] sm:w-[76px] sm:h-[68px] overflow-hidden absolute flex flex-col items-center justify-center bg-white border-2 border-emerald-400 rounded-xl p-1 shadow-lg">
+                            <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/07-north-wind.svg" alt="Utara" class="w-8 h-10 sm:w-9 sm:h-11 object-contain shrink-0">
+                            <span id="mj-intro-name-3" class="w-full text-center truncate text-[9px] font-black tracking-tight text-[#082424] leading-tight mt-0.5 px-0.5">Pemain 4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoreboard Grid (2x2 Mahjong Seating) -->
+                <div class="grid grid-cols-2 gap-3 transition-opacity duration-300" id="scoreboard-grid">
+                    <!-- Dynamic Player Cards -->
+                </div>
             </div>
 
             <!-- HOST CONTROLS PANEL -->
@@ -2616,11 +2735,157 @@
             showToast('Keluar dari Room Online.');
         }
 
+        let mahjongTableIntroTimers = [];
+
+        function clearMahjongTableIntroTimers() {
+            mahjongTableIntroTimers.forEach(id => clearTimeout(id));
+            mahjongTableIntroTimers = [];
+        }
+
+        function resetMahjongIntroBadges() {
+            for (let i = 0; i < 4; i++) {
+                const badge = document.getElementById(`mj-intro-badge-${i}`);
+                if (!badge) continue;
+                badge.style.left = badge.dataset.initLeft || '';
+                badge.style.top = badge.dataset.initTop || '';
+                badge.style.width = '';
+                badge.style.height = '';
+            }
+        }
+
+        function morphBadgesToScoreboardCards() {
+            const rotatorEl = document.getElementById('mj-intro-rotator');
+            const gridEl = document.getElementById('scoreboard-grid');
+            if (!rotatorEl || !gridEl) return;
+
+            // Kunci dimensi piksel awal tiap kartu sebelum transisi ukuran dimulai
+            for (let i = 0; i < 4; i++) {
+                const badge = document.getElementById(`mj-intro-badge-${i}`);
+                if (!badge) continue;
+                badge.style.width = `${badge.offsetWidth}px`;
+                badge.style.height = `${badge.offsetHeight}px`;
+            }
+            void rotatorEl.offsetWidth;
+
+            // Pusat wadah rotasi & ukuran lokalnya (rotasi 45° searah jarum jam)
+            const rotRect = rotatorEl.getBoundingClientRect();
+            const cx = rotRect.left + rotRect.width / 2;
+            const cy = rotRect.top + rotRect.height / 2;
+            const rw = rotatorEl.offsetWidth;
+            const rh = rotatorEl.offsetHeight;
+            const SQRT2_2 = Math.SQRT1_2;
+
+            // Pemetaan Pemain (0..3) ke urutan slot DOM di #scoreboard-grid (SEAT_ORDER = [0, 3, 1, 2])
+            const badgeToGridIdx = [0, 2, 3, 1];
+
+            rotatorEl.classList.add('rotated-45', 'players-morphing');
+
+            for (let i = 0; i < 4; i++) {
+                const badge = document.getElementById(`mj-intro-badge-${i}`);
+                const cardEl = gridEl.children[badgeToGridIdx[i]];
+                if (!badge || !cardEl) continue;
+
+                const cardRect = cardEl.getBoundingClientRect();
+                const tx = cardRect.left + cardRect.width / 2;
+                const ty = cardRect.top + cardRect.height / 2;
+
+                // Konversi delta koordinat layar (dx, dy) ke sumbu lokal rotator (-45°)
+                const dx = tx - cx;
+                const dy = ty - cy;
+                const u = (dx + dy) * SQRT2_2;
+                const v = (-dx + dy) * SQRT2_2;
+
+                badge.style.left = `${(rw / 2 + u).toFixed(2)}px`;
+                badge.style.top = `${(rh / 2 + v).toFixed(2)}px`;
+                badge.style.width = `${cardRect.width.toFixed(2)}px`;
+                badge.style.height = `${cardRect.height.toFixed(2)}px`;
+            }
+        }
+
+        function finishMahjongTableIntro() {
+            clearMahjongTableIntroTimers();
+            const introEl = document.getElementById('mahjong-table-intro');
+            const rotatorEl = document.getElementById('mj-intro-rotator');
+            const tableEl = document.getElementById('mj-intro-table');
+            const gridEl = document.getElementById('scoreboard-grid');
+
+            if (introEl && !introEl.classList.contains('hidden')) {
+                if (tableEl) tableEl.classList.add('table-fading');
+                morphBadgesToScoreboardCards();
+
+                // Setelah ukuran & posisi frame hampir menyatu dengan papan skor, lakukan cross-fade halus
+                const revealTimer = setTimeout(() => {
+                    if (rotatorEl) rotatorEl.classList.add('players-morph-fade');
+                    if (gridEl) {
+                        gridEl.classList.remove('opacity-0', 'pointer-events-none', 'scoreboard-reveal-anim');
+                        void gridEl.offsetWidth;
+                        gridEl.classList.add('scoreboard-reveal-anim');
+                    }
+                }, 380);
+
+                // Bersihkan overlay setelah transisi morph & cross-fade selesai sepenuhnya
+                const hideTimer = setTimeout(() => {
+                    introEl.classList.add('hidden');
+                    if (tableEl) tableEl.classList.remove('table-fading');
+                    if (rotatorEl) rotatorEl.classList.remove('rotated-45', 'players-morphing', 'players-morph-fade');
+                    resetMahjongIntroBadges();
+                }, 740);
+
+                mahjongTableIntroTimers.push(revealTimer, hideTimer);
+            } else if (gridEl) {
+                gridEl.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function playMahjongTableIntro() {
+            clearMahjongTableIntroTimers();
+            const introEl = document.getElementById('mahjong-table-intro');
+            const rotatorEl = document.getElementById('mj-intro-rotator');
+            const tableEl = document.getElementById('mj-intro-table');
+            const gridEl = document.getElementById('scoreboard-grid');
+            if (!introEl || !rotatorEl || !tableEl || !gridEl) return;
+
+            // Isi nama asli masing-masing pemain pada 4 kartu
+            players.forEach((p, idx) => {
+                const nameLabel = document.getElementById(`mj-intro-name-${idx}`);
+                if (nameLabel && p && p.name) {
+                    nameLabel.innerText = p.name;
+                }
+            });
+
+            // 1. Reset posisi & ukuran awal (0°), sembunyikan papan skor utama sementara (tetap terukur di layout)
+            gridEl.classList.remove('scoreboard-reveal-anim');
+            gridEl.classList.add('opacity-0', 'pointer-events-none');
+
+            tableEl.classList.remove('table-fading');
+            rotatorEl.classList.remove('rotated-45', 'players-morphing', 'players-morph-fade');
+            resetMahjongIntroBadges();
+            introEl.classList.remove('hidden');
+
+            // 2. Putar meja & 4 kartu pemain 45° searah jarum jam
+            const rotateTimer = setTimeout(() => {
+                rotatorEl.classList.add('rotated-45');
+                playSubtlePopSound();
+            }, 550);
+
+            // 3. Setelah rotasi selesai, meja fade out lebih dulu hingga hilang
+            const tableFadeTimer = setTimeout(() => {
+                tableEl.classList.add('table-fading');
+            }, 1480);
+
+            // 4. Setelah meja hilang, ke-4 bingkai pemain bergerak ke posisi masing-masing sambil resize ke papan skor utama
+            const morphTimer = setTimeout(() => {
+                finishMahjongTableIntro();
+            }, 1900);
+
+            mahjongTableIntroTimers.push(rotateTimer, tableFadeTimer, morphTimer);
+        }
         function showDashboard(animateTransition = true) {
             const setupEl = document.getElementById('screen-setup');
             const dashEl = document.getElementById('screen-dashboard');
             const roundBadge = document.getElementById('round-counter-badge');
 
+            const isFirstEnterFromSetup = setupEl && !setupEl.classList.contains('hidden');
             const wasHidden = dashEl && dashEl.classList.contains('hidden');
             if (setupEl) setupEl.classList.add('hidden');
             if (dashEl) {
@@ -2634,6 +2899,10 @@
             updateControlPermissionsUI();
             renderScoreboard();
             renderHistory();
+
+            if (isFirstEnterFromSetup) {
+                playMahjongTableIntro();
+            }
         }
 
         function initAppOnLoad() {
