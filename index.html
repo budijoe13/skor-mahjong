@@ -4689,37 +4689,48 @@
         scale: Math.max(2, window.devicePixelRatio || 1),
         useCORS: true,
         onclone: (doc) => {
-            // 0. Rasterisasi SVG Joker ke <canvas> agar tidak ter-zoom raksasa
+            // 0. Rasterisasi SVG Joker menggunakan ukuran render aktual di layar agar proporsinya identik (tidak stretch)
             const origJokerImg = document.querySelector('#final-capture img[alt="Joker"]');
             const clonedJokerImg = doc.querySelector('#final-capture img[alt="Joker"]');
             if (origJokerImg && clonedJokerImg && origJokerImg.complete && origJokerImg.naturalWidth > 0) {
+                const rect = origJokerImg.getBoundingClientRect();
+                const renderW = Math.round(rect.width) || 52;
+                const renderH = Math.round(rect.height) || 72;
+
                 const c = doc.createElement('canvas');
                 const dpr = 3;
-                c.width = 52 * dpr;
-                c.height = 72 * dpr;
-                c.style.width = '52px';
-                c.style.height = '72px';
+                c.width = renderW * dpr;
+                c.height = renderH * dpr;
+                c.style.width = `${renderW}px`;
+                c.style.height = `${renderH}px`;
                 c.style.display = 'block';
                 c.style.margin = 'auto';
 
                 const ctx = c.getContext('2d');
-                const ratio = Math.min(c.width / origJokerImg.naturalWidth, c.height / origJokerImg.naturalHeight);
-                const drawW = origJokerImg.naturalWidth * ratio;
-                const drawH = origJokerImg.naturalHeight * ratio;
-                ctx.drawImage(origJokerImg, (c.width - drawW) / 2, (c.height - drawH) / 2, drawW, drawH);
+                ctx.drawImage(origJokerImg, 0, 0, c.width, c.height);
 
                 clonedJokerImg.parentNode.replaceChild(c, clonedJokerImg);
             }
 
-            // 1. Matikan seluruh animasi & kilau shimmer agar posisi & opacity 100% stabil
+            // 1. Matikan seluruh animasi, gradient text-fill, & kilau shimmer agar teks & pill muncul 100% jelas
             const fixStyle = doc.createElement('style');
             fixStyle.textContent = `
                 .podium-reveal,
                 .win-count-reveal,
+                .fun-badge-pop,
                 .badge-pop-in,
-                .records-reveal {
+                .records-reveal-anim,
+                .joker-flip-anim {
                     opacity: 1 !important;
                     transform: none !important;
+                    animation: none !important;
+                }
+                .final-title-shine {
+                    background: none !important;
+                    -webkit-background-clip: border-box !important;
+                    background-clip: border-box !important;
+                    -webkit-text-fill-color: #B5FFEB !important;
+                    color: #B5FFEB !important;
                     animation: none !important;
                 }
                 .champion-shimmer::after,
@@ -4727,6 +4738,7 @@
                     display: none !important;
                     content: none !important;
                 }
+                .champion-sparkle,
                 .sparkle-dot {
                     display: none !important;
                 }
@@ -4734,16 +4746,16 @@
             doc.head.appendChild(fixStyle);
 
             // 2. Sembunyikan accordion detail & ikon panah chevron saat ekspor gambar
-            doc.querySelectorAll('#final-capture [id^="podium-detail-"]').forEach(detail => {
+            doc.querySelectorAll('#final-capture .player-detail-accordion, #final-capture [id^="podium-detail-"]').forEach(detail => {
                 detail.style.display = 'none';
             });
-            doc.querySelectorAll('#final-capture .fa-chevron-down').forEach(chev => {
+            doc.querySelectorAll('#final-capture .accordion-chevron, #final-capture .fa-chevron-down').forEach(chev => {
                 chev.style.display = 'none';
             });
 
             // 3. Layout table-cell agar lingkaran peringkat, nama, & skor sejajar presisi
             doc.querySelectorAll('#final-ranking > div').forEach(card => {
-                const mainRow = card.querySelector('.flex.items-center') || card;
+                const mainRow = card.querySelector('.final-card-main-row') || card.querySelector('.flex.items-center') || card;
                 const badge = mainRow.children[0];
                 const nameEl = mainRow.children[1];
                 const scoreEl = mainRow.children[2];
@@ -4778,7 +4790,7 @@
                     nameEl.style.wordBreak = 'break-word';
                     nameEl.style.padding = '2px 12px 10px 12px';
 
-                    // Baris 1: Nama pemain (hapus overflow:hidden & flex tanpa memecah span menjadi block)
+                    // Baris 1: Nama pemain
                     const titleRow = nameEl.children[0];
                     if (titleRow) {
                         titleRow.style.display = 'block';
@@ -4795,7 +4807,7 @@
                         });
                     }
 
-                    // Baris 2: "Menang X kali dari Y ronde." (tetap inline agar 1 baris)
+                    // Baris 2: "Menang X kali dari Y ronde."
                     const winRow = nameEl.children[1];
                     if (winRow) {
                         winRow.style.display = 'block';
@@ -4826,8 +4838,11 @@
                 }
             });
 
-            // 4. Rapikan pill Fun Badges (targetkan semua pill rounded-full di dalam .final-name)
+            // 4. Rapikan pill Fun Badges & paksa tampil penuh
             doc.querySelectorAll('#final-capture .final-name .rounded-full').forEach(pill => {
+                pill.style.setProperty('opacity', '1', 'important');
+                pill.style.setProperty('transform', 'none', 'important');
+                pill.style.setProperty('animation', 'none', 'important');
                 pill.style.setProperty('display', 'inline-block', 'important');
                 pill.style.setProperty('width', 'auto', 'important');
                 pill.style.setProperty('height', '22px', 'important');
@@ -4838,7 +4853,6 @@
                 pill.style.setProperty('margin-top', '3px', 'important');
                 pill.style.setProperty('margin-right', '4px', 'important');
 
-                // Bungkus teks mentah & angkat seluruh isi pill ke tengah vertikal
                 Array.from(pill.childNodes).forEach(node => {
                     if (node.nodeType === 3 && node.textContent.trim()) {
                         const wrap = doc.createElement('span');
