@@ -658,24 +658,57 @@
             transform-style: preserve-3d;
         }
 
-        /* Shine Sweep Satu Kali pada Judul SKOR MAHJONG HARI INI */
-        @keyframes titleShineSweepOnce {
-            0% { background-position: -150% 0; }
-            100% { background-position: 250% 0; }
+        /* Shine Sweep GPU-Accelerated pada Judul SKOR MAHJONG HARI INI */
+        @keyframes titleGlintMaskSweep {
+            0% { transform: translateX(-105%); }
+            42%, 100% { transform: translateX(105%); }
         }
-        .final-title-shine {
-            background: linear-gradient(
+        @keyframes titleGlintTextCounter {
+            0% { transform: translateX(105%); }
+            42%, 100% { transform: translateX(-105%); }
+        }
+        .final-title-base {
+            display: block;
+            color: #B5FFEB;
+            text-shadow: 0 0 12px rgba(181, 255, 235, 0.28);
+        }
+        .final-title-glint-mask {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0;
+            -webkit-mask-image: linear-gradient(
                 110deg,
-                #B5FFEB 32%,
-                #FDE047 48%,
-                #FFFFFF 52%,
-                #B5FFEB 68%
+                transparent 28%,
+                rgba(0, 0, 0, 0.85) 45%,
+                #000000 50%,
+                rgba(0, 0, 0, 0.85) 55%,
+                transparent 72%
             );
-            background-size: 220% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: titleShineSweepOnce 1.15s ease-in-out 0.25s 1 forwards;
+            mask-image: linear-gradient(
+                110deg,
+                transparent 28%,
+                rgba(0, 0, 0, 0.85) 45%,
+                #000000 50%,
+                rgba(0, 0, 0, 0.85) 55%,
+                transparent 72%
+            );
+            will-change: transform;
+        }
+        .final-title-glint-text {
+            display: block;
+            width: 100%;
+            color: #FFFBEB;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.95), 0 0 20px rgba(255, 255, 255, 0.85);
+            will-change: transform;
+        }
+        .final-title-shine .final-title-glint-mask {
+            opacity: 1;
+            animation: titleGlintMaskSweep 3.2s ease-in-out 0.35s infinite;
+        }
+        .final-title-shine .final-title-glint-text {
+            animation: titleGlintTextCounter 3.2s ease-in-out 0.35s infinite;
         }
 
         /* Animasi Podium Peringkat Muncul Bertahap */
@@ -922,9 +955,309 @@
         .scoreboard-reveal-anim {
             animation: scoreboardCardsReveal 0.38s ease-out forwards;
         }
+
+        /* ========================================================= */
+        /* SPLASH SCREEN OVERLAY (3.0 DETIK / TAP TO SKIP)           */
+        /* ========================================================= */
+        body.splash-active {
+            overflow: hidden !important;
+        }
+
+        #splash-overlay {
+            --sp-bg-top: #0E5A54;
+            --sp-bg-mid: #08403C;
+            --sp-bg-deep: #04221F;
+            --sp-tile-ivory: #FFFDF9;
+            --sp-gold: #F6C344;
+            --sp-mint: #B5FFEB;
+            --sp-text-light: #F9F5F1;
+
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% 42%, var(--sp-bg-top) 0%, var(--sp-bg-mid) 54%, var(--sp-bg-deep) 100%);
+            color: var(--sp-text-light);
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: pointer;
+            opacity: 1;
+            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity;
+        }
+
+        #splash-overlay.splash-fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #splash-overlay * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #splash-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Getaran kamera mikro saat Joker mendarat (Superhero Landing) */
+        @keyframes cameraImpactShake {
+            0%   { transform: translate3d(0, 0, 0); }
+            20%  { transform: translate3d(0, 7px, 0); }
+            45%  { transform: translate3d(0, -4px, 0); }
+            70%  { transform: translate3d(0, 2px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        #splash-stage.impact-shake {
+            animation: cameraImpactShake 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #splash-overlay .floor-glow {
+            position: absolute;
+            top: 53%;
+            left: 50%;
+            width: min(520px, 90vw);
+            height: 90px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(181, 255, 235, 0.12) 0%, rgba(8, 64, 60, 0) 72%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #fx-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #splash-overlay .center-lockup {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: -12px;
+        }
+
+        #splash-overlay .hero-landing-zone {
+            position: relative;
+            width: 136px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #hero-floor-shadow {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 132px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 74%);
+            transform: translateX(-50%) scale(0.2);
+            opacity: 0;
+            transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+            pointer-events: none;
+        }
+        #hero-floor-shadow.landed {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        #hero-shockwave {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            width: 40px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2.5px solid rgba(246, 195, 68, 0.85);
+            box-shadow: 0 0 16px rgba(181, 255, 235, 0.6);
+            transform: translateX(-50%) scale(0.3);
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes shockwaveExpand {
+            0% {
+                opacity: 0.95;
+                transform: translateX(-50%) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) scale(5.4);
+            }
+        }
+        #hero-shockwave.active {
+            animation: shockwaveExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Kartu Besar Mahjong Joker (44-joker-clown.svg) */
+        #hero-joker-tile {
+            position: relative;
+            width: 122px;
+            height: 164px;
+            border-radius: 20px;
+            background: linear-gradient(160deg, #FFFFFF 0%, var(--sp-tile-ivory) 72%, #F1E9DC 100%);
+            border: 3px solid var(--sp-gold);
+            box-shadow:
+                0 7px 0 #0B5E44,
+                0 10px 0 #063829,
+                0 22px 38px rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            opacity: 0;
+            transform: translate3d(0, -420px, 0) scale(0.88);
+            transform-origin: bottom center;
+            will-change: transform, opacity;
+            overflow: hidden;
+        }
+
+        @keyframes superheroDropLand {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, -420px, 0) scaleX(0.92) scaleY(1.08);
+            }
+            56% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scaleX(0.96) scaleY(1.04);
+            }
+            70% {
+                opacity: 1;
+                transform: translate3d(0, 3px, 0) scaleX(1.16) scaleY(0.84);
+            }
+            86% {
+                opacity: 1;
+                transform: translate3d(0, -1px, 0) scaleX(0.97) scaleY(1.03);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+            }
+        }
+        #hero-joker-tile.hero-landing {
+            animation: superheroDropLand 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #hero-joker-tile::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+            transform: skewX(-22deg);
+            pointer-events: none;
+        }
+        @keyframes heroShimmer {
+            0% { left: -130%; }
+            100% { left: 180%; }
+        }
+        #hero-joker-tile.shimmer::after {
+            animation: heroShimmer 0.75s ease-out forwards;
+        }
+
+        #hero-joker-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        #splash-overlay .title-block {
+            margin-top: 26px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #app-title {
+            font-size: clamp(1.85rem, 6.8vw, 2.75rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            color: var(--sp-text-light);
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(16px) scale(0.94);
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #app-title.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        #app-title span {
+            color: var(--sp-mint);
+        }
+
+        #app-subtitle {
+            margin-top: 8px;
+            font-size: clamp(0.82rem, 3vw, 0.98rem);
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: lowercase;
+            color: var(--sp-gold);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.38s ease-out, transform 0.38s ease-out;
+        }
+        #app-subtitle.visible {
+            opacity: 0.95;
+            transform: translateY(0);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col font-sans antialiased splash-active">
+
+    <!-- ========================================== -->
+    <!-- SPLASH SCREEN OVERLAY (3.0 DETIK)          -->
+    <!-- ========================================== -->
+    <div id="splash-overlay" role="button" tabindex="0" aria-label="Splash Screen SKOR MAHJONG — Ketuk untuk masuk">
+        <div id="splash-stage">
+            <div class="floor-glow"></div>
+            <canvas id="fx-canvas"></canvas>
+
+            <div class="center-lockup">
+                <div class="hero-landing-zone">
+                    <div id="hero-shockwave"></div>
+                    <div id="hero-floor-shadow"></div>
+                    <div id="hero-joker-tile">
+                        <img
+                            src="svg/44-joker-clown.svg"
+                            onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/44-joker-clown.svg';"
+                            alt="Joker Mahjong"
+                        >
+                    </div>
+                </div>
+
+                <div class="title-block">
+                    <h1 id="app-title">SKOR <span>MAHJONG</span></h1>
+                    <p id="app-subtitle">by budijoe</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Confetti Overlay Canvas -->
     <canvas id="confettiCanvas"></canvas>
@@ -1208,7 +1541,12 @@
 
                     <!-- Blok Informasi Teks (Kanan) -->
                     <div class="text-left space-y-0.5">
-                        <h2 id="final-header-title" class="text-lg sm:text-xl font-black tracking-wider uppercase text-mjtitle leading-tight">SKOR MAHJONG HARI INI</h2>
+                        <h2 id="final-header-title" class="text-lg sm:text-xl font-black tracking-wider uppercase text-mjtitle leading-tight relative block">
+                            <span class="final-title-base">SKOR MAHJONG HARI INI</span>
+                            <span aria-hidden="true" class="final-title-glint-mask">
+                                <span class="final-title-glint-text">SKOR MAHJONG HARI INI</span>
+                            </span>
+                        </h2>
                         <p class="text-[11px] font-semibold text-mjmuted">Sistem Bandung YDSP</p>
                         <p class="text-xs font-bold text-mjtitle pt-1"><span id="final-date"></span> · Mulai <span id="final-start-time"></span></p>
                         <div class="flex items-center space-x-3 text-[11px] text-mjmuted font-medium">
@@ -2735,6 +3073,35 @@
             showToast('Keluar dari Room Online.');
         }
 
+        const mjShuffleAudio = new Audio('./sounds/shuffle_the_mahjong_tiles.mp3');
+        mjShuffleAudio.preload = 'auto';
+
+        const mjTileMorphDoneAudio = new Audio('./sounds/mahjong_tile_3.mp3');
+        mjTileMorphDoneAudio.preload = 'auto';
+
+        function playMahjongShuffleSound() {
+            try {
+                mjShuffleAudio.pause();
+                mjShuffleAudio.currentTime = 0;
+                mjShuffleAudio.play().catch(() => {});
+            } catch (e) {}
+        }
+
+        function stopMahjongShuffleSound() {
+            try {
+                mjShuffleAudio.pause();
+                mjShuffleAudio.currentTime = 0;
+            } catch (e) {}
+        }
+
+        function playMahjongTileDoneSound() {
+            try {
+                mjTileMorphDoneAudio.pause();
+                mjTileMorphDoneAudio.currentTime = 0;
+                mjTileMorphDoneAudio.play().catch(() => {});
+            } catch (e) {}
+        }
+
         let mahjongTableIntroTimers = [];
 
         function clearMahjongTableIntroTimers() {
@@ -2804,6 +3171,7 @@
 
         function finishMahjongTableIntro() {
             clearMahjongTableIntroTimers();
+            stopMahjongShuffleSound();
             const introEl = document.getElementById('mahjong-table-intro');
             const rotatorEl = document.getElementById('mj-intro-rotator');
             const tableEl = document.getElementById('mj-intro-table');
@@ -2812,7 +3180,7 @@
             if (introEl && !introEl.classList.contains('hidden')) {
                 if (tableEl) tableEl.classList.add('table-fading');
                 morphBadgesToScoreboardCards();
-
+                playMahjongTileDoneSound();
                 // Setelah ukuran & posisi frame hampir menyatu dengan papan skor, lakukan cross-fade halus
                 const revealTimer = setTimeout(() => {
                     if (rotatorEl) rotatorEl.classList.add('players-morph-fade');
@@ -2823,12 +3191,13 @@
                     }
                 }, 380);
 
-                // Bersihkan overlay setelah transisi morph & cross-fade selesai sepenuhnya
+                // Bersihkan overlay setelah transisi morph & cross-fade selesai sepenuhnya + bunyikan suara tile
                 const hideTimer = setTimeout(() => {
                     introEl.classList.add('hidden');
                     if (tableEl) tableEl.classList.remove('table-fading');
                     if (rotatorEl) rotatorEl.classList.remove('rotated-45', 'players-morphing', 'players-morph-fade');
                     resetMahjongIntroBadges();
+
                 }, 740);
 
                 mahjongTableIntroTimers.push(revealTimer, hideTimer);
@@ -2861,6 +3230,7 @@
             rotatorEl.classList.remove('rotated-45', 'players-morphing', 'players-morph-fade');
             resetMahjongIntroBadges();
             introEl.classList.remove('hidden');
+            playMahjongShuffleSound();
 
             // 2. Putar meja & 4 kartu pemain 45° searah jarum jam
             const rotateTimer = setTimeout(() => {
@@ -2880,6 +3250,7 @@
 
             mahjongTableIntroTimers.push(rotateTimer, tableFadeTimer, morphTimer);
         }
+        
         function showDashboard(animateTransition = true) {
             const setupEl = document.getElementById('screen-setup');
             const dashEl = document.getElementById('screen-dashboard');
@@ -2932,6 +3303,452 @@
         }
 
         window.addEventListener('load', initAppOnLoad);
+
+        // ==========================================
+        // SPLASH SCREEN CONTROLLER (3 DETIK + TAP SKIP)
+        // ==========================================
+        (function initSplashController() {
+            const overlayEl = document.getElementById('splash-overlay');
+            const stageEl = document.getElementById('splash-stage');
+            const canvas = document.getElementById('fx-canvas');
+            if (!overlayEl || !stageEl || !canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const heroTileEl = document.getElementById('hero-joker-tile');
+            const heroShadowEl = document.getElementById('hero-floor-shadow');
+            const heroShockwaveEl = document.getElementById('hero-shockwave');
+            const titleEl = document.getElementById('app-title');
+            const subtitleEl = document.getElementById('app-subtitle');
+
+            const SPLASH_DURATION_MS = 3000;
+            let rafId = null;
+            let scheduledTimers = [];
+            let fallingTiles = [];
+            let dustParticles = [];
+            let splashStarted = false;
+            let splashDismissed = false;
+
+            const SVG_FALLBACK_BASE = 'https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/';
+            const TILE_SVG_FILES = [
+                '01-white-dragon.svg', '02-green-dragon.svg', '03-red-dragon.svg',
+                '04-east-wind.svg', '05-south-wind.svg', '06-west-wind.svg', '07-north-wind.svg',
+                '08-characters-1.svg', '09-characters-2.svg', '10-characters-3.svg',
+                '11-characters-4.svg', '12-characters-5.svg', '13-characters-6.svg',
+                '14-characters-7.svg', '15-characters-8.svg', '16-characters-9.svg',
+                '17-circles-1-variant-4.svg', '18-circles-2.svg', '19-circles-3.svg',
+                '20-circles-4.svg', '21-circles-5.svg', '22-circles-6.svg',
+                '23-circles-7.svg', '24-circles-8.svg', '25-circles-9.svg',
+                '26-bamboos-1.svg', '27-bamboos-2.svg', '28-bamboos-3.svg',
+                '29-bamboos-4.svg', '30-bamboos-5.svg', '31-bamboos-6.svg',
+                '32-bamboos-7.svg', '33-bamboos-8.svg', '34-bamboos-9.svg',
+                '35-spring.svg', '36-summer.svg', '37-autumn.svg', '38-winter.svg',
+                '39-plum.svg', '40-orchid.svg', '41-chrysanthemum.svg', '42-bamboo.svg'
+            ];
+
+            const preloadedTileImages = {};
+            let tileDeck = [];
+
+            function createTileImage(filename) {
+                const img = new Image();
+                img.decoding = 'async';
+                img.onerror = () => {
+                    if (!img.dataset.triedFallback) {
+                        img.dataset.triedFallback = '1';
+                        img.src = SVG_FALLBACK_BASE + filename;
+                    }
+                };
+                img.src = 'svg/' + filename;
+                preloadedTileImages[filename] = img;
+                return img;
+            }
+
+            TILE_SVG_FILES.forEach(createTileImage);
+
+            function drawRandomTileImage() {
+                if (tileDeck.length === 0) {
+                    tileDeck = [...TILE_SVG_FILES];
+                    for (let i = tileDeck.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [tileDeck[i], tileDeck[j]] = [tileDeck[j], tileDeck[i]];
+                    }
+                }
+                const file = tileDeck.pop();
+                return preloadedTileImages[file];
+            }
+
+            function resizeCanvas() {
+                if (splashDismissed && overlayEl.style.display === 'none') return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function roundRectPath(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+            }
+
+            function spawnFallingTile({ isFirstScout = false }) {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const floorY = h * 0.53;
+
+                const tileW = isFirstScout ? 42 : (32 + Math.random() * 12);
+                const tileH = tileW * 1.34;
+                const img = isFirstScout
+                    ? preloadedTileImages['03-red-dragon.svg']
+                    : drawRandomTileImage();
+
+                const startX = isFirstScout
+                    ? w * 0.5
+                    : w * 0.5 + (Math.random() - 0.5) * Math.min(w * 0.65, 340);
+
+                const bounceDir = Math.random() < 0.5 ? -1 : 1;
+
+                fallingTiles.push({
+                    x: startX,
+                    y: -tileH - Math.random() * 40,
+                    vx: (Math.random() - 0.5) * 45,
+                    vy: 680 + Math.random() * 240,
+                    gravity: 2350,
+                    floorY: floorY + (isFirstScout ? 0 : (Math.random() - 0.5) * 48),
+                    width: tileW,
+                    height: tileH,
+                    rotation: (Math.random() - 0.5) * 0.5,
+                    vRot: (Math.random() - 0.5) * 4,
+                    bounced: false,
+                    bounceVx: bounceDir * (190 + Math.random() * 340),
+                    bounceVy: -(340 + Math.random() * 260),
+                    bounceVRot: bounceDir * (6 + Math.random() * 8),
+                    alpha: 1,
+                    fadeSpeed: isFirstScout ? 2.6 : 2.3,
+                    squashX: 1,
+                    squashY: 1,
+                    img
+                });
+            }
+
+            function drawMahjongTile(t) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, t.alpha);
+
+                const distToFloor = Math.max(0, t.floorY - t.y);
+                if (distToFloor < 130) {
+                    const shadowFactor = 1 - distToFloor / 130;
+                    ctx.save();
+                    ctx.fillStyle = `rgba(0, 0, 0, ${0.34 * shadowFactor * t.alpha})`;
+                    ctx.beginPath();
+                    ctx.ellipse(t.x, t.floorY + t.height * 0.45, t.width * 0.55 * (0.5 + 0.5 * shadowFactor), 6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.translate(t.x, t.y);
+                ctx.rotate(t.rotation);
+                ctx.scale(t.squashX, t.squashY);
+
+                const hw = t.width / 2;
+                const hh = t.height / 2;
+                const r = 6;
+
+                ctx.fillStyle = '#0B5E44';
+                roundRectPath(ctx, -hw, -hh + 4, t.width, t.height, r);
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFDF9';
+                ctx.strokeStyle = '#D49B35';
+                ctx.lineWidth = 1.4;
+                roundRectPath(ctx, -hw, -hh, t.width, t.height, r);
+                ctx.fill();
+                ctx.stroke();
+
+                if (t.img && t.img.complete && t.img.naturalWidth > 0) {
+                    const pad = 3.5;
+                    const innerW = t.width - pad * 2;
+                    const innerH = t.height - pad * 2;
+                    const ratio = Math.min(innerW / t.img.naturalWidth, innerH / t.img.naturalHeight);
+                    const drawW = t.img.naturalWidth * ratio;
+                    const drawH = t.img.naturalHeight * ratio;
+                    ctx.drawImage(t.img, -drawW / 2, -drawH / 2, drawW, drawH);
+                }
+
+                ctx.restore();
+            }
+
+            function spawnLandingDust(originX, originY) {
+                const colors = [
+                    'rgba(249, 245, 241, 0.85)',
+                    'rgba(246, 195, 68, 0.78)',
+                    'rgba(181, 255, 235, 0.72)',
+                    'rgba(217, 207, 193, 0.80)'
+                ];
+
+                for (let i = 0; i < 40; i++) {
+                    const side = i % 2 === 0 ? -1 : 1;
+                    const spreadSpeed = 95 + Math.random() * 340;
+                    const liftSpeed = -(25 + Math.random() * 145);
+
+                    dustParticles.push({
+                        x: originX + side * (12 + Math.random() * 36),
+                        y: originY + (Math.random() - 0.5) * 10,
+                        vx: side * spreadSpeed,
+                        vy: liftSpeed,
+                        drag: 0.92,
+                        gravity: 90,
+                        radius: 3 + Math.random() * 7.5,
+                        grow: 12 + Math.random() * 18,
+                        alpha: 0.75 + Math.random() * 0.25,
+                        decay: 1.15 + Math.random() * 0.75,
+                        color: colors[i % colors.length]
+                    });
+                }
+            }
+
+            let lastFrameTime = 0;
+            function tickPhysics(now) {
+                if (!lastFrameTime) lastFrameTime = now;
+                const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+                lastFrameTime = now;
+
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+                for (let i = fallingTiles.length - 1; i >= 0; i--) {
+                    const t = fallingTiles[i];
+                    t.vy += t.gravity * dt;
+                    t.x += t.vx * dt;
+                    t.y += t.vy * dt;
+                    t.rotation += t.vRot * dt;
+
+                    t.squashX += (1 - t.squashX) * 14 * dt;
+                    t.squashY += (1 - t.squashY) * 14 * dt;
+
+                    if (!t.bounced && t.y >= t.floorY) {
+                        t.y = t.floorY;
+                        t.bounced = true;
+                        t.vx = t.bounceVx;
+                        t.vy = t.bounceVy;
+                        t.vRot = t.bounceVRot;
+                        t.squashX = 1.24;
+                        t.squashY = 0.76;
+                    }
+
+                    if (t.bounced) {
+                        t.alpha -= t.fadeSpeed * dt;
+                    }
+
+                    if (t.alpha <= 0 || t.y > window.innerHeight + 120) {
+                        fallingTiles.splice(i, 1);
+                        continue;
+                    }
+
+                    drawMahjongTile(t);
+                }
+
+                for (let i = dustParticles.length - 1; i >= 0; i--) {
+                    const p = dustParticles[i];
+                    p.vx *= Math.pow(p.drag, dt * 60);
+                    p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.gravity * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.radius += p.grow * dt;
+                    p.alpha -= p.decay * dt;
+
+                    if (p.alpha <= 0) {
+                        dustParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                if (fallingTiles.length > 0 || dustParticles.length > 0) {
+                    rafId = requestAnimationFrame(tickPhysics);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function ensurePhysicsLoop() {
+                if (!rafId) {
+                    lastFrameTime = performance.now();
+                    rafId = requestAnimationFrame(tickPhysics);
+                }
+            }
+
+            function playLandingThud() {
+                if (splashDismissed) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ac = new AudioCtx();
+                    if (ac.state === 'suspended') ac.resume();
+
+                    const now = ac.currentTime;
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.exponentialRampToValueAtTime(38, now + 0.16);
+
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.19);
+                } catch (e) {}
+            }
+
+            function activateWebAppEntrance() {
+                const setupEl = document.getElementById('screen-setup');
+                const dashEl = document.getElementById('screen-dashboard');
+                const finalEl = document.getElementById('screen-final');
+
+                if (setupEl && !setupEl.classList.contains('hidden')) {
+                    setupEl.querySelectorAll('.setup-stagger-item').forEach(el => {
+                        el.style.animation = 'none';
+                        void el.offsetWidth;
+                        el.style.animation = '';
+                    });
+                } else if (dashEl && !dashEl.classList.contains('hidden')) {
+                    triggerScreenTransition(dashEl);
+                } else if (finalEl && !finalEl.classList.contains('hidden')) {
+                    triggerScreenTransition(finalEl);
+                }
+            }
+
+            function dismissSplash() {
+                if (splashDismissed) return;
+                splashDismissed = true;
+
+                scheduledTimers.forEach(id => clearTimeout(id));
+                scheduledTimers = [];
+
+                document.body.classList.remove('splash-active');
+                overlayEl.classList.add('splash-fade-out');
+                activateWebAppEntrance();
+
+                setTimeout(() => {
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                    fallingTiles = [];
+                    dustParticles = [];
+                    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                    overlayEl.style.display = 'none';
+                }, 360);
+            }
+
+            // Tap/klik atau tekan tombol di layar kapan saja untuk segera fade out dan mulai web app
+            overlayEl.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dismissSplash();
+            });
+            overlayEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+                    e.preventDefault();
+                    dismissSplash();
+                }
+            });
+
+            function startSplash3s() {
+                if (splashStarted || splashDismissed) return;
+                splashStarted = true;
+
+                // FASE 1 (0.00s): 1 tile kecil SVG jatuh ke tengah lantai, memantul, lalu fade out
+                spawnFallingTile({ isFirstScout: true });
+                ensurePhysicsLoop();
+
+                // FASE 2 (0.45s - 1.13s): 20 tile SVG lain berjatuhan memantul ke berbagai arah
+                const swarmCount = 20;
+                for (let i = 0; i < swarmCount; i++) {
+                    const delay = 450 + (i / swarmCount) * 680;
+                    scheduledTimers.push(setTimeout(() => {
+                        if (splashDismissed) return;
+                        spawnFallingTile({ isFirstScout: false });
+                        ensurePhysicsLoop();
+                    }, delay));
+                }
+
+                // FASE 3 (1.42s): Tile Joker besar (44-joker-clown.svg) jatuh ke tengah lantai
+                const heroDropTime = 1420;
+                scheduledTimers.push(setTimeout(() => {
+                    if (splashDismissed) return;
+                    heroTileEl.style.animationDuration = '0.44s';
+                    heroTileEl.classList.add('hero-landing');
+                }, heroDropTime));
+
+                // Momen hentakan Superhero Landing (1.67s)
+                const heroImpactTime = heroDropTime + 250;
+                scheduledTimers.push(setTimeout(() => {
+                    if (splashDismissed) return;
+                    stageEl.classList.add('impact-shake');
+                    heroShadowEl.classList.add('landed');
+                    heroShockwaveEl.classList.add('active');
+                    playLandingThud();
+
+                    const rect = heroTileEl.getBoundingClientRect();
+                    const dustX = rect.left + rect.width / 2;
+                    const dustY = rect.bottom - 4;
+                    spawnLandingDust(dustX, dustY);
+                    ensurePhysicsLoop();
+                }, heroImpactTime));
+
+                // Kilau halus di permukaan tile Joker
+                scheduledTimers.push(setTimeout(() => {
+                    if (splashDismissed) return;
+                    heroTileEl.classList.add('shimmer');
+                }, heroImpactTime + 220));
+
+                // FASE 4 (2.02s & 2.28s): Judul "SKOR MAHJONG" lalu "by budijoe"
+                scheduledTimers.push(setTimeout(() => {
+                    if (splashDismissed) return;
+                    titleEl.classList.add('visible');
+                }, 2020));
+
+                scheduledTimers.push(setTimeout(() => {
+                    if (splashDismissed) return;
+                    subtitleEl.classList.add('visible');
+                }, 2280));
+
+                // FASE 5 (3.00s): Selesai durasi 3 detik -> fade out ke web app
+                scheduledTimers.push(setTimeout(() => {
+                    dismissSplash();
+                }, SPLASH_DURATION_MS));
+            }
+
+            window.addEventListener('load', () => {
+                const firstImg = preloadedTileImages['03-red-dragon.svg'];
+                if (firstImg && firstImg.complete) {
+                    startSplash3s();
+                } else {
+                    if (firstImg) firstImg.onload = startSplash3s;
+                    setTimeout(startSplash3s, 120);
+                }
+            });
+        })();
+
         window.addEventListener('fb-ready', () => {
             if (roomCode) {
                 attachOnlineRoomListener();
@@ -4994,13 +5811,15 @@
                     transform: none !important;
                     animation: none !important;
                 }
-                .final-title-shine {
-                    background: none !important;
-                    -webkit-background-clip: border-box !important;
-                    background-clip: border-box !important;
-                    -webkit-text-fill-color: #B5FFEB !important;
+                .final-title-shine,
+                .final-title-base,
+                #final-header-title {
                     color: #B5FFEB !important;
+                    text-shadow: none !important;
                     animation: none !important;
+                }
+                .final-title-glint-mask {
+                    display: none !important;
                 }
                 .champion-shimmer::after,
                 .title-shine-wrap::after {
