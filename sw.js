@@ -15,7 +15,10 @@ const LOCAL_URLS = [
   `${GHPATH}/apple-touch-icon.png`,
   `${GHPATH}/icon-192-rules.png`,
   `${GHPATH}/icon-512-rules.png`,
-  `${GHPATH}/apple-touch-icon-rules.png`
+  `${GHPATH}/apple-touch-icon-rules.png`,
+  `${GHPATH}/table.svg`,
+  `${GHPATH}/sounds/shuffle_the_mahjong_tiles.mp3`,
+  `${GHPATH}/sounds/mahjong_tile_3.mp3`
 ];
 
 // Seluruh aset SVG tile Mahjong & budijoe-pixel.svg
