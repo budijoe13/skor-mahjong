@@ -1,6 +1,6 @@
 const GHPATH = '';
 const APP_PREFIX = 'skormj_';
-const VERSION = 'version_081';
+const VERSION = 'version_082';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 const SVG_MASTER = 'https://raw.githubusercontent.com/budijoe13/skor-mahjong/main';
