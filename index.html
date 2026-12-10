@@ -5658,7 +5658,10 @@
                 if (totalPlayedRounds > 0 && st.penaltyCount === 0) {
                     funBadges.push({ icon: '🛡️', label: 'Anti-Penalti', cls: 'bg-sky-500/20 text-sky-200 border-sky-400/40' });
                 }
-
+                if (totalPlayedRounds > 0 && st.totalWins === 0) {
+                    funBadges.push({ icon: '💔', label: 'Barisan Patah Hati', cls: 'bg-rose-500/20 text-rose-200 border-rose-400/40' });
+                }
+                
                 const badgesHtml = funBadges.length > 0
                     ? `<div class="flex flex-wrap gap-1 mt-1.5">
                            ${funBadges.map(b => `
