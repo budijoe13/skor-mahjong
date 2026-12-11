@@ -3906,9 +3906,14 @@
         }
         
         // ==========================================
-        // SCREEN WAKE LOCK (LAYAR ANTI-MATI OTOMATIS)
+        // SCREEN WAKE LOCK (LAYAR ANTI-MATI TOGGLE)
         // ==========================================
+        const WAKE_LOCK_PREF_KEY = 'skor-mahjong-wakelock-disabled';
         let wakeLockSentinel = null;
+        let isWakeLockDisabled = false;
+        try {
+            isWakeLockDisabled = localStorage.getItem(WAKE_LOCK_PREF_KEY) === 'true';
+        } catch (e) {}
 
         function updateWakeLockUI(isActive) {
             const indicator = document.getElementById('wake-lock-indicator');
@@ -3924,18 +3929,27 @@
 
             indicator.classList.remove('hidden');
             if (isActive) {
+                indicator.title = 'Layar Anti-Mati Aktif (Ketuk untuk mematikan)';
                 indicator.className = 'relative w-8 h-8 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95';
                 if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
             } else {
+                indicator.title = 'Layar Anti-Mati Nonaktif (Ketuk untuk mengaktifkan)';
                 indicator.className = 'relative w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-mjmuted flex items-center justify-center text-xs transition active:scale-95';
-                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400';
+                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-slate-400';
             }
         }
 
         async function requestDashboardWakeLock() {
             const dashEl = document.getElementById('screen-dashboard');
             if (!dashEl || dashEl.classList.contains('hidden')) return;
-            if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+            if (!('wakeLock' in navigator)) return;
+
+            if (isWakeLockDisabled) {
+                updateWakeLockUI(false);
+                return;
+            }
+
+            if (document.visibilityState !== 'visible') return;
 
             updateWakeLockUI(Boolean(wakeLockSentinel));
             if (wakeLockSentinel) return;
@@ -3962,18 +3976,27 @@
             updateWakeLockUI(false);
         }
 
-        function handleWakeLockBadgeTap() {
+        async function handleWakeLockBadgeTap() {
             triggerHaptic(20);
             if (wakeLockSentinel) {
-                showToast('☀️ Layar Anti-Mati aktif — layar tidak akan terkunci otomatis');
+                isWakeLockDisabled = true;
+                try { localStorage.setItem(WAKE_LOCK_PREF_KEY, 'true'); } catch (e) {}
+                await releaseDashboardWakeLock();
+                showToast('🌙 Layar Anti-Mati dimatikan');
             } else {
-                requestDashboardWakeLock();
-                showToast('☀️ Mengaktifkan Layar Anti-Mati...');
+                isWakeLockDisabled = false;
+                try { localStorage.setItem(WAKE_LOCK_PREF_KEY, 'false'); } catch (e) {}
+                await requestDashboardWakeLock();
+                if (wakeLockSentinel) {
+                    showToast('☀️ Layar Anti-Mati aktif — layar tidak akan terkunci otomatis');
+                } else {
+                    showToast('⚠️ Mode hemat daya perangkat menahan Layar Anti-Mati');
+                }
             }
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
+            if (document.visibilityState === 'visible' && !isWakeLockDisabled) {
                 const dashEl = document.getElementById('screen-dashboard');
                 if (dashEl && !dashEl.classList.contains('hidden')) {
                     requestDashboardWakeLock();
