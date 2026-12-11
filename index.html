@@ -1226,6 +1226,104 @@
             opacity: 0.95;
             transform: translateY(0);
         }
+
+        /* ========================================================= */
+        /* 13. WIN STREAK AURA, STEMPEL IMBANG & SPARKLINE AKHIR     */
+        /* ========================================================= */
+        /* Aura Api Win Streak (2x, 3x, dst) */
+        @keyframes emberAuraPulse {
+            0%, 100% {
+                box-shadow: 0 0 12px rgba(249, 115, 22, 0.38), 0 0 24px rgba(245, 158, 11, 0.22);
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(249, 115, 22, 0.68), 0 0 34px rgba(251, 191, 36, 0.42);
+            }
+        }
+        .win-streak-ember {
+            background-image: radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.18), transparent 72%);
+            animation: emberAuraPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes streakBadgeJump {
+            0% {
+                opacity: 0;
+                transform: translateY(8px) scale(0.35) rotate(-10deg);
+            }
+            55% {
+                opacity: 1;
+                transform: translateY(-4px) scale(1.18) rotate(4deg);
+            }
+            80% {
+                transform: translateY(1px) scale(0.95) rotate(-2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+        @keyframes streakFlameFlicker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+        .streak-badge-jump {
+            animation: streakBadgeJump 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       streakFlameFlicker 1.9s ease-in-out 0.5s infinite;
+        }
+        .streak-badge-steady {
+            animation: streakFlameFlicker 1.9s ease-in-out infinite;
+        }
+
+        /* Stempel "IMBANG" di Tengah Papan Skor */
+        @keyframes drawStampSlam {
+            0% {
+                opacity: 0;
+                transform: scale(2.35) rotate(-16deg);
+            }
+            26% {
+                opacity: 0.96;
+                transform: scale(0.94) rotate(-7deg);
+            }
+            40% {
+                opacity: 0.95;
+                transform: scale(1) rotate(-8deg);
+            }
+            72% {
+                opacity: 0.92;
+                transform: scale(1) rotate(-8deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.05) rotate(-8deg);
+            }
+        }
+        .draw-stamp-box {
+            background: rgba(8, 36, 36, 0.76);
+            backdrop-filter: blur(4px);
+            border: 3px double rgba(251, 191, 36, 0.92);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 0 14px rgba(251, 191, 36, 0.22);
+        }
+        .draw-stamp-slam {
+            animation: drawStampSlam 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Sparkline Perjalanan Skor di Accordion Layar Akhir */
+        .sparkline-area {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+        .sparkline-area.drawn {
+            opacity: 1;
+        }
+        .sparkline-end-dot {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+            transform: scale(0);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease-out;
+        }
+        .sparkline-end-dot.drawn {
+            opacity: 1;
+            transform: scale(1);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased splash-active">
@@ -1442,6 +1540,15 @@
                             <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/07-north-wind.svg" alt="Utara" class="w-8 h-10 sm:w-9 sm:h-11 object-contain shrink-0">
                             <span id="mj-intro-name-3" class="w-full text-center truncate text-[9px] font-black tracking-tight text-[#082424] leading-tight mt-0.5 px-0.5">Pemain 4</span>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Overlay Stempel IMBANG saat Ronde Seri -->
+                <div id="draw-stamp-overlay"
+                     class="hidden absolute inset-0 z-30 flex items-center justify-center pointer-events-none select-none">
+                    <div id="draw-stamp-box" class="draw-stamp-box px-6 py-2.5 rounded-2xl text-center">
+                        <span class="block text-2xl sm:text-3xl font-black tracking-[0.22em] text-amber-300 drop-shadow">IMBANG</span>
+                        <span class="block text-[10px] font-extrabold tracking-[0.18em] uppercase text-emerald-200/90 mt-0.5">Ronde Seri · +0</span>
                     </div>
                 </div>
 
@@ -2677,7 +2784,58 @@
         let prevLeaderIndex = null;
         let prevDealerIndex = null;
         let prevRoundWindIndex = null;
+        let prevWinStreaks = [0, 0, 0, 0];
+        let drawStampTimer = null;
         let lastRoundEventInfo = null; // { type: 'score'|'penalty'|'draw'|'undo', deltas: [...], penaltyIdx: number|null }
+
+        function getCurrentWinStreaks() {
+            const streaks = [0, 0, 0, 0];
+            let streakPlayer = null;
+            let streakCount = 0;
+
+            for (let i = roundHistory.length - 1; i >= 0; i--) {
+                const r = roundHistory[i];
+                if (r.winType === 'cumo' || r.winType === 'buangan') {
+                    if (streakPlayer === null) {
+                        streakPlayer = r.winnerIndex;
+                        streakCount = 1;
+                    } else if (r.winnerIndex === streakPlayer) {
+                        streakCount++;
+                    } else {
+                        break;
+                    }
+                } else if (r.winType === 'imbang' || (r.winType === 'penalti' && r.endsRound)) {
+                    break;
+                }
+            }
+
+            if (streakPlayer !== null && streakCount >= 2) {
+                streaks[streakPlayer] = streakCount;
+            }
+            return streaks;
+        }
+
+        function triggerDrawStampAnimation() {
+            const overlay = document.getElementById('draw-stamp-overlay');
+            const box = document.getElementById('draw-stamp-box');
+            if (!overlay || !box) return;
+
+            if (drawStampTimer) {
+                clearTimeout(drawStampTimer);
+                drawStampTimer = null;
+            }
+
+            overlay.classList.remove('hidden');
+            box.classList.remove('draw-stamp-slam');
+            void box.offsetWidth;
+            box.classList.add('draw-stamp-slam');
+
+            drawStampTimer = setTimeout(() => {
+                overlay.classList.add('hidden');
+                box.classList.remove('draw-stamp-slam');
+                drawStampTimer = null;
+            }, 660);
+        }
 
         // Online Room State
         let roomCode = null;
@@ -3875,6 +4033,11 @@
 
             const oldScores = prevScoresSnapshot ? [...prevScoresSnapshot] : players.map(p => p.score);
             const eventInfo = lastRoundEventInfo;
+            const winStreaks = getCurrentWinStreaks();
+
+            if (eventInfo && eventInfo.type === 'draw' && !eventInfo.stampAlreadyTriggered) {
+                triggerDrawStampAnimation();
+            }
 
             const orderList = IS_TV_DISPLAY ? TV_SEAT_ORDER : SEAT_ORDER;
             const editable = canEditGame();
@@ -3885,6 +4048,9 @@
                 const isNewLeader = isLeader && leaderShifted;
                 const seatWind = getSeatWindIndex(idx);
                 const isDealer = seatWind === 0;
+                const streakCount = winStreaks[idx] || 0;
+                const hasWinStreak = streakCount >= 2;
+                const isNewStreakJump = hasWinStreak && streakCount !== (prevWinStreaks[idx] || 0);
 
                 const deltaVal = eventInfo && Array.isArray(eventInfo.deltas) ? eventInfo.deltas[idx] : 0;
                 const isPenalizedPlayer = eventInfo && eventInfo.type === 'penalty' && eventInfo.penaltyIdx === idx;
@@ -3913,7 +4079,13 @@
 
                     const cardBorderClass = isDealer
                         ? 'border-mjdanger border-4 ring-4 ring-red-400/30'
-                        : (isLeader ? 'border-mjgold border-4 bg-gradient-to-b from-amber-500/10 to-mjcard' : 'border-emerald-400/25 border-2');
+                        : (isLeader
+                            ? 'border-mjgold border-4 bg-gradient-to-b from-amber-500/10 to-mjcard'
+                            : (hasWinStreak ? 'border-amber-400/80 border-3' : 'border-emerald-400/25 border-2'));
+
+                    const streakBadgeHtml = hasWinStreak
+                        ? `<span class="absolute -top-3.5 left-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs lg:text-sm font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-md border border-amber-200/70 ${isNewStreakJump ? 'streak-badge-jump' : 'streak-badge-steady'}">🔥 ${streakCount}x</span>`
+                        : '';
 
                     const nameEl = editable
                         ? `<button type="button" onclick="triggerHaptic(20); openRenameModal(${idx})" title="Ketuk untuk ubah nama" class="w-full text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-black text-mjtitle uppercase tracking-wide truncate text-center hover:text-mjaccent transition">
@@ -3924,8 +4096,9 @@
                            </div>`;
 
                     container.innerHTML += `
-                        <div class="bg-mjcard rounded-3xl p-5 lg:p-6 xl:p-8 shadow-md ${cardBorderClass} ${isPenalizedPlayer ? 'penalty-shake-flash' : ''} ${isNewLeader ? 'new-leader-glow' : ''} relative flex flex-col justify-between min-h-[245px] lg:min-h-[290px] xl:min-h-[340px] transition-all duration-300">
+                        <div class="bg-mjcard rounded-3xl p-5 lg:p-6 xl:p-8 shadow-md ${cardBorderClass} ${hasWinStreak ? 'win-streak-ember' : ''} ${isPenalizedPlayer ? 'penalty-shake-flash' : ''} ${isNewLeader ? 'new-leader-glow' : ''} relative flex flex-col justify-between min-h-[245px] lg:min-h-[290px] xl:min-h-[340px] transition-all duration-300">
                             ${floatingDeltaHtml}
+                            ${streakBadgeHtml}
                             ${isLeader ? `<span class="absolute -top-3.5 right-4 bg-mjgold text-white text-xs lg:text-sm font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow ${isNewLeader ? 'leader-badge-drop' : ''}"><i class="fa-solid fa-crown mr-1"></i>Memimpin</span>` : ''}
                             <div class="text-center border-b border-mjbg pb-3">
                                 ${nameEl}
@@ -3947,7 +4120,13 @@
 
                     const cardBorderClass = isDealer
                         ? 'border-mjdanger border-2 ring-2 ring-red-400/30'
-                        : (isLeader ? 'border-mjgold border-2' : 'border-emerald-400/20 border');
+                        : (isLeader
+                            ? 'border-mjgold border-2'
+                            : (hasWinStreak ? 'border-amber-400/80 border-2' : 'border-emerald-400/20 border'));
+
+                    const streakBadgeHtml = hasWinStreak
+                        ? `<span class="absolute -top-2.5 left-2.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-md border border-amber-200/70 ${isNewStreakJump ? 'streak-badge-jump' : 'streak-badge-steady'}">🔥 ${streakCount}x</span>`
+                        : '';
 
                     const nameEl = editable
                         ? `<button type="button" onclick="triggerHaptic(20); openRenameModal(${idx})" title="Ketuk untuk ubah nama" class="w-full text-sm font-extrabold text-mjtitle uppercase tracking-wide truncate text-center hover:text-mjaccent transition">
@@ -3958,8 +4137,9 @@
                            </div>`;
 
                     container.innerHTML += `
-                        <div class="bg-mjcard rounded-2xl p-3.5 shadow-sm ${cardBorderClass} ${isPenalizedPlayer ? 'penalty-shake-flash' : ''} ${isNewLeader ? 'new-leader-glow' : ''} relative flex flex-col justify-between transition-all duration-300">
+                        <div class="bg-mjcard rounded-2xl p-3.5 shadow-sm ${cardBorderClass} ${hasWinStreak ? 'win-streak-ember' : ''} ${isPenalizedPlayer ? 'penalty-shake-flash' : ''} ${isNewLeader ? 'new-leader-glow' : ''} relative flex flex-col justify-between transition-all duration-300">
                             ${floatingDeltaHtml}
+                            ${streakBadgeHtml}
                             ${isLeader ? `<span class="absolute -top-2.5 right-2.5 bg-mjgold text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm ${isNewLeader ? 'leader-badge-drop' : ''}"><i class="fa-solid fa-crown mr-0.5"></i>Memimpin</span>` : ''}
                             <div class="text-center border-b border-mjbg pb-1.5">
                                 ${nameEl}
@@ -3985,6 +4165,7 @@
 
             prevScoresSnapshot = players.map(p => p.score);
             prevLeaderIndex = currentLeaderIndex;
+            prevWinStreaks = [...winStreaks];
             lastRoundEventInfo = null;
         }
 
@@ -5472,12 +5653,14 @@
                 deltaScores: [0, 0, 0, 0]
             });
 
-            lastRoundEventInfo = { type: 'draw', deltas: [0, 0, 0, 0], penaltyIdx: null };
+            lastRoundEventInfo = { type: 'draw', deltas: [0, 0, 0, 0], penaltyIdx: null, stampAlreadyTriggered: true };
 
             currentRound++;
             saveState(true);
             renderScoreboard();
             renderHistory(true);
+            triggerDrawStampAnimation();
+            playSubtlePopSound();
 
             document.getElementById('draw-round-wind').innerText = formatWind(roundWind);
             document.getElementById('draw-player-list').innerHTML = players.map(p => `
@@ -5486,7 +5669,9 @@
                     <span>= +0</span>
                 </div>
             `).join('');
-            openModalWithAnim('modal-draw');
+            setTimeout(() => {
+                openModalWithAnim('modal-draw');
+            }, 560);
             scrollToTop();
         }
 
@@ -5544,7 +5729,7 @@
             return `<span class="record-holder-glow">${names.map(escapeHtml).join(', ')}</span> (${top})`;
         }
 
-        // 5E. Accordion Expand Rincian Pemain di Layar Akhir
+        // 5E. Accordion Expand Rincian Pemain & Animasi Grafik Sparkline
         function toggleFinalPlayerAccordion(cardEl) {
             if (!cardEl) return;
             triggerHaptic(18);
@@ -5555,7 +5740,119 @@
                 if (chevron) {
                     chevron.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
                 }
+
+                const pathEl = cardEl.querySelector('.sparkline-path');
+                const areaEl = cardEl.querySelector('.sparkline-area');
+                const endDotEl = cardEl.querySelector('.sparkline-end-dot');
+
+                if (pathEl) {
+                    const len = Math.ceil(pathEl.getTotalLength ? pathEl.getTotalLength() : 320) || 320;
+                    pathEl.style.transition = 'none';
+                    pathEl.style.strokeDasharray = `${len}`;
+                    pathEl.style.strokeDashoffset = `${len}`;
+                    if (areaEl) areaEl.classList.remove('drawn');
+                    if (endDotEl) endDotEl.classList.remove('drawn');
+
+                    if (isExpanded) {
+                        void pathEl.getBoundingClientRect();
+                        requestAnimationFrame(() => {
+                            pathEl.style.transition = 'stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1)';
+                            pathEl.style.strokeDashoffset = '0';
+                            if (areaEl) areaEl.classList.add('drawn');
+                            if (endDotEl) {
+                                setTimeout(() => {
+                                    if (accordion.classList.contains('expanded')) {
+                                        endDotEl.classList.add('drawn');
+                                    }
+                                }, 720);
+                            }
+                        });
+                    }
+                }
             }
+        }
+
+        function buildPlayerSparklineHtml(player, isTop, totalPlayedRounds) {
+            const points = [0];
+            let running = 0;
+            roundHistory.forEach(entry => {
+                const delta = (Array.isArray(entry.deltaScores) && typeof entry.deltaScores[player.id] === 'number')
+                    ? entry.deltaScores[player.id]
+                    : 0;
+                running += delta;
+                points.push(running);
+            });
+            if (points.length === 1 && player.score !== 0) {
+                points.push(player.score);
+            }
+
+            const rawMin = Math.min(...points);
+            const rawMax = Math.max(...points);
+            let minVal = Math.min(rawMin, 0);
+            let maxVal = Math.max(rawMax, 0);
+            if (maxVal === minVal) {
+                maxVal = 10;
+                minVal = -10;
+            }
+
+            const W = 280;
+            const H = 68;
+            const padX = 10;
+            const padY = 12;
+            const plotW = W - padX * 2;
+            const plotH = H - padY * 2;
+
+            const xOf = (idx) => padX + (idx / Math.max(1, points.length - 1)) * plotW;
+            const yOf = (val) => padY + ((maxVal - val) / (maxVal - minVal)) * plotH;
+
+            const coords = points.map((val, idx) => ({
+                x: Number(xOf(idx).toFixed(1)),
+                y: Number(yOf(val).toFixed(1))
+            }));
+
+            const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x},${pt.y}`).join(' ');
+            const firstPt = coords[0];
+            const lastPt = coords[coords.length - 1];
+            const areaPath = `${linePath} L ${lastPt.x},${H - 4} L ${firstPt.x},${H - 4} Z`;
+            const zeroY = Number(yOf(0).toFixed(1));
+
+            const strokeColor = player.score < 0 ? '#F87171' : (isTop ? '#FBBF24' : '#34D399');
+            const gradId = `spark-grad-${player.id}`;
+            const fmtNum = (n) => (n > 0 ? `+${n}` : `${n}`);
+
+            return `
+                <div class="mt-2 bg-mjbg/60 rounded-xl p-2.5 border border-emerald-400/15">
+                    <div class="flex items-center justify-between text-[10px] mb-1">
+                        <span class="font-bold text-mjmuted flex items-center gap-1">
+                            <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                            <span>Perjalanan Skor</span>
+                        </span>
+                        <span class="font-mono font-bold text-mjtitle/85">
+                            Min ${fmtNum(rawMin)} · Max ${fmtNum(rawMax)}
+                        </span>
+                    </div>
+                    <svg viewBox="0 0 ${W} ${H}" class="w-full h-[64px] overflow-visible block">
+                        <defs>
+                            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.32" />
+                                <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="${padX}" y1="${zeroY}" x2="${W - padX}" y2="${zeroY}"
+                              stroke="rgba(181, 255, 235, 0.22)" stroke-width="1" stroke-dasharray="3 3" />
+                        <path d="${areaPath}" fill="url(#${gradId})" class="sparkline-area" />
+                        <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" class="sparkline-path" />
+                        <circle cx="${firstPt.x}" cy="${firstPt.y}" r="2.5" fill="#B5FFEB" opacity="0.7" />
+                        <circle cx="${lastPt.x}" cy="${lastPt.y}" r="4" fill="${strokeColor}"
+                                stroke="#082424" stroke-width="1.5" class="sparkline-end-dot" />
+                    </svg>
+                    <div class="flex justify-between text-[9px] text-mjmuted/75 font-medium mt-0.5 px-0.5">
+                        <span>Mulai (0)</span>
+                        <span>Ronde ${totalPlayedRounds}</span>
+                    </div>
+                </div>
+            `;
         }
 
         function showFinalScreen(celebrate = true) {
@@ -5721,6 +6018,7 @@
                                         <span class="font-black ${st.penaltyCount > 0 ? 'text-mjdanger' : 'text-mjtitle'}">${st.penaltyCount}x</span>
                                     </div>
                                 </div>
+                                ${buildPlayerSparklineHtml(player, isTop, totalPlayedRounds)}
                             </div>
                         </div>
                     </div>
