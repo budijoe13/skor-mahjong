@@ -1,30 +1,29 @@
 const GHPATH = '';
 const APP_PREFIX = 'skormj_';
-const VERSION = 'version_086';
+const VERSION = 'version_087';
 const CACHE_NAME = APP_PREFIX + VERSION;
 
 const SVG_MASTER = 'https://raw.githubusercontent.com/budijoe13/skor-mahjong/main';
 
-// Aset lokal utama
-const LOCAL_URLS = [
+// Aset wajib agar PWA dapat diinstal
+const CORE_URLS = [
   `${GHPATH}/`,
   `${GHPATH}/index.html`,
   `${GHPATH}/manifest.webmanifest`,
   `${GHPATH}/icon-192.png`,
-  `${GHPATH}/icon-512.png`,
+  `${GHPATH}/icon-512.png`
+];
+
+// Aset pendukung (jika salah satu gagal/404, SW tetap berhasil terpasang)
+const OPTIONAL_URLS = [
   `${GHPATH}/apple-touch-icon.png`,
   `${GHPATH}/icon-192-rules.png`,
   `${GHPATH}/icon-512-rules.png`,
   `${GHPATH}/apple-touch-icon-rules.png`,
   `${GHPATH}/table.svg`,
   `${GHPATH}/sounds/shuffle_the_mahjong_tiles.mp3`,
-  `${GHPATH}/sounds/mahjong_tile_3.mp3`
-];
-
-// Seluruh aset SVG tile Mahjong & budijoe-pixel.svg
-const SVG_URLS = [
+  `${GHPATH}/sounds/mahjong_tile_3.mp3`,
   `${SVG_MASTER}/budijoe-pixel.svg`,
-  // Naga & Angin
   `${SVG_MASTER}/svg/01-white-dragon.svg`,
   `${SVG_MASTER}/svg/02-green-dragon.svg`,
   `${SVG_MASTER}/svg/03-red-dragon.svg`,
@@ -32,7 +31,6 @@ const SVG_URLS = [
   `${SVG_MASTER}/svg/05-south-wind.svg`,
   `${SVG_MASTER}/svg/06-west-wind.svg`,
   `${SVG_MASTER}/svg/07-north-wind.svg`,
-  // Wan (Characters 1-9)
   `${SVG_MASTER}/svg/08-characters-1.svg`,
   `${SVG_MASTER}/svg/09-characters-2.svg`,
   `${SVG_MASTER}/svg/10-characters-3.svg`,
@@ -42,7 +40,6 @@ const SVG_URLS = [
   `${SVG_MASTER}/svg/14-characters-7.svg`,
   `${SVG_MASTER}/svg/15-characters-8.svg`,
   `${SVG_MASTER}/svg/16-characters-9.svg`,
-  // Tong (Circles 1-9)
   `${SVG_MASTER}/svg/17-circles-1-variant-4.svg`,
   `${SVG_MASTER}/svg/18-circles-2.svg`,
   `${SVG_MASTER}/svg/19-circles-3.svg`,
@@ -52,7 +49,6 @@ const SVG_URLS = [
   `${SVG_MASTER}/svg/23-circles-7.svg`,
   `${SVG_MASTER}/svg/24-circles-8.svg`,
   `${SVG_MASTER}/svg/25-circles-9.svg`,
-  // Sok (Bamboos 1-9)
   `${SVG_MASTER}/svg/26-bamboos-1.svg`,
   `${SVG_MASTER}/svg/27-bamboos-2.svg`,
   `${SVG_MASTER}/svg/28-bamboos-3.svg`,
@@ -62,7 +58,6 @@ const SVG_URLS = [
   `${SVG_MASTER}/svg/32-bamboos-7.svg`,
   `${SVG_MASTER}/svg/33-bamboos-8.svg`,
   `${SVG_MASTER}/svg/34-bamboos-9.svg`,
-  // Bunga Merah & Hitam
   `${SVG_MASTER}/svg/35-spring.svg`,
   `${SVG_MASTER}/svg/36-summer.svg`,
   `${SVG_MASTER}/svg/37-autumn.svg`,
@@ -71,17 +66,23 @@ const SVG_URLS = [
   `${SVG_MASTER}/svg/40-orchid.svg`,
   `${SVG_MASTER}/svg/41-chrysanthemum.svg`,
   `${SVG_MASTER}/svg/42-bamboo.svg`,
-  // KIM / Joker
   `${SVG_MASTER}/svg/44-joker-clown.svg`
 ];
 
-const URLS = [...LOCAL_URLS, ...SVG_URLS];
-
-// 1. Install Service Worker & simpan aset utama + semua SVG ke cache
+// 1. Install Service Worker
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(URLS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(CORE_URLS);
+      await Promise.allSettled(
+        OPTIONAL_URLS.map((url) =>
+          fetch(url).then((res) => {
+            if (res && (res.status === 200 || res.type === 'opaque')) {
+              return cache.put(url, res);
+            }
+          }).catch(() => {})
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -105,7 +106,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-first untuk navigasi halaman (agar update HTML cepat diterima)
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -119,7 +119,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first untuk aset lokal, gambar SVG GitHub, dan CDN (Tailwind, FontAwesome, Fonts, html2canvas)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {

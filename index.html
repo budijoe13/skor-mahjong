@@ -8446,6 +8446,14 @@
             div.innerText = text;
             return div.innerHTML;
         }
+        
+        if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', {
+            scope: '/'
+          }).catch((err) => console.error('SW gagal terdaftar:', err));
+        });
+      }
     </script>
 </body>
 </html>
