@@ -1324,6 +1324,24 @@
             opacity: 1;
             transform: scale(1);
         }
+
+        /* ========================================================= */
+        /* 14. PENANDA VISUAL BABAK PENENTUAN (ANGIN UTARA / 北)     */
+        /* ========================================================= */
+        @keyframes northWindFinalPulse {
+            0%, 100% {
+                border-color: rgba(245, 158, 11, 0.88);
+                box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 0 14px rgba(245, 158, 11, 0.28);
+            }
+            50% {
+                border-color: rgba(248, 113, 113, 0.92);
+                box-shadow: 0 0 0 1.5px rgba(248, 113, 113, 0.55), 0 0 18px rgba(248, 113, 113, 0.36);
+            }
+        }
+        .north-wind-final-pulse {
+            border-width: 1.5px !important;
+            animation: northWindFinalPulse 2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased splash-active">
@@ -1375,13 +1393,32 @@
                 </div>
             </div>
 
-            <div class="flex items-center space-x-1.5 shrink-0">
-                <button type="button" id="room-badge" onclick="copyRoomCode()" title="Ketuk untuk menyalin Kode Room"
+            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                <button type="button" id="room-badge" onclick="openRoomShareModal()" title="Ketuk untuk QR Code & Bagikan Link Room"
                     class="hidden bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full text-[11px] font-extrabold backdrop-blur-sm border border-white/25 flex items-center space-x-1.5 transition active:scale-95">
                     <span id="room-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                     <span id="header-room-code" class="font-mono tracking-wider text-mjgold">000000</span>
                     <span id="header-room-role" class="text-[9px] bg-white/20 px-1.5 py-0.2 rounded uppercase">HOST</span>
-                    <i class="fa-regular fa-copy text-[10px] text-white/80"></i>
+                    <i class="fa-solid fa-qrcode text-[11px] text-white/90"></i>
+                </button>
+
+                <!-- Indikator Screen Wake Lock (Layar Anti-Mati) -->
+                <button type="button" id="wake-lock-indicator" onclick="handleWakeLockBadgeTap()" title="Layar Anti-Mati Otomatis (Screen Wake Lock)"
+                    class="hidden relative w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span id="wake-lock-dot" class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                </button>
+
+                <!-- Tombol Mute / Kontrol Suara & Getar -->
+                <button type="button" id="btn-sound-toggle" onclick="toggleSoundMute()" title="Matikan / Nyalakan Efek Suara & Getar"
+                    aria-label="Kontrol Suara dan Getar"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-xs transition active:scale-95">
+                    <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <button type="button" onclick="openRulesCheatSheetModal()" title="Panduan Saku Aturan YDSP (Offline)"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-sm font-black transition active:scale-95">
+                    <i class="fa-solid fa-question"></i>
                 </button>
             </div>
         </div>
@@ -1398,6 +1435,14 @@
                 <div class="text-center space-y-1">
                     <h2 class="text-xl font-black text-mjtitle">Masukkan Nama Pemain</h2>
                     <p class="text-xs text-mjmuted">Isi nama 4 pemain yang akan bertanding</p>
+                </div>
+
+                <div class="flex justify-center">
+                    <button type="button" id="btn-randomize-seats" onclick="randomizeSeats()"
+                        class="ripple-btn bg-mjlight hover:bg-[#236B5F] text-mjtitle border border-emerald-400/45 font-extrabold py-2 px-4 rounded-full text-xs shadow-sm transition flex items-center space-x-1.5 active:scale-95">
+                        <span id="dice-shuffle-icon" class="inline-block text-sm">🎲</span>
+                        <span>Acak Posisi &amp; Bandar</span>
+                    </button>
                 </div>
 
                 <form id="setup-form" class="space-y-3.5" onsubmit="startGame(event)">
@@ -1465,11 +1510,18 @@
                 </form>
             </div>
 
-            <a href="https://skormahjong.com/rules" target="_blank" rel="noopener noreferrer" class="w-full bg-mjcard hover:bg-mjlight text-mjtitle border border-emerald-400/35 font-extrabold py-3.5 px-4 rounded-2xl shadow-sm transition duration-200 flex items-center justify-center space-x-2 text-xs tracking-wide">
-                <i class="fa-solid fa-book-open"></i>
-                <span>ATURAN MAHJONG BANDUNG YDSP</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </a>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="openSessionArchiveModal()" class="w-full bg-mjcard hover:bg-mjlight text-mjgold border border-mjgold/40 font-extrabold py-3.5 px-3 rounded-2xl shadow-sm transition duration-200 flex items-center justify-center space-x-1.5 text-xs tracking-wide">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>ARSIP &amp; KLASEMEN</span>
+                    <span id="setup-archive-count" class="hidden bg-mjgold text-[#082424] text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+
+                <button type="button" onclick="openRulesCheatSheetModal()" class="w-full bg-mjcard hover:bg-mjlight text-mjtitle border border-emerald-400/35 font-extrabold py-3.5 px-3 rounded-2xl shadow-sm transition duration-200 flex items-center justify-center space-x-1.5 text-xs tracking-wide">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>ATURAN YDSP</span>
+                </button>
+            </div>
         </section>
 
         <!-- ========================================== -->
@@ -1552,9 +1604,20 @@
                     </div>
                 </div>
 
-                <!-- Scoreboard Grid (2x2 Mahjong Seating) -->
-                <div class="grid grid-cols-2 gap-3 transition-opacity duration-300" id="scoreboard-grid">
-                    <!-- Dynamic Player Cards -->
+                <!-- Scoreboard Grid (2x2 Mahjong Seating) + Kompas Meja Tengah -->
+                <div class="relative">
+                    <div id="table-compass-badge" aria-hidden="true"
+                         class="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-mjheader/95 border-2 border-emerald-400/65 shadow-[0_4px_14px_rgba(0,0,0,0.55)] flex items-center justify-center transition-all duration-300">
+                        <svg viewBox="0 0 44 44" class="absolute inset-0 w-full h-full text-emerald-300/85">
+                            <path d="M 22 5 A 17 17 0 1 0 38.2 27.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <polygon points="38.5,22.5 34.8,27.8 41.2,28.4" fill="currentColor"/>
+                        </svg>
+                        <span id="compass-wind-char" class="text-sm font-black text-mjtitle leading-none">東</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 transition-opacity duration-300" id="scoreboard-grid">
+                        <!-- Dynamic Player Cards -->
+                    </div>
                 </div>
             </div>
 
@@ -1689,6 +1752,11 @@
                     <span>SIMPAN</span>
                 </button>
             </div>
+
+            <button type="button" onclick="openSessionArchiveModal()" class="ripple-btn w-full bg-mjcard hover:bg-mjlight text-mjgold border border-mjgold/40 font-extrabold py-3.5 rounded-2xl transition duration-200 flex items-center justify-center space-x-2 text-xs">
+                <i class="fa-solid fa-trophy"></i>
+                <span>ARSIP SESI &amp; KLASEMEN LINTAS HARI</span>
+            </button>
 
             <!-- Tombol Kembali ke Papan Skor jika keliru menekan Permainan Selesai -->
             <button id="btn-final-back-to-board" onclick="returnToDashboardFromFinal()" class="ripple-btn w-full bg-mjcard hover:bg-mjlight text-mjtitle border border-emerald-400/35 font-bold py-3.5 rounded-2xl transition duration-200 flex items-center justify-center space-x-2 text-xs">
@@ -2116,8 +2184,194 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- MODAL: QR CODE & BAGIKAN ROOM ONLINE        -->
+    <!-- ========================================== -->
+    <div id="modal-room-share" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-mjcard rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-emerald-400/30 text-center space-y-4">
+            <div class="flex items-center justify-between border-b border-mjbg pb-2.5">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-qrcode text-mjgold text-lg"></i>
+                    <h3 class="font-black text-base tracking-wider text-mjtitle uppercase">BAGIKAN ROOM ONLINE</h3>
+                </div>
+                <button type="button" onclick="closeRoomShareModal()" class="text-mjmuted hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-mjmuted">Kode Room (6 Digit)</span>
+                <div class="flex items-center justify-center gap-2">
+                    <span id="share-room-code-display" class="text-3xl font-black font-mono tracking-[0.22em] text-mjgold">000000</span>
+                    <button type="button" onclick="copyRoomCode()" title="Salin 6 Digit Kode"
+                        class="bg-mjwell hover:bg-[#1D5252] text-mjtitle border border-emerald-400/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition active:scale-95">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="room-qr-wrapper" class="bg-white p-3.5 rounded-2xl inline-flex flex-col items-center justify-center shadow-inner border-4 border-emerald-400/40 mx-auto">
+                <canvas id="room-qr-canvas" width="190" height="190" class="block"></canvas>
+                <span class="text-[10px] font-extrabold text-[#082424] mt-1.5 tracking-wide">Scan Kamera HP / Smart TV</span>
+            </div>
+
+            <div class="bg-mjbg/80 rounded-xl px-3 py-2 border border-emerald-400/15 text-[11px] font-mono text-mjmuted truncate select-all" id="share-room-url-display">
+                https://skormahjong.com/?room=000000
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="shareRoomWhatsApp()"
+                    class="ripple-btn w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold py-3 px-3 rounded-xl text-xs transition btn-shadow flex items-center justify-center space-x-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </button>
+                <button type="button" onclick="copyRoomLink()"
+                    class="ripple-btn w-full bg-mjlight hover:bg-[#236B5F] text-mjtitle border border-emerald-400/40 font-extrabold py-3 px-3 rounded-xl text-xs transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Salin Link</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: KOREKSI / EDIT RONDE RIWAYAT         -->
+    <!-- ========================================== -->
+    <div id="modal-edit-round" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-mjcard rounded-3xl max-w-md w-full p-5 shadow-2xl border border-emerald-400/30 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-mjbg pb-2.5">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-pen-to-square text-mjgold"></i>
+                    <h3 id="edit-round-modal-title" class="font-black text-base text-mjtitle uppercase">Edit Ronde</h3>
+                </div>
+                <button type="button" onclick="closeEditRoundModal()" class="text-mjmuted hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="edit-round-body" class="space-y-3.5 text-left">
+                <!-- Dynamic edit form rendered via JS -->
+            </div>
+
+            <div id="edit-round-preview" class="bg-mjbg rounded-xl p-3 border border-emerald-400/15 text-xs space-y-1 font-mono">
+                <!-- Dynamic delta preview -->
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-emerald-400/15">
+                <div id="edit-round-main-actions" class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="closeEditRoundModal()" class="w-full bg-mjwell hover:bg-[#1D5252] text-mjtext font-bold py-3 rounded-xl text-xs transition">
+                        BATAL
+                    </button>
+                    <button type="button" id="btn-save-edit-round" onclick="saveEditedRound()" class="ripple-btn w-full bg-mjgreen hover:bg-mjaccent text-white font-extrabold py-3 rounded-xl text-xs transition btn-shadow flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-check"></i>
+                        <span>SIMPAN &amp; HITUNG ULANG</span>
+                    </button>
+                </div>
+
+                <button type="button" id="btn-delete-round-trigger" onclick="confirmDeleteEditedRound()"
+                    class="w-full bg-red-950/55 hover:bg-mjdangerbtn text-mjdanger hover:text-white border border-red-400/35 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span id="btn-delete-round-label">Hapus Ronde Ini</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: ARSIP SESI & KLASEMEN LINTAS HARI    -->
+    <!-- ========================================== -->
+    <div id="modal-archive" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-mjbg rounded-3xl max-w-lg w-full shadow-2xl border border-mjgold/35 overflow-hidden flex flex-col max-h-[90vh]">
+            <header class="bg-mjheader text-white py-3.5 px-4 flex items-center justify-between border-b border-emerald-400/20 shrink-0">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-trophy text-mjgold text-lg"></i>
+                    <div>
+                        <h3 class="font-black text-sm tracking-wider uppercase text-mjtitle">ARSIP SESI &amp; KLASEMEN</h3>
+                        <p class="text-[10px] text-mjmuted">Otomatis menyimpan hingga 15 sesi terakhir</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSessionArchiveModal()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </header>
+
+            <div class="bg-mjcard px-4 pt-3 pb-2 border-b border-emerald-400/15 shrink-0">
+                <div class="flex bg-mjbg p-1 rounded-xl">
+                    <button type="button" id="archive-tab-sessions" onclick="switchArchiveTab('sessions')"
+                        class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-mjgreen text-white transition">
+                        📅 Riwayat Sesi
+                    </button>
+                    <button type="button" id="archive-tab-standings" onclick="switchArchiveTab('standings')"
+                        class="flex-1 py-2 text-xs font-extrabold rounded-lg text-mjmuted transition">
+                        📊 Klasemen Akumulasi
+                    </button>
+                </div>
+            </div>
+
+            <div id="archive-modal-body" class="p-4 overflow-y-auto flex-grow space-y-3">
+                <!-- Dynamic archive content -->
+            </div>
+
+            <footer class="bg-mjcard border-t border-emerald-400/20 p-3 shrink-0">
+                <button type="button" onclick="closeSessionArchiveModal()" class="w-full bg-mjwell hover:bg-[#1D5252] text-mjtext font-bold py-2.5 rounded-xl text-xs transition">
+                    TUTUP
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: PANDUAN SAKU ATURAN YDSP (OFFLINE)   -->
+    <!-- ========================================== -->
+    <div id="modal-rules" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-mjbg rounded-3xl max-w-lg w-full shadow-2xl border border-emerald-400/30 overflow-hidden flex flex-col max-h-[90vh]">
+            <header class="bg-mjheader text-white py-3.5 px-4 flex items-center justify-between border-b border-emerald-400/20 shrink-0">
+                <div class="flex items-center space-x-2">
+                    <span class="w-7 h-7 rounded-full bg-mjgreen text-white flex items-center justify-center font-black text-sm border border-emerald-300/40">?</span>
+                    <div>
+                        <h3 class="font-black text-sm tracking-wider uppercase text-mjtitle">PANDUAN SAKU ATURAN YDSP</h3>
+                        <p class="text-[10px] text-mjmuted">Cheat Sheet Offline · Sistem Bandung</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRulesCheatSheetModal()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </header>
+
+            <div class="bg-mjcard px-4 py-2.5 border-b border-emerald-400/15 space-y-2 shrink-0">
+                <div class="grid grid-cols-4 gap-1 bg-mjbg p-1 rounded-xl text-[11px] font-extrabold">
+                    <button type="button" id="rules-tab-kombinasi" onclick="switchRulesTab('kombinasi')" class="py-1.5 px-1 rounded-lg bg-mjgreen text-white transition">Kombinasi</button>
+                    <button type="button" id="rules-tab-bunga" onclick="switchRulesTab('bunga')" class="py-1.5 px-1 rounded-lg text-mjmuted transition">Bunga/KIM</button>
+                    <button type="button" id="rules-tab-kang" onclick="switchRulesTab('kang')" class="py-1.5 px-1 rounded-lg text-mjmuted transition">Kang &amp; Bayar</button>
+                    <button type="button" id="rules-tab-penalti" onclick="switchRulesTab('penalti')" class="py-1.5 px-1 rounded-lg text-mjmuted transition">Penalti</button>
+                </div>
+                <div id="rules-search-wrap" class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-mjmuted text-xs"></i>
+                    <input type="text" id="rules-search-input" oninput="renderRulesCheatSheetBody()" placeholder="Cari kombinasi (misal: Ping Hu, Chi Tuei, Ie Set)..."
+                        class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-mjbg border border-emerald-400/25 text-xs text-mjtext focus:border-emerald-400 outline-none">
+                </div>
+            </div>
+
+            <div id="rules-modal-body" class="p-4 overflow-y-auto flex-grow space-y-2 text-xs">
+                <!-- Dynamic rules cheat sheet -->
+            </div>
+
+            <footer class="bg-mjcard border-t border-emerald-400/20 p-3 flex items-center justify-between gap-2 shrink-0">
+                <a href="https://skormahjong.com/rules" target="_blank" rel="noopener noreferrer"
+                    class="text-[11px] font-bold text-mjtitle hover:underline flex items-center space-x-1 px-2">
+                    <span>Aturan Lengkap Web</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+                <button type="button" onclick="closeRulesCheatSheetModal()" class="bg-mjgreen hover:bg-mjaccent text-white font-extrabold py-2 px-5 rounded-xl text-xs transition btn-shadow">
+                    TUTUP
+                </button>
+            </footer>
+        </div>
+    </div>
+
     <!-- Screenshot library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getDatabase, ref, set, get, onValue, off, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
@@ -2290,9 +2544,47 @@
         // ==========================================
         // HAPTIC & AUDIO FEEDBACK (NUDGE STYLE)
         // ==========================================
+        const MUTE_STORAGE_KEY = 'skor-mahjong-muted';
+        let isSoundMuted = false;
+        try {
+            isSoundMuted = localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
+        } catch (e) {}
+
+        function updateSoundToggleUI() {
+            const btn = document.getElementById('btn-sound-toggle');
+            const icon = document.getElementById('sound-toggle-icon');
+            if (!btn || !icon) return;
+
+            if (isSoundMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                btn.className = 'w-8 h-8 rounded-full bg-red-950/70 hover:bg-red-900/80 border border-red-400/45 text-mjdanger flex items-center justify-center text-xs transition active:scale-95';
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                btn.className = 'w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-xs transition active:scale-95';
+            }
+        }
+
+        function toggleSoundMute() {
+            isSoundMuted = !isSoundMuted;
+            try {
+                localStorage.setItem(MUTE_STORAGE_KEY, String(isSoundMuted));
+            } catch (e) {}
+            updateSoundToggleUI();
+
+            if (isSoundMuted) {
+                stopMahjongShuffleSound();
+                showToast('🔇 Mode senyap aktif (suara & getar dimatikan)');
+            } else {
+                triggerHaptic(25);
+                playSubtlePopSound();
+                showToast('🔊 Efek suara & getar aktif');
+            }
+        }
+
         let sharedAudioCtx = null;
 
         function getAudioContext() {
+            if (isSoundMuted) return null;
             try {
                 if (!sharedAudioCtx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2308,6 +2600,7 @@
         }
 
         function triggerHaptic(duration = 35) {
+            if (isSoundMuted) return;
             if ("vibrate" in navigator) {
                 try {
                     navigator.vibrate(duration);
@@ -3041,6 +3334,47 @@
         }
         window.updateRoomBadgeUI = updateRoomBadgeUI;
 
+        function getRoomJoinUrl() {
+            if (!roomCode) return '';
+            const base = window.location.protocol.startsWith('http')
+                ? `${window.location.origin}${window.location.pathname}`
+                : 'https://skormahjong.com/';
+            return `${base}?room=${roomCode}`;
+        }
+
+        function openRoomShareModal() {
+            if (!roomCode) return;
+            triggerHaptic(25);
+            const joinUrl = getRoomJoinUrl();
+            const codeEl = document.getElementById('share-room-code-display');
+            const urlEl = document.getElementById('share-room-url-display');
+            if (codeEl) codeEl.innerText = roomCode;
+            if (urlEl) urlEl.innerText = joinUrl;
+
+            openModalWithAnim('modal-room-share');
+
+            const canvas = document.getElementById('room-qr-canvas');
+            const wrapper = document.getElementById('room-qr-wrapper');
+            if (canvas && typeof window.QRious === 'function') {
+                if (wrapper) wrapper.classList.remove('hidden');
+                new QRious({
+                    element: canvas,
+                    value: joinUrl,
+                    size: 190,
+                    level: 'M',
+                    background: '#FFFFFF',
+                    foreground: '#082424'
+                });
+            } else if (wrapper) {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        function closeRoomShareModal() {
+            triggerHaptic(20);
+            document.getElementById('modal-room-share').classList.add('hidden');
+        }
+
         function copyRoomCode() {
             if (!roomCode) return;
             triggerHaptic(25);
@@ -3053,6 +3387,88 @@
             } else {
                 showToast(`Kode Room: ${roomCode}`);
             }
+        }
+
+        function copyRoomLink() {
+            if (!roomCode) return;
+            triggerHaptic(25);
+            const joinUrl = getRoomJoinUrl();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(joinUrl).then(() => {
+                    showToast('Link Room berhasil disalin!');
+                }).catch(() => {
+                    showToast(joinUrl);
+                });
+            } else {
+                showToast(joinUrl);
+            }
+        }
+
+        function shareRoomWhatsApp() {
+            if (!roomCode) return;
+            triggerHaptic(30);
+            const joinUrl = getRoomJoinUrl();
+            const text = `🀄 Gabung meja Skor Mahjong (Sistem Bandung YDSP)!\nKode Room: *${roomCode}*\nKlik langsung: ${joinUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        let isShufflingSeats = false;
+        function randomizeSeats() {
+            if (isShufflingSeats) return;
+            isShufflingSeats = true;
+            triggerHaptic(35);
+            playSubtlePopSound();
+
+            const btn = document.getElementById('btn-randomize-seats');
+            const dice = document.getElementById('dice-shuffle-icon');
+            const inputs = [
+                document.getElementById('p1-input'),
+                document.getElementById('p2-input'),
+                document.getElementById('p3-input'),
+                document.getElementById('p4-input')
+            ];
+            if (btn) btn.disabled = true;
+
+            const names = inputs.map((inp, idx) => (inp && inp.value.trim()) ? inp.value.trim() : `Pemain ${idx + 1}`);
+            const shuffleArray = (arr) => {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            };
+
+            let step = 0;
+            const totalSteps = 5;
+            const timer = setInterval(() => {
+                step++;
+                const temp = shuffleArray(names);
+                inputs.forEach((inp, i) => {
+                    if (inp) {
+                        inp.value = temp[i];
+                        inp.classList.remove('digit-pop-anim');
+                        void inp.offsetWidth;
+                        inp.classList.add('digit-pop-anim');
+                    }
+                });
+                if (dice) {
+                    dice.style.transform = `rotate(${step * 140}deg) scale(1.15)`;
+                }
+
+                if (step >= totalSteps) {
+                    clearInterval(timer);
+                    const finalOrder = shuffleArray(names);
+                    inputs.forEach((inp, i) => {
+                        if (inp) inp.value = finalOrder[i];
+                    });
+                    if (dice) dice.style.transform = '';
+                    if (btn) btn.disabled = false;
+                    isShufflingSeats = false;
+                    triggerHaptic(40);
+                    showToast(`🎲 Posisi diacak! Bandar Awal (東): ${finalOrder[0]}`);
+                }
+            }, 85);
         }
 
         function updateControlPermissionsUI() {
@@ -3295,6 +3711,7 @@
             const setupEl = document.getElementById('screen-setup');
 
             if (dashEl) dashEl.classList.add('hidden');
+            releaseDashboardWakeLock();
             if (finalEl) finalEl.classList.add('hidden');
             if (roundBadge) roundBadge.classList.add('hidden');
             if (setupEl) {
@@ -3311,6 +3728,7 @@
         mjTileMorphDoneAudio.preload = 'auto';
 
         function playMahjongShuffleSound() {
+            if (isSoundMuted) return;
             try {
                 mjShuffleAudio.pause();
                 mjShuffleAudio.currentTime = 0;
@@ -3326,6 +3744,7 @@
         }
 
         function playMahjongTileDoneSound() {
+            if (isSoundMuted) return;
             try {
                 mjTileMorphDoneAudio.pause();
                 mjTileMorphDoneAudio.currentTime = 0;
@@ -3415,6 +3834,8 @@
                 // Setelah ukuran & posisi frame hampir menyatu dengan papan skor, lakukan cross-fade halus
                 const revealTimer = setTimeout(() => {
                     if (rotatorEl) rotatorEl.classList.add('players-morph-fade');
+                    const compassEl = document.getElementById('table-compass-badge');
+                    if (compassEl) compassEl.classList.remove('opacity-0');
                     if (gridEl) {
                         gridEl.classList.remove('opacity-0', 'pointer-events-none', 'scoreboard-reveal-anim');
                         void gridEl.offsetWidth;
@@ -3454,6 +3875,8 @@
             });
 
             // 1. Reset posisi & ukuran awal (0°), sembunyikan papan skor utama sementara (tetap terukur di layout)
+            const compassEl = document.getElementById('table-compass-badge');
+            if (compassEl) compassEl.classList.add('opacity-0');
             gridEl.classList.remove('scoreboard-reveal-anim');
             gridEl.classList.add('opacity-0', 'pointer-events-none');
 
@@ -3482,6 +3905,82 @@
             mahjongTableIntroTimers.push(rotateTimer, tableFadeTimer, morphTimer);
         }
         
+        // ==========================================
+        // SCREEN WAKE LOCK (LAYAR ANTI-MATI OTOMATIS)
+        // ==========================================
+        let wakeLockSentinel = null;
+
+        function updateWakeLockUI(isActive) {
+            const indicator = document.getElementById('wake-lock-indicator');
+            const dot = document.getElementById('wake-lock-dot');
+            const dashEl = document.getElementById('screen-dashboard');
+            if (!indicator || !dashEl) return;
+
+            const isDashboardOpen = !dashEl.classList.contains('hidden');
+            if (!isDashboardOpen || !('wakeLock' in navigator)) {
+                indicator.classList.add('hidden');
+                return;
+            }
+
+            indicator.classList.remove('hidden');
+            if (isActive) {
+                indicator.className = 'relative w-8 h-8 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95';
+                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+            } else {
+                indicator.className = 'relative w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-mjmuted flex items-center justify-center text-xs transition active:scale-95';
+                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400';
+            }
+        }
+
+        async function requestDashboardWakeLock() {
+            const dashEl = document.getElementById('screen-dashboard');
+            if (!dashEl || dashEl.classList.contains('hidden')) return;
+            if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+
+            updateWakeLockUI(Boolean(wakeLockSentinel));
+            if (wakeLockSentinel) return;
+
+            try {
+                wakeLockSentinel = await navigator.wakeLock.request('screen');
+                updateWakeLockUI(true);
+                wakeLockSentinel.addEventListener('release', () => {
+                    wakeLockSentinel = null;
+                    updateWakeLockUI(false);
+                });
+            } catch (err) {
+                updateWakeLockUI(false);
+            }
+        }
+
+        async function releaseDashboardWakeLock() {
+            if (wakeLockSentinel) {
+                try {
+                    await wakeLockSentinel.release();
+                } catch (e) {}
+                wakeLockSentinel = null;
+            }
+            updateWakeLockUI(false);
+        }
+
+        function handleWakeLockBadgeTap() {
+            triggerHaptic(20);
+            if (wakeLockSentinel) {
+                showToast('☀️ Layar Anti-Mati aktif — layar tidak akan terkunci otomatis');
+            } else {
+                requestDashboardWakeLock();
+                showToast('☀️ Mengaktifkan Layar Anti-Mati...');
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                const dashEl = document.getElementById('screen-dashboard');
+                if (dashEl && !dashEl.classList.contains('hidden')) {
+                    requestDashboardWakeLock();
+                }
+            }
+        });
+
         function showDashboard(animateTransition = true) {
             const setupEl = document.getElementById('screen-setup');
             const dashEl = document.getElementById('screen-dashboard');
@@ -3498,6 +3997,7 @@
             }
             if (roundBadge) roundBadge.classList.remove('hidden');
 
+            requestDashboardWakeLock();
             updateControlPermissionsUI();
             renderScoreboard();
             renderHistory();
@@ -3508,7 +4008,9 @@
         }
 
         function initAppOnLoad() {
+            updateSoundToggleUI();
             preloadMahjongConfettiImages();
+            updateArchiveCountBadges();
             const params = new URLSearchParams(window.location.search);
             const urlRoom = params.get('room');
 
@@ -3825,7 +4327,7 @@
             }
 
             function playLandingThud() {
-                if (splashDismissed) return;
+                if (splashDismissed || isSoundMuted) return;
                 try {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     if (!AudioCtx) return;
@@ -4070,8 +4572,31 @@
             const roundWind = WINDS[roundWindIdx];
             const roundWindCharEl = document.getElementById('round-wind-char');
             const roundWindNameEl = document.getElementById('round-wind-name');
+            const compassWindCharEl = document.getElementById('compass-wind-char');
+            const compassBadgeEl = document.getElementById('table-compass-badge');
             if (roundWindCharEl) roundWindCharEl.innerText = roundWind.char;
             if (roundWindNameEl) roundWindNameEl.innerText = roundWind.name;
+            if (compassWindCharEl) compassWindCharEl.innerText = roundWind.char;
+
+            const isNorthFinalRound = roundWindIdx === 3;
+            const windBox = document.getElementById('round-wind-box');
+            if (windBox) {
+                windBox.classList.toggle('north-wind-final-pulse', isNorthFinalRound);
+            }
+            if (roundWindCharEl) {
+                roundWindCharEl.classList.toggle('text-mjgold', isNorthFinalRound);
+                roundWindCharEl.classList.toggle('border-mjgold/60', isNorthFinalRound);
+                roundWindCharEl.classList.toggle('text-mjtitle', !isNorthFinalRound);
+                roundWindCharEl.classList.toggle('border-emerald-400/15', !isNorthFinalRound);
+            }
+            if (compassBadgeEl) {
+                compassBadgeEl.classList.toggle('border-mjgold', isNorthFinalRound);
+                compassBadgeEl.classList.toggle('border-emerald-400/65', !isNorthFinalRound);
+            }
+            if (compassWindCharEl) {
+                compassWindCharEl.classList.toggle('text-mjgold', isNorthFinalRound);
+                compassWindCharEl.classList.toggle('text-mjtitle', !isNorthFinalRound);
+            }
 
             const dealerIdx = getDealerIndex();
             const dealerEl = document.getElementById('current-dealer-name');
@@ -4080,7 +4605,6 @@
             }
 
             // 3A. Pulse Pergantian Bandar / Angin Meja
-            const windBox = document.getElementById('round-wind-box');
             const dealerBox = document.getElementById('dealer-info-box');
             if (prevRoundWindIndex !== null && prevRoundWindIndex !== roundWindIdx && windBox) {
                 windBox.classList.remove('wind-change-pulse');
@@ -4209,6 +4733,10 @@
                                ${idx === 0 ? '<span class="text-mjdanger text-xs" title="East Origin">▲</span> ' : ''}${escapeHtml(player.name)}
                            </div>`;
 
+                    const scoreAreaAttrs = editable
+                        ? `onclick="openRecordModal(${idx})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecordModal(${idx});}" title="Ketuk untuk langsung catat kemenangan ${escapeHtml(player.name)}" class="my-2 py-1 text-center rounded-xl cursor-pointer hover:bg-emerald-400/10 active:scale-95 transition select-none"`
+                        : `class="my-2.5 text-center"`;
+
                     container.innerHTML += `
                         <div class="bg-mjcard rounded-2xl p-3.5 shadow-sm ${cardBorderClass} ${hasWinStreak ? 'win-streak-ember' : ''} ${isPenalizedPlayer ? 'penalty-shake-flash' : ''} ${isNewLeader ? 'new-leader-glow' : ''} relative flex flex-col justify-between transition-all duration-300">
                             ${floatingDeltaHtml}
@@ -4217,7 +4745,7 @@
                             <div class="text-center border-b border-mjbg pb-1.5">
                                 ${nameEl}
                             </div>
-                            <div class="my-2.5 text-center">
+                            <div ${scoreAreaAttrs}>
                                 <div id="dash-score-val-${idx}" class="text-3xl sm:text-4xl font-black ${player.score < 0 ? 'text-mjdanger' : 'text-mjtitle'} tracking-tight">
                                     ${oldScores[idx] > 0 ? '+' + oldScores[idx] : oldScores[idx]}
                                 </div>
@@ -4245,7 +4773,7 @@
         // --- RECORD SCORE MODAL STEPS ---
         let currentRecordStep = 1;
 
-        function openRecordModal() {
+        function openRecordModal(preselectedWinnerIdx = null) {
             if (!canEditGame()) return;
             triggerHaptic(30);
             selectedWinnerIndex = null;
@@ -4267,7 +4795,14 @@
                 `;
             });
 
-            goToStep(1, false);
+            if (typeof preselectedWinnerIdx === 'number' && players[preselectedWinnerIdx]) {
+                selectedWinnerIndex = preselectedWinnerIdx;
+                document.getElementById('selected-winner-badge').innerText = `Pemenang: ${players[preselectedWinnerIdx].name}`;
+                document.getElementById('discard-selector-container').classList.add('hidden');
+                goToStep(2, false);
+            } else {
+                goToStep(1, false);
+            }
             openModalWithAnim('modal-record');
         }
 
@@ -4566,18 +5101,12 @@
 
         let activeSlotTarget = null;
         let lastSnappedSlot = null;
+        let scorerDraftState = null;
+        let restoredFromDraft = false;
+        const SCORER_DRAFT_KEY = 'skor-mahjong-scorer-draft';
 
-        function showToast(msg) {
-            const toast = document.getElementById('toastMsg');
-            toast.innerText = msg;
-            toast.classList.remove('hidden');
-            setTimeout(() => { toast.classList.add('hidden'); }, 2200);
-        }
-        window.showToast = showToast;
-
-        function openScorerFromRecord() {
-            triggerHaptic(30);
-            scorerState = {
+        function createDefaultScorerState() {
+            return {
                 currentPage: 2,
                 seatWind: 1,
                 prevalentWind: 1,
@@ -4597,22 +5126,117 @@
                 ],
                 specialHand: 'none'
             };
+        }
+
+        function hasScorerProgress(stateObj) {
+            if (!stateObj) return false;
+            const hasFlowers = Array.isArray(stateObj.selectedFlowers) && stateObj.selectedFlowers.length > 0;
+            const hasStdTiles = Array.isArray(stateObj.standardMelds) && stateObj.standardMelds.some(m => m.tiles.some(Boolean));
+            const hasSevenTiles = Array.isArray(stateObj.sevenPairs) && stateObj.sevenPairs.some(p => p.some(Boolean));
+            const hasSpecial = stateObj.specialHand && stateObj.specialHand !== 'none';
+            return hasFlowers || hasStdTiles || hasSevenTiles || hasSpecial;
+        }
+
+        function saveScorerDraft() {
+            try {
+                scorerDraftState = JSON.parse(JSON.stringify(scorerState));
+                sessionStorage.setItem(SCORER_DRAFT_KEY, JSON.stringify(scorerDraftState));
+            } catch (e) {}
+        }
+
+        function clearScorerDraft() {
+            scorerDraftState = null;
+            restoredFromDraft = false;
+            try {
+                sessionStorage.removeItem(SCORER_DRAFT_KEY);
+            } catch (e) {}
+        }
+
+        function loadScorerDraft() {
+            if (scorerDraftState) return scorerDraftState;
+            try {
+                const raw = sessionStorage.getItem(SCORER_DRAFT_KEY);
+                if (raw) {
+                    scorerDraftState = JSON.parse(raw);
+                    return scorerDraftState;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function resetScorerDraft() {
+            triggerHaptic(25);
+            clearScorerDraft();
+            const roundWindIdx = getRoundWindIndex();
+            const seatWindIdx = selectedWinnerIndex !== null ? getSeatWindIndex(selectedWinnerIndex) : 0;
+            scorerState = createDefaultScorerState();
+            scorerState.prevalentWind = roundWindIdx + 1;
+            scorerState.seatWind = seatWindIdx + 1;
+            if (selectedWinType === 'cumo') scorerState.winWay = 'cemo';
+            else if (selectedWinType === 'buangan') scorerState.winWay = 'buangan';
             activeSlotTarget = null;
             lastSnappedSlot = null;
+            renderScorer(null);
+            showToast('Draft direset ke kosong');
+        }
 
+        function isConcealedOnlyWinWay(way) {
+            return way === 'cemopu' || way === 'mun';
+        }
+
+        function getSelectedTileCounts() {
+            const counts = {};
+            if (scorerState.handMode === 'standard') {
+                scorerState.standardMelds.forEach(m => {
+                    m.tiles.forEach(t => {
+                        if (t) counts[t] = (counts[t] || 0) + 1;
+                    });
+                });
+            } else {
+                scorerState.sevenPairs.forEach(p => {
+                    p.forEach(t => {
+                        if (t) counts[t] = (counts[t] || 0) + 1;
+                    });
+                });
+            }
+            return counts;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.classList.add('hidden'); }, 2200);
+        }
+        window.showToast = showToast;
+
+        function openScorerFromRecord() {
+            triggerHaptic(30);
             const roundWindIdx = getRoundWindIndex(); 
             const seatWindIdx = selectedWinnerIndex !== null ? getSeatWindIndex(selectedWinnerIndex) : 0;
+            const existingDraft = loadScorerDraft();
+
+            if (existingDraft && hasScorerProgress(existingDraft)) {
+                scorerState = JSON.parse(JSON.stringify(existingDraft));
+                restoredFromDraft = true;
+                if (isConcealedOnlyWinWay(scorerState.winWay) && Array.isArray(scorerState.standardMelds)) {
+                    scorerState.standardMelds.forEach(m => { m.isOpen = false; });
+                }
+            } else {
+                scorerState = createDefaultScorerState();
+                restoredFromDraft = false;
+                if (selectedWinType === 'cumo') {
+                    scorerState.winWay = 'cemo';
+                } else if (selectedWinType === 'buangan') {
+                    scorerState.winWay = 'buangan';
+                }
+                scorerState.currentPage = 2;
+            }
 
             scorerState.prevalentWind = roundWindIdx + 1;
             scorerState.seatWind = seatWindIdx + 1;
-            
-            if (selectedWinType === 'cumo') {
-                scorerState.winWay = 'cemo';
-            } else if (selectedWinType === 'buangan') {
-                scorerState.winWay = 'buangan';
-            }
-
-            scorerState.currentPage = 2;
+            activeSlotTarget = null;
+            lastSnappedSlot = null;
             
             const winnerName = selectedWinnerIndex !== null ? players[selectedWinnerIndex].name : '';
             document.getElementById('scorer-wind-subtitle').innerText = 
@@ -4628,6 +5252,10 @@
                 cancelAnimationFrame(scoreCounterFrame);
                 scoreCounterFrame = null;
             }
+            if (hasScorerProgress(scorerState)) {
+                saveScorerDraft();
+                showToast('💾 Draft kartu tersimpan sementara.');
+            }
             document.getElementById('modal-scorer').classList.add('hidden');
         }
 
@@ -4636,6 +5264,7 @@
             triggerHaptic(20);
             const direction = page >= scorerState.currentPage ? 'next' : 'prev';
             scorerState.currentPage = page;
+            saveScorerDraft();
             renderScorer(direction);
         }
 
@@ -4652,6 +5281,16 @@
                 case 4: renderScorerPage4(content, footer); break;
                 case 5: renderScorerPage5(content, footer); break;
                 case 6: renderScorerPage6(content, footer); break;
+            }
+
+            if (restoredFromDraft && scorerState.currentPage !== 6) {
+                const draftBanner = document.createElement('div');
+                draftBanner.className = 'bg-amber-950/55 border border-mjgold/40 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] text-amber-200';
+                draftBanner.innerHTML = `
+                    <span><i class="fa-solid fa-clock-rotate-left text-mjgold mr-1"></i>Draft kartu sebelumnya dipulihkan</span>
+                    <button type="button" onclick="resetScorerDraft()" class="bg-mjgold text-[#082424] font-extrabold px-2 py-0.5 rounded-lg text-[10px]">Mulai Baru</button>
+                `;
+                content.prepend(draftBanner);
             }
 
             if (slideDirection) {
@@ -4703,6 +5342,14 @@
 
         function selectScorerWinWay(id) {
             scorerState.winWay = id;
+            if (isConcealedOnlyWinWay(id)) {
+                const hadOpen = scorerState.standardMelds.some(m => m.isOpen);
+                scorerState.standardMelds.forEach(m => { m.isOpen = false; });
+                if (hadOpen) {
+                    showToast('🔒 Semua set otomatis dikunci ke TERTUTUP.');
+                }
+            }
+            saveScorerDraft();
             renderScorer(null);
         }
 
@@ -4754,6 +5401,7 @@
             } else {
                 scorerState.selectedFlowers.push(id);
             }
+            saveScorerDraft();
             renderScorer(null);
         }
 
@@ -4761,6 +5409,9 @@
             if (!activeSlotTarget) {
                 activeSlotTarget = { mode: scorerState.handMode, groupIndex: 0, slotIndex: 0 };
             }
+
+            const concealedLocked = isConcealedOnlyWinWay(scorerState.winWay);
+            const tileCounts = getSelectedTileCounts();
 
             const buildSlotHtml = (mode, groupIdx, slotIdx, tileId) => {
                 const tileObj = standardTiles.find(t => t.id === tileId);
@@ -4782,11 +5433,16 @@
                 let setsGridHtml = '';
                 for (let i = 0; i < 4; i++) {
                     const meld = scorerState.standardMelds[i];
+                    if (concealedLocked) meld.isOpen = false;
                     let slotsHtml = '';
 
                     for (let s = 0; s < 3; s++) {
                         slotsHtml += buildSlotHtml('standard', i, s, meld.tiles[s]);
                     }
+
+                    const toggleLabel = concealedLocked
+                        ? 'TERTUTUP 🔒'
+                        : (meld.isOpen ? 'TERBUKA' : 'TERTUTUP');
 
                     setsGridHtml += `
                         <div class="bg-mjcard border border-emerald-400/20 rounded-xl p-2 flex flex-col items-center justify-between">
@@ -4794,9 +5450,9 @@
                             <div class="flex gap-1 justify-center my-1">
                                 ${slotsHtml}
                             </div>
-                            <button type="button" class="open-toggle w-full mt-1 ${meld.isOpen ? 'open' : 'closed'}"
+                            <button type="button" class="open-toggle w-full mt-1 ${meld.isOpen ? 'open' : 'closed'} ${concealedLocked ? 'opacity-80' : ''}"
                                     onclick="triggerHaptic(20); toggleMeldOpen(${i}, ${!meld.isOpen})">
-                                ${meld.isOpen ? 'TERBUKA' : 'TERTUTUP'}
+                                ${toggleLabel}
                             </button>
                         </div>
                     `;
@@ -4808,7 +5464,15 @@
                     pairSlotsHtml += buildSlotHtml('standard', 4, s, pairMeld.tiles[s]);
                 }
 
+                const concealedNoticeHtml = concealedLocked
+                    ? `<div class="bg-emerald-950/70 border border-emerald-400/35 rounded-xl px-3 py-1.5 mb-2 text-[11px] text-emerald-200 font-semibold flex items-center space-x-1.5">
+                           <i class="fa-solid fa-lock text-emerald-400"></i>
+                           <span>Cara menang <b>${scorerState.winWay === 'cemopu' ? 'Ce Mo Pu Ciu Jen' : 'Mun'}</b> wajib tangan tertutup penuh.</span>
+                       </div>`
+                    : '';
+
                 meldSection = `
+                    ${concealedNoticeHtml}
                     <div class="grid grid-cols-2 gap-2 mb-2">
                         ${setsGridHtml}
                     </div>
@@ -4869,11 +5533,20 @@
             // Reset lastSnappedSlot setelah dirender sekali
             lastSnappedSlot = null;
 
-            let pickerHtml = standardTiles.map(t => `
-                <div class="picker-item ${t.span2 ? 'span-2' : ''}" onclick="triggerHaptic(20); chooseTileForSlot('${t.id}')">
-                    <img src="${t.img}" title="${t.label}">
-                </div>
-            `).join('');
+            let pickerHtml = standardTiles.map(t => {
+                const count = tileCounts[t.id] || 0;
+                const isMaxed = t.id !== 'kim' && count >= 4;
+                const badgeHtml = isMaxed
+                    ? `<span class="absolute -top-1 -right-1 bg-mjdangerbtn text-white text-[8px] font-black px-1 rounded leading-tight shadow">4/4</span>`
+                    : (count > 0 ? `<span class="absolute -top-1 -right-1 bg-mjheader text-mjtitle text-[8px] font-black px-1 rounded leading-tight border border-emerald-400/40">${count}</span>` : '');
+
+                return `
+                    <div class="picker-item relative ${t.span2 ? 'span-2' : ''} ${isMaxed ? 'opacity-50 ring-1 ring-red-400' : ''}" onclick="triggerHaptic(20); chooseTileForSlot('${t.id}')">
+                        ${badgeHtml}
+                        <img src="${t.img}" title="${t.label}">
+                    </div>
+                `;
+            }).join('');
 
             content.innerHTML = `
                 <div class="text-sm font-bold text-mjtitle mb-2 pb-1 border-b-2 border-mjgold">3. Masukkan Kartu Pemenang</div>
@@ -4913,11 +5586,18 @@
             scorerState.handMode = mode;
             activeSlotTarget = { mode: mode, groupIndex: 0, slotIndex: 0 };
             lastSnappedSlot = null;
+            saveScorerDraft();
             renderScorer(null);
         }
 
         function toggleMeldOpen(index, isOpen) {
+            if (isConcealedOnlyWinWay(scorerState.winWay) && isOpen) {
+                triggerHaptic(45);
+                showToast(`⚠️ Tidak bisa TERBUKA: ${scorerState.winWay === 'cemopu' ? 'Ce Mo Pu Ciu Jen' : 'Mun'} wajib tertutup penuh!`);
+                return;
+            }
             scorerState.standardMelds[index].isOpen = isOpen;
+            saveScorerDraft();
             renderScorer(null);
         }
 
@@ -4930,6 +5610,23 @@
         function chooseTileForSlot(tileId) {
             if (!activeSlotTarget) {
                 activeSlotTarget = { mode: scorerState.handMode, groupIndex: 0, slotIndex: 0 };
+            }
+
+            // Validasi maksimal 4 ubin sama (selain KIM)
+            if (tileId !== 'kim') {
+                const currentSlotTile = activeSlotTarget.mode === 'standard'
+                    ? scorerState.standardMelds[activeSlotTarget.groupIndex].tiles[activeSlotTarget.slotIndex]
+                    : scorerState.sevenPairs[activeSlotTarget.groupIndex][activeSlotTarget.slotIndex];
+
+                if (currentSlotTile !== tileId) {
+                    const counts = getSelectedTileCounts();
+                    if ((counts[tileId] || 0) >= 4) {
+                        const tileObj = standardTiles.find(t => t.id === tileId);
+                        triggerHaptic(50);
+                        showToast(`⚠️ Maksimal 4 kartu ${tileObj ? tileObj.label : tileId} sudah terpilih!`);
+                        return;
+                    }
+                }
             }
 
             // Simpan posisi slot yang barusan diisi untuk animasi tileSnapIn
@@ -4957,6 +5654,7 @@
                 }
             }
 
+            saveScorerDraft();
             renderScorer(null);
         }
 
@@ -4977,6 +5675,7 @@
             }
             activeSlotTarget = { mode: scorerState.handMode, groupIndex: 0, slotIndex: 0 };
             lastSnappedSlot = null;
+            saveScorerDraft();
             renderScorer(null);
             showToast('Semua slot kartu dibersihkan');
         }
@@ -5024,6 +5723,7 @@
 
         function selectSpecialHand(id) {
             scorerState.specialHand = id;
+            saveScorerDraft();
             renderScorer(null);
         }
 
@@ -5180,8 +5880,278 @@
                 pointsInput.value = totalScore;
                 hidePointsError();
             }
-            closeScorerModal();
+            clearScorerDraft();
+            if (scoreCounterFrame) {
+                cancelAnimationFrame(scoreCounterFrame);
+                scoreCounterFrame = null;
+            }
+            document.getElementById('modal-scorer').classList.add('hidden');
             showToast(`Skor Tay (${totalScore}) dimasukkan!`);
+        }
+
+        // ==========================================
+        // ARSIP RIWAYAT SESI & KLASEMEN LINTAS HARI
+        // ==========================================
+        const ARCHIVE_STORAGE_KEY = 'skor-mahjong-archive';
+        const MAX_ARCHIVE_SESSIONS = 15;
+        let currentArchiveTab = 'sessions';
+        let archivePeriodFilter = 'month';
+
+        function getArchivedSessions() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(ARCHIVE_STORAGE_KEY));
+                return Array.isArray(raw) ? raw : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateArchiveCountBadges() {
+            const count = getArchivedSessions().length;
+            const badge = document.getElementById('setup-archive-count');
+            if (badge) {
+                badge.innerText = count;
+                badge.classList.toggle('hidden', count === 0);
+            }
+        }
+
+        function archiveCurrentSession(notifyUser = false) {
+            if (!Array.isArray(players) || players.length !== 4 || !Array.isArray(roundHistory) || roundHistory.length === 0) {
+                return;
+            }
+
+            const endTs = finishedAt || Date.now();
+            const startTs = startedAt || endTs;
+            const sessionId = String(startTs);
+            const totalPlayedRounds = roundHistory.filter(r => (r.winType !== 'penalti' && r.winType !== 'kang') || r.endsRound).length;
+
+            const sortedPlayers = [...players]
+                .map(p => {
+                    const cumoWins = roundHistory.filter(r => r.winType === 'cumo' && r.winnerIndex === p.id).length;
+                    const buanganWins = roundHistory.filter(r => r.winType === 'buangan' && r.winnerIndex === p.id).length;
+                    const kangCount = roundHistory.filter(r => r.winType === 'kang' && r.kangIndex === p.id).length;
+                    const penaltyCount = roundHistory.filter(r => r.winType === 'penalti' && r.penaltyIndex === p.id).length;
+                    return {
+                        id: p.id,
+                        name: p.name,
+                        score: p.score,
+                        cumoWins,
+                        buanganWins,
+                        totalWins: cumoWins + buanganWins,
+                        kangCount,
+                        penaltyCount
+                    };
+                })
+                .sort((a, b) => b.score - a.score);
+
+            const archiveEntry = {
+                id: sessionId,
+                startedAt: startTs,
+                finishedAt: endTs,
+                durationText: formatDuration(endTs - startTs),
+                totalRounds: totalPlayedRounds,
+                players: sortedPlayers
+            };
+
+            const list = getArchivedSessions();
+            const existingIdx = list.findIndex(item => item.id === sessionId);
+            if (existingIdx > -1) {
+                list[existingIdx] = archiveEntry;
+            } else {
+                list.unshift(archiveEntry);
+            }
+
+            const trimmed = list.slice(0, MAX_ARCHIVE_SESSIONS);
+            try {
+                localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(trimmed));
+            } catch (e) {}
+
+            updateArchiveCountBadges();
+            if (notifyUser) {
+                showToast('📁 Ringkasan sesi disimpan ke Arsip.');
+            }
+        }
+
+        function openSessionArchiveModal() {
+            triggerHaptic(25);
+            currentArchiveTab = 'sessions';
+            renderSessionArchiveModal();
+            openModalWithAnim('modal-archive');
+        }
+
+        function closeSessionArchiveModal() {
+            triggerHaptic(20);
+            document.getElementById('modal-archive').classList.add('hidden');
+        }
+
+        function switchArchiveTab(tab) {
+            triggerHaptic(20);
+            currentArchiveTab = tab;
+            renderSessionArchiveModal();
+        }
+
+        function setArchivePeriodFilter(period) {
+            triggerHaptic(20);
+            archivePeriodFilter = period;
+            renderSessionArchiveModal();
+        }
+
+        function deleteArchivedSession(sessionId) {
+            triggerHaptic(30);
+            const updated = getArchivedSessions().filter(s => s.id !== sessionId);
+            try {
+                localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(updated));
+            } catch (e) {}
+            updateArchiveCountBadges();
+            renderSessionArchiveModal();
+            showToast('Sesi dihapus dari arsip.');
+        }
+
+        function renderSessionArchiveModal() {
+            const tabSessions = document.getElementById('archive-tab-sessions');
+            const tabStandings = document.getElementById('archive-tab-standings');
+            const body = document.getElementById('archive-modal-body');
+            if (!body) return;
+
+            if (tabSessions && tabStandings) {
+                tabSessions.className = currentArchiveTab === 'sessions'
+                    ? 'flex-1 py-2 text-xs font-extrabold rounded-lg bg-mjgreen text-white transition'
+                    : 'flex-1 py-2 text-xs font-extrabold rounded-lg text-mjmuted transition';
+                tabStandings.className = currentArchiveTab === 'standings'
+                    ? 'flex-1 py-2 text-xs font-extrabold rounded-lg bg-mjgreen text-white transition'
+                    : 'flex-1 py-2 text-xs font-extrabold rounded-lg text-mjmuted transition';
+            }
+
+            const sessions = getArchivedSessions();
+            if (sessions.length === 0) {
+                body.innerHTML = `
+                    <div class="bg-mjcard rounded-2xl p-6 text-center border border-emerald-400/15 space-y-2">
+                        <div class="text-3xl">🀄</div>
+                        <div class="text-sm font-bold text-mjtitle">Belum Ada Arsip Sesi</div>
+                        <p class="text-xs text-mjmuted">Sesi pertandingan akan otomatis tersimpan di sini saat Anda menekan <b>Permainan Selesai</b>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentArchiveTab === 'sessions') {
+                body.innerHTML = sessions.map((s) => {
+                    const d = new Date(s.finishedAt || s.startedAt);
+                    const dateStr = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+                    const timeStr = new Date(s.startedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    const topScore = s.players.length > 0 ? s.players[0].score : 0;
+
+                    const rowsHtml = s.players.map((p, idx) => {
+                        const isChamp = p.score === topScore && topScore > 0;
+                        const fmt = p.score > 0 ? `+${p.score}` : `${p.score}`;
+                        return `
+                            <div class="flex items-center justify-between text-xs py-1 ${idx > 0 ? 'border-t border-emerald-400/10' : ''}">
+                                <div class="flex items-center space-x-1.5 min-w-0">
+                                    <span class="w-4 text-center font-black text-[11px] ${isChamp ? 'text-mjgold' : 'text-mjmuted'}">${isChamp ? '👑' : (idx + 1) + '.'}</span>
+                                    <span class="font-bold text-mjtitle truncate">${escapeHtml(p.name)}</span>
+                                    <span class="text-[10px] text-mjmuted shrink-0">(${p.totalWins || 0}x Hu)</span>
+                                </div>
+                                <span class="font-mono font-black ${p.score < 0 ? 'text-mjdanger' : (isChamp ? 'text-mjgold' : 'text-mjtitle')}">${fmt}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="bg-mjcard rounded-2xl p-3.5 border border-emerald-400/20 space-y-2">
+                            <div class="flex items-center justify-between border-b border-mjbg pb-1.5">
+                                <div>
+                                    <div class="text-xs font-black text-mjtitle">${dateStr} · ${timeStr}</div>
+                                    <div class="text-[10px] text-mjmuted">${s.totalRounds} Ronde · ${escapeHtml(s.durationText || '-')}</div>
+                                </div>
+                                <button type="button" onclick="deleteArchivedSession('${s.id}')" title="Hapus sesi ini"
+                                    class="text-mjmuted/60 hover:text-mjdanger p-1.5 rounded-lg transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                            <div>${rowsHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                const now = new Date();
+                const filtered = archivePeriodFilter === 'month'
+                    ? sessions.filter(s => {
+                        const d = new Date(s.finishedAt || s.startedAt);
+                        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+                    })
+                    : sessions;
+
+                const statsMap = {};
+                filtered.forEach(s => {
+                    const topScore = s.players.length > 0 ? s.players[0].score : 0;
+                    s.players.forEach(p => {
+                        const key = p.name.trim().toLowerCase();
+                        if (!statsMap[key]) {
+                            statsMap[key] = {
+                                name: p.name.trim(),
+                                totalScore: 0,
+                                sessionsPlayed: 0,
+                                firstPlaces: 0,
+                                totalWins: 0
+                            };
+                        }
+                        statsMap[key].totalScore += p.score;
+                        statsMap[key].sessionsPlayed += 1;
+                        statsMap[key].totalWins += (p.totalWins || 0);
+                        if (p.score === topScore && topScore > 0) {
+                            statsMap[key].firstPlaces += 1;
+                        }
+                    });
+                });
+
+                const standings = Object.values(statsMap).sort((a, b) => b.totalScore - a.totalScore);
+                const filterBar = `
+                    <div class="flex items-center justify-between bg-mjcard rounded-xl p-2 border border-emerald-400/15">
+                        <span class="text-[11px] font-bold text-mjmuted pl-1">Periode (${filtered.length} sesi):</span>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="setArchivePeriodFilter('month')"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${archivePeriodFilter === 'month' ? 'bg-mjgold text-[#082424]' : 'bg-mjbg text-mjmuted'}">
+                                Bulan Ini
+                            </button>
+                            <button type="button" onclick="setArchivePeriodFilter('all')"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${archivePeriodFilter === 'all' ? 'bg-mjgold text-[#082424]' : 'bg-mjbg text-mjmuted'}">
+                                Semua (${sessions.length})
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                if (standings.length === 0) {
+                    body.innerHTML = filterBar + `<p class="text-xs text-center text-mjmuted py-6 italic">Belum ada sesi di bulan ini.</p>`;
+                    return;
+                }
+
+                const cardsHtml = standings.map((st, idx) => {
+                    const fmt = st.totalScore > 0 ? `+${st.totalScore}` : `${st.totalScore}`;
+                    const avg = Math.round(st.totalScore / Math.max(1, st.sessionsPlayed));
+                    const avgFmt = avg > 0 ? `+${avg}` : `${avg}`;
+                    return `
+                        <div class="bg-mjcard rounded-2xl p-3 border ${idx === 0 ? 'border-mjgold/60' : 'border-emerald-400/20'} flex items-center justify-between">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <div class="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${idx === 0 ? 'bg-mjgold text-[#082424]' : 'bg-mjbg text-mjtitle'}">
+                                    ${idx + 1}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-sm font-black text-mjtitle truncate">${idx === 0 ? '👑 ' : ''}${escapeHtml(st.name)}</div>
+                                    <div class="text-[10px] text-mjmuted">
+                                        ${st.sessionsPlayed}x Main · ${st.firstPlaces}x Juara 1 · ${st.totalWins}x Hu · Rata2 ${avgFmt}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-lg font-black font-mono shrink-0 ml-2 ${st.totalScore < 0 ? 'text-mjdanger' : (idx === 0 ? 'text-mjgold' : 'text-mjtitle')}">
+                                ${fmt}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                body.innerHTML = filterBar + `<div class="space-y-2">${cardsHtml}</div>`;
+            }
         }
 
         // --- YDSP SCORING ENGINE (RULES 1 - 21) ---
@@ -5769,6 +6739,7 @@
             triggerHaptic(40);
             closeFinishModal();
             finishedAt = Date.now();
+            archiveCurrentSession(true);
             saveState(true);
             showFinalScreen(true);
             scrollToTop();
@@ -5938,6 +6909,7 @@
 
             if (setupEl) setupEl.classList.add('hidden');
             if (dashEl) dashEl.classList.add('hidden');
+            releaseDashboardWakeLock();
             if (roundBadge) roundBadge.classList.add('hidden');
             if (finalEl) {
                 finalEl.classList.remove('hidden');
@@ -6129,7 +7101,7 @@
             }
 
             if (celebrate) {
-                if ("vibrate" in navigator) {
+                if (!isSoundMuted && "vibrate" in navigator) {
                     try {
                         navigator.vibrate([80, 40, 80, 40, 250]);
                     } catch (e) {}
@@ -6420,6 +7392,7 @@
             container.innerHTML = '';
 
             [...roundHistory].reverse().forEach((item, idx) => {
+                const realIndex = roundHistory.length - 1 - idx;
                 const changes = item.deltaScores.map((ds, i) => `${players[i].name}: ${ds > 0 ? '+' + ds : ds}`).join(' | ');
                 const isPenalty = item.winType === 'penalti';
                 const isKang = item.winType === 'kang';
@@ -6431,11 +7404,18 @@
 
                 const isNewestEntry = animateNewest && idx === 0;
                 const titleColorClass = isPenalty ? 'text-mjdanger' : (isKang ? 'text-mjgold' : 'text-mjtitle');
+                const editAttrs = editable
+                    ? `onclick="openEditRoundModal(${realIndex})" title="Ketuk untuk edit atau hapus ronde ini" class="bg-mjbg/60 hover:bg-mjbg px-3 py-2 rounded-xl text-xs border border-emerald-400/15 hover:border-emerald-400/50 cursor-pointer transition flex flex-col gap-0.5 ${isNewestEntry ? 'history-new-entry' : ''}"`
+                    : `class="bg-mjbg/60 px-3 py-2 rounded-xl text-xs border border-emerald-400/15 flex flex-col gap-0.5 ${isNewestEntry ? 'history-new-entry' : ''}"`;
+
+                const editIconHtml = editable
+                    ? `<i class="fa-solid fa-pen text-[9px] text-mjmuted/75 ml-1.5"></i>`
+                    : '';
 
                 const logHtml = `
-                    <div class="bg-mjbg/60 px-3 py-2 rounded-xl text-xs border border-emerald-400/15 flex flex-col gap-0.5 ${isNewestEntry ? 'history-new-entry' : ''}">
+                    <div ${editAttrs}>
                         <div class="flex items-center justify-between font-bold ${titleColorClass}">
-                            <span>R${item.round}: ${escapeHtml(describeRound(item))}</span>
+                            <span class="truncate">R${item.round}: ${escapeHtml(describeRound(item))}${editIconHtml}</span>
                             <span class="text-[10px] font-semibold bg-mjlight px-2 py-0.5 rounded-full shrink-0 ml-1">${typeof item.roundWind === 'number' ? WINDS[item.roundWind].char + ' · ' : ''}${typeLabel}</span>
                         </div>
                         <div class="text-[11px] text-mjmuted font-mono truncate">${escapeHtml(changes)}</div>
@@ -6443,6 +7423,521 @@
                 `;
                 container.innerHTML += logHtml;
             });
+        }
+
+        // ==========================================
+        // KOREKSI / EDIT RONDE TERTENTU DI RIWAYAT
+        // ==========================================
+        let editingRoundDraft = null;
+        let confirmDeleteRoundArmed = false;
+
+        function recalculateGameFromHistory() {
+            players.forEach(p => { p.score = 0; });
+            let roundNum = 1;
+            let rotations = 0;
+
+            roundHistory.forEach(item => {
+                const dealerIdx = rotations % 4;
+                const roundWindIdx = Math.floor(rotations / 4) % 4;
+                item.round = roundNum;
+                item.dealerIndex = dealerIdx;
+                item.roundWind = roundWindIdx;
+
+                if (item.winType === 'cumo') {
+                    const wIdx = item.winnerIndex;
+                    const pts = Math.max(MIN_WIN_POINTS, parseInt(item.points) || MIN_WIN_POINTS);
+                    item.points = pts;
+                    item.winnerName = players[wIdx].name;
+                    item.discarderName = null;
+                    item.dealerRotated = wIdx !== dealerIdx;
+                    item.endsRound = true;
+                    item.deltaScores = players.map((_, i) => i === wIdx ? pts * 6 : -(pts * 2));
+                } else if (item.winType === 'buangan') {
+                    const wIdx = item.winnerIndex;
+                    const dIdx = typeof item.discarderIndex === 'number'
+                        ? item.discarderIndex
+                        : players.findIndex(p => p.name === item.discarderName);
+                    const validDIdx = (dIdx >= 0 && dIdx !== wIdx) ? dIdx : players.findIndex((_, i) => i !== wIdx);
+                    const pts = Math.max(MIN_WIN_POINTS, parseInt(item.points) || MIN_WIN_POINTS);
+                    item.points = pts;
+                    item.winnerName = players[wIdx].name;
+                    item.discarderIndex = validDIdx;
+                    item.discarderName = players[validDIdx].name;
+                    item.dealerRotated = wIdx !== dealerIdx;
+                    item.endsRound = true;
+                    item.deltaScores = players.map((_, i) => i === wIdx ? pts * 4 : (i === validDIdx ? -(pts * 2) : -pts));
+                } else if (item.winType === 'imbang') {
+                    item.dealerRotated = true;
+                    item.endsRound = true;
+                    item.deltaScores = [0, 0, 0, 0];
+                } else if (item.winType === 'penalti') {
+                    const pIdx = item.penaltyIndex;
+                    item.winnerName = players[pIdx].name;
+                    item.dealerRotated = pIdx === dealerIdx;
+                    item.endsRound = true;
+                    if (item.penaltyType === 'sendiri') {
+                        item.discarderName = null;
+                        item.deltaScores = players.map((_, i) => i === pIdx ? -30 : 10);
+                    } else {
+                        const dIdx = typeof item.discarderIndex === 'number'
+                            ? item.discarderIndex
+                            : players.findIndex(p => p.name === item.discarderName);
+                        const validDIdx = (dIdx >= 0 && dIdx !== pIdx) ? dIdx : players.findIndex((_, i) => i !== pIdx);
+                        item.discarderIndex = validDIdx;
+                        item.discarderName = players[validDIdx].name;
+                        item.deltaScores = players.map((_, i) => i === pIdx ? -20 : (i === validDIdx ? 10 : 5));
+                    }
+                } else if (item.winType === 'kang') {
+                    const kIdx = item.kangIndex;
+                    item.kangName = players[kIdx].name;
+                    item.dealerRotated = false;
+                    item.endsRound = false;
+                    const basePay = item.kangType === 'tertutup' ? 2 : 1;
+                    const payEach = item.kangIsCung ? basePay * 2 : basePay;
+                    item.deltaScores = players.map((_, i) => i === kIdx ? payEach * 3 : -payEach);
+                }
+
+                item.details = describeRound(item);
+                item.deltaScores.forEach((ds, i) => {
+                    players[i].score += ds;
+                });
+
+                if (item.dealerRotated) rotations++;
+                if ((item.winType !== 'penalti' && item.winType !== 'kang') || item.endsRound) {
+                    roundNum++;
+                }
+            });
+
+            currentRound = roundNum;
+        }
+
+        function openEditRoundModal(realIndex) {
+            if (!canEditGame()) return;
+            const orig = roundHistory[realIndex];
+            if (!orig) return;
+
+            triggerHaptic(25);
+            confirmDeleteRoundArmed = false;
+            editingRoundDraft = JSON.parse(JSON.stringify(orig));
+            editingRoundDraft._realIndex = realIndex;
+
+            if (editingRoundDraft.winType === 'buangan' && typeof editingRoundDraft.discarderIndex !== 'number') {
+                const foundIdx = players.findIndex(p => p.name === editingRoundDraft.discarderName);
+                editingRoundDraft.discarderIndex = foundIdx >= 0 ? foundIdx : players.findIndex((_, i) => i !== editingRoundDraft.winnerIndex);
+            }
+            if (editingRoundDraft.winType === 'penalti' && editingRoundDraft.penaltyType === 'buangan' && typeof editingRoundDraft.discarderIndex !== 'number') {
+                const foundIdx = players.findIndex(p => p.name === editingRoundDraft.discarderName);
+                editingRoundDraft.discarderIndex = foundIdx >= 0 ? foundIdx : players.findIndex((_, i) => i !== editingRoundDraft.penaltyIndex);
+            }
+
+            renderEditRoundModal();
+            openModalWithAnim('modal-edit-round');
+        }
+
+        function closeEditRoundModal() {
+            triggerHaptic(20);
+            editingRoundDraft = null;
+            confirmDeleteRoundArmed = false;
+            document.getElementById('modal-edit-round').classList.add('hidden');
+        }
+
+        function renderEditRoundModal() {
+            if (!editingRoundDraft) return;
+            const d = editingRoundDraft;
+            const titleEl = document.getElementById('edit-round-modal-title');
+            const bodyEl = document.getElementById('edit-round-body');
+            const previewEl = document.getElementById('edit-round-preview');
+            const saveBtn = document.getElementById('btn-save-edit-round');
+            const delLabel = document.getElementById('btn-delete-round-label');
+
+            if (titleEl) titleEl.innerText = `Edit Ronde ${d.round}`;
+            if (delLabel) delLabel.innerText = confirmDeleteRoundArmed ? 'Ketuk Sekali Lagi untuk Hapus!' : 'Hapus Ronde Ini';
+
+            const pillBtn = (active, onclickCode, label) => `
+                <button type="button" onclick="triggerHaptic(18); ${onclickCode}"
+                    class="p-2.5 rounded-xl border-2 font-bold text-xs transition truncate ${active ? 'border-emerald-400 bg-mjgreen text-white' : 'border-emerald-400/25 bg-mjbg/50 text-mjtitle'}">
+                    ${label}
+                </button>
+            `;
+
+            let previewDeltas = [0, 0, 0, 0];
+
+            if (d.winType === 'cumo' || d.winType === 'buangan') {
+                if (saveBtn) saveBtn.classList.remove('hidden');
+                const pts = Math.max(MIN_WIN_POINTS, parseInt(d.points) || MIN_WIN_POINTS);
+                if (d.winType === 'cumo') {
+                    previewDeltas = players.map((_, i) => i === d.winnerIndex ? pts * 6 : -(pts * 2));
+                } else {
+                    previewDeltas = players.map((_, i) => i === d.winnerIndex ? pts * 4 : (i === d.discarderIndex ? -(pts * 2) : -pts));
+                }
+
+                const discarderSection = d.winType === 'buangan' ? `
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Pembuang Kartu:</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${SEAT_ORDER.filter(i => i !== d.winnerIndex).map(i =>
+                                pillBtn(d.discarderIndex === i, `updateEditRoundField('discarderIndex', ${i})`, escapeHtml(players[i].name))
+                            ).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                bodyEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Cara Menang:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${pillBtn(d.winType === 'cumo', `updateEditRoundField('winType', 'cumo')`, '🏆 Cu Mo')}
+                            ${pillBtn(d.winType === 'buangan', `updateEditRoundField('winType', 'buangan')`, '🎯 Buangan')}
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Pemenang:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${SEAT_ORDER.map(i =>
+                                pillBtn(d.winnerIndex === i, `updateEditRoundField('winnerIndex', ${i})`, escapeHtml(players[i].name))
+                            ).join('')}
+                        </div>
+                    </div>
+                    ${discarderSection}
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Poin Kemenangan (Tay):</label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="adjustEditRoundPoints(-5)" class="px-3 py-2.5 bg-mjbg text-mjdanger font-bold rounded-xl border border-red-400/35 text-xs">-5</button>
+                            <button type="button" onclick="adjustEditRoundPoints(-1)" class="px-3 py-2.5 bg-mjbg text-mjdanger font-bold rounded-xl border border-red-400/35 text-xs">-1</button>
+                            <input type="number" id="edit-round-points-input" min="5" value="${d.points}" oninput="updateEditRoundPoints(this.value)"
+                                class="flex-1 text-center text-xl font-black py-2 rounded-xl border-2 border-emerald-400 bg-mjbg text-mjtitle outline-none">
+                            <button type="button" onclick="adjustEditRoundPoints(1)" class="px-3 py-2.5 bg-mjbg text-mjtitle font-bold rounded-xl border border-emerald-400/35 text-xs">+1</button>
+                            <button type="button" onclick="adjustEditRoundPoints(5)" class="px-3 py-2.5 bg-mjbg text-mjtitle font-bold rounded-xl border border-emerald-400/35 text-xs">+5</button>
+                        </div>
+                    </div>
+                `;
+            } else if (d.winType === 'penalti') {
+                if (saveBtn) saveBtn.classList.remove('hidden');
+                if (d.penaltyType === 'sendiri') {
+                    previewDeltas = players.map((_, i) => i === d.penaltyIndex ? -30 : 10);
+                } else {
+                    previewDeltas = players.map((_, i) => i === d.penaltyIndex ? -20 : (i === d.discarderIndex ? 10 : 5));
+                }
+
+                const discarderSection = d.penaltyType === 'buangan' ? `
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Buangan Dari:</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${SEAT_ORDER.filter(i => i !== d.penaltyIndex).map(i =>
+                                pillBtn(d.discarderIndex === i, `updateEditRoundField('discarderIndex', ${i})`, escapeHtml(players[i].name))
+                            ).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                bodyEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Pemain Penalti:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${SEAT_ORDER.map(i =>
+                                pillBtn(d.penaltyIndex === i, `updateEditRoundField('penaltyIndex', ${i})`, escapeHtml(players[i].name))
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Sumber Kartu:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${pillBtn(d.penaltyType === 'sendiri', `updateEditRoundField('penaltyType', 'sendiri')`, 'Ambil Sendiri')}
+                            ${pillBtn(d.penaltyType === 'buangan', `updateEditRoundField('penaltyType', 'buangan')`, 'Buangan')}
+                        </div>
+                    </div>
+                    ${discarderSection}
+                `;
+            } else if (d.winType === 'kang') {
+                if (saveBtn) saveBtn.classList.remove('hidden');
+                const basePay = d.kangType === 'tertutup' ? 2 : 1;
+                const payEach = d.kangIsCung ? basePay * 2 : basePay;
+                previewDeltas = players.map((_, i) => i === d.kangIndex ? payEach * 3 : -payEach);
+
+                bodyEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Pemain Dapat Kang:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${SEAT_ORDER.map(i =>
+                                pillBtn(d.kangIndex === i, `updateEditRoundField('kangIndex', ${i})`, escapeHtml(players[i].name))
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Jenis Kang:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${pillBtn(d.kangType === 'terbuka', `updateEditRoundField('kangType', 'terbuka')`, 'TERBUKA')}
+                            ${pillBtn(d.kangType === 'tertutup', `updateEditRoundField('kangType', 'tertutup')`, 'TERTUTUP')}
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-mjmuted">Cung (Red Dragon)?</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${pillBtn(d.kangIsCung === true, `updateEditRoundField('kangIsCung', true)`, 'YA (2x)')}
+                            ${pillBtn(d.kangIsCung === false, `updateEditRoundField('kangIsCung', false)`, 'TIDAK')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (saveBtn) saveBtn.classList.add('hidden');
+                bodyEl.innerHTML = `
+                    <div class="bg-mjbg/60 rounded-xl p-3 text-xs text-mjmuted">
+                        Ronde ini tercatat sebagai <b>Imbang (+0)</b> dan menggeser giliran Bandar. Anda dapat menghapusnya jika salah pencatatan.
+                    </div>
+                `;
+            }
+
+            previewEl.innerHTML = `
+                <div class="text-[10px] font-bold text-mjtitle uppercase mb-1">Perubahan Poin Ronde Ini:</div>
+                ${SEAT_ORDER.map(i => {
+                    const ds = previewDeltas[i];
+                    return `<div class="flex justify-between"><span>${escapeHtml(players[i].name)}</span><span class="font-bold ${ds < 0 ? 'text-mjdanger' : 'text-mjtitle'}">${ds > 0 ? '+' + ds : ds}</span></div>`;
+                }).join('')}
+            `;
+        }
+
+        function updateEditRoundField(field, value) {
+            if (!editingRoundDraft) return;
+            editingRoundDraft[field] = value;
+            if (field === 'winnerIndex' && editingRoundDraft.discarderIndex === value) {
+                editingRoundDraft.discarderIndex = players.findIndex((_, i) => i !== value);
+            }
+            if (field === 'winType' && value === 'buangan' && (typeof editingRoundDraft.discarderIndex !== 'number' || editingRoundDraft.discarderIndex === editingRoundDraft.winnerIndex)) {
+                editingRoundDraft.discarderIndex = players.findIndex((_, i) => i !== editingRoundDraft.winnerIndex);
+            }
+            if (field === 'penaltyIndex' && editingRoundDraft.discarderIndex === value) {
+                editingRoundDraft.discarderIndex = players.findIndex((_, i) => i !== value);
+            }
+            if (field === 'penaltyType' && value === 'buangan' && (typeof editingRoundDraft.discarderIndex !== 'number' || editingRoundDraft.discarderIndex === editingRoundDraft.penaltyIndex)) {
+                editingRoundDraft.discarderIndex = players.findIndex((_, i) => i !== editingRoundDraft.penaltyIndex);
+            }
+            renderEditRoundModal();
+        }
+
+        function updateEditRoundPoints(rawVal) {
+            if (!editingRoundDraft) return;
+            const parsed = parseInt(rawVal);
+            editingRoundDraft.points = isNaN(parsed) ? 0 : parsed;
+            renderEditRoundModal();
+        }
+
+        function adjustEditRoundPoints(delta) {
+            if (!editingRoundDraft) return;
+            triggerHaptic(18);
+            const cur = parseInt(editingRoundDraft.points) || MIN_WIN_POINTS;
+            editingRoundDraft.points = Math.max(MIN_WIN_POINTS, cur + delta);
+            renderEditRoundModal();
+        }
+
+        function saveEditedRound() {
+            if (!canEditGame() || !editingRoundDraft) return;
+            triggerHaptic(40);
+            const idx = editingRoundDraft._realIndex;
+            if (editingRoundDraft.winType === 'cumo' || editingRoundDraft.winType === 'buangan') {
+                const pts = parseInt(editingRoundDraft.points);
+                if (isNaN(pts) || pts < MIN_WIN_POINTS) {
+                    showToast(`Minimal ${MIN_WIN_POINTS} tay untuk Hu!`);
+                    return;
+                }
+            }
+
+            const cleaned = { ...editingRoundDraft };
+            delete cleaned._realIndex;
+            roundHistory[idx] = cleaned;
+
+            recalculateGameFromHistory();
+            lastRoundEventInfo = null;
+            saveState(true);
+            renderScoreboard();
+            renderHistory(false);
+            closeEditRoundModal();
+            showToast('✅ Ronde diperbarui & seluruh skor dihitung ulang!');
+        }
+
+        function confirmDeleteEditedRound() {
+            if (!canEditGame() || !editingRoundDraft) return;
+            if (!confirmDeleteRoundArmed) {
+                triggerHaptic(30);
+                confirmDeleteRoundArmed = true;
+                renderEditRoundModal();
+                return;
+            }
+
+            triggerHaptic(45);
+            const idx = editingRoundDraft._realIndex;
+            roundHistory.splice(idx, 1);
+
+            recalculateGameFromHistory();
+            lastRoundEventInfo = null;
+            saveState(true);
+            renderScoreboard();
+            renderHistory(false);
+            closeEditRoundModal();
+            showToast('🗑️ Ronde dihapus & seluruh skor dihitung ulang!');
+        }
+
+        // ==========================================
+        // PANDUAN SAKU ATURAN YDSP (OFFLINE CHEAT SHEET)
+        // ==========================================
+        let currentRulesTab = 'kombinasi';
+
+        const YDSP_COMBINATIONS_LIST = [
+            { no: 'Dasar', title: 'Minimal Hu (Syarat Menang)', pts: 'Min 5 Tay', desc: 'Total kombinasi + bunga + cara menang minimal 5 Tay agar sah Hu.' },
+            { no: 'Dasar', title: 'Tanpa Bunga & Tanpa Surat', pts: '+3 Tay', desc: 'Tidak memiliki kartu bunga sama sekali dan tidak ada Naga/Angin di tangan.' },
+            { no: 'Dasar', title: 'Tanpa KIM (Joker)', pts: '+3 Tay', desc: 'Menang murni tanpa menggunakan kartu KIM/Joker sama sekali.' },
+            { no: 'Cara', title: 'Ce Mo (Self-Draw) / Mun (Tertutup)', pts: '+1 Tay', desc: 'Ce Mo: ambil sendiri (+1). Mun: 4 set tertutup semua (+1).' },
+            { no: 'Cara', title: 'Ce Mo Pu Ciu Jen / Chiong Kong / Kong Song Hu', pts: '+5 Tay', desc: 'Tertutup penuh + ambil sendiri (+5), rebut Kong (+5), atau Hu dari kartu pengganti Kong (+5).' },
+            { no: 'Cara', title: 'Kong Kong Hu (Double Kong)', pts: '+30 Tay', desc: 'Hu langsung dari kartu pengganti Kong kedua secara beruntun.' },
+            { no: '1', title: 'Ji Pa Ciok (Two / Eight Pair)', pts: '+1 Tay', desc: 'Kaki/pair berupa angka 2 atau 8 dari suit Wan, Sok, atau Tong.' },
+            { no: '2', title: 'Pung Naga & Angin', pts: '+1 / +2 Tay', desc: 'Pung Naga Merah/Cung (+2), Naga Hijau/Fat (+1), Naga Putih/Pai (+1), Angin Duduk (+1), Angin Meja (+1).' },
+            { no: '3', title: 'Ping Hu (All Chows)', pts: '+3 Tay', desc: '4 set seri (Chow) campur suit + pair bukan Naga dan bukan Angin Duduk/Meja.' },
+            { no: '4', title: 'Tuei Tuei (All Pungs)', pts: '+5 / +10 Tay', desc: '4 set Triplet/Pung + 1 pair dari suit berbeda (+5 dengan KIM, +10 tanpa KIM).' },
+            { no: '5', title: 'Tan Tiau (Melded Hand)', pts: '+5 Tay', desc: 'Keempat set terbuka semua (sisa 1 kartu di tangan untuk mencari pair).' },
+            { no: '6', title: 'Sam An Kang (Three Concealed Pungs)', pts: '+5 Tay', desc: 'Memiliki 3 set Triplet/Pung yang berstatus TERTUTUP.' },
+            { no: '7', title: 'Si Am Kang (Four Concealed Pungs)', pts: '+40 / +50 Tay', desc: 'Memiliki 4 set Triplet/Pung TERTUTUP (+40 dengan KIM, +50 tanpa KIM).' },
+            { no: '8', title: 'Cau It (Mixed Flush)', pts: '+5 / +10 Tay', desc: 'Semua kartu hanya 1 suit (Wan/Sok/Tong) dicampur Honors (+5 dengan KIM, +10 tanpa KIM).' },
+            { no: '9', title: 'Cau It Yau Ciu (Mixed Terminals)', pts: '+10 / +20 Tay', desc: 'Semua set berupa Triplet angka 1, 9, dan Honors (+10 dengan KIM, +20 tanpa KIM).' },
+            { no: '10', title: 'Yau Ciu (All Terminals)', pts: '+30 / +40 Tay', desc: 'Semua set berupa Triplet angka 1 dan 9 saja tanpa Honors (+30 dengan KIM, +40 tanpa KIM).' },
+            { no: '11', title: 'Ie Set (Full Flush)', pts: '+20 / +30 Tay', desc: 'Seluruh tangan terdiri dari 1 suit saja tanpa Honors (+20 dengan KIM, +30 tanpa KIM).' },
+            { no: '12', title: 'Ie Set Ping Hu (Full Flush All Chows)', pts: '+30 / +40 Tay', desc: '1 suit saja dengan 4 set seri + 1 pair (+30 dengan KIM, +40 tanpa KIM).' },
+            { no: '13', title: 'Ie Set Tuei Tuei (Full Flush All Pungs)', pts: '+40 / +50 Tay', desc: '1 suit saja dengan 4 set Triplet + 1 pair (+40 dengan KIM, +50 tanpa KIM).' },
+            { no: '14', title: 'Ie Set Surat (All Honors)', pts: '+40 / +60 Tay', desc: 'Seluruh set berupa Triplet Angin & Naga (+40 dengan KIM, +60 tanpa KIM).' },
+            { no: '15', title: 'Chi Tuei (Seven Pairs)', pts: '+10 / +20 Tay', desc: '7 pasang pair campur, tidak boleh ada pair kembar (+10 dengan KIM, +20 tanpa KIM).' },
+            { no: '16', title: 'Chi Tuei Cau It', pts: '+20 / +30 Tay', desc: '7 pasang pair dari 1 suit + Honors (+20 dengan KIM, +30 tanpa KIM).' },
+            { no: '17', title: 'Chi Tuei Ping Hu', pts: '+20 / +30 Tay', desc: '7 pasang pair berisi 2 kelompok 3 pair berurutan + 1 pair bebas (+20 dengan KIM, +30 tanpa KIM).' },
+            { no: '18', title: 'Chi Tuei Cau It Yau Ciu', pts: '+30 / +40 Tay', desc: '7 pasang pair hanya angka 1, 9, dan Honors (+30 dengan KIM, +40 tanpa KIM).' },
+            { no: '19', title: 'Chi Tuei Yau Ciu', pts: '+40 / +50 Tay', desc: '7 pasang pair hanya angka 1 dan 9 saja (+40 dengan KIM, +50 tanpa KIM).' },
+            { no: '20', title: 'Chi Tuei It Set', pts: '+40 / +50 Tay', desc: '7 pasang pair dari 1 suit saja (+40 dengan KIM, +50 tanpa KIM).' },
+            { no: 'Spesial', title: 'Siau San Yen / Ta San Yen (Naga Besar)', pts: '+10..+40 Tay', desc: '2 Pung + 1 Pair Naga (+10/+20). 3 Pung Naga lengkap (+30 dengan KIM / +40 tanpa KIM).' },
+            { no: 'Spesial', title: 'Siau Se Si / Ta Se Si (Angin Besar)', pts: '+30..+60 Tay', desc: '3 Pung + 1 Pair Angin (+30/+40). 4 Pung Angin lengkap (+50 dengan KIM / +60 tanpa KIM).' },
+            { no: 'Spesial', title: 'Pyong Pi Hitung 1 / 4 / 6', pts: '+5 / +10 / +30', desc: 'Sisa KIM bebas jadi pair: langsung buka (+5), putaran 4 (+10), putaran 6 (+30).' },
+            { no: 'Spesial', title: 'Pao Chin / Se Sam Pu Tap / Cap Sa Yauw / Thi Hu / Thian Hu', pts: '+20..+60 Tay', desc: 'Pao Chin (+20/+30), Se Sam Pu Tap (+40), Cap Sa Yauw / Thi Hu / Thian Hu (+40 dengan KIM / +60 tanpa KIM).' }
+        ];
+
+        function openRulesCheatSheetModal() {
+            triggerHaptic(25);
+            currentRulesTab = 'kombinasi';
+            const searchInp = document.getElementById('rules-search-input');
+            if (searchInp) searchInp.value = '';
+            renderRulesCheatSheetBody();
+            openModalWithAnim('modal-rules');
+        }
+
+        function closeRulesCheatSheetModal() {
+            triggerHaptic(20);
+            document.getElementById('modal-rules').classList.add('hidden');
+        }
+
+        function switchRulesTab(tab) {
+            triggerHaptic(18);
+            currentRulesTab = tab;
+            renderRulesCheatSheetBody();
+        }
+
+        function renderRulesCheatSheetBody() {
+            const tabs = ['kombinasi', 'bunga', 'kang', 'penalti'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`rules-tab-${t}`);
+                if (el) {
+                    el.className = currentRulesTab === t
+                        ? 'py-1.5 px-1 rounded-lg bg-mjgreen text-white transition'
+                        : 'py-1.5 px-1 rounded-lg text-mjmuted transition';
+                }
+            });
+
+            const searchWrap = document.getElementById('rules-search-wrap');
+            if (searchWrap) searchWrap.classList.toggle('hidden', currentRulesTab !== 'kombinasi');
+
+            const body = document.getElementById('rules-modal-body');
+            if (!body) return;
+
+            if (currentRulesTab === 'kombinasi') {
+                const q = (document.getElementById('rules-search-input')?.value || '').trim().toLowerCase();
+                const filtered = q
+                    ? YDSP_COMBINATIONS_LIST.filter(item =>
+                        item.title.toLowerCase().includes(q) ||
+                        item.desc.toLowerCase().includes(q) ||
+                        item.no.toLowerCase().includes(q)
+                    )
+                    : YDSP_COMBINATIONS_LIST;
+
+                if (filtered.length === 0) {
+                    body.innerHTML = `<p class="text-center text-mjmuted py-6 italic">Kombinasi tidak ditemukan.</p>`;
+                    return;
+                }
+
+                body.innerHTML = filtered.map(item => `
+                    <div class="bg-mjcard rounded-xl p-2.5 border border-emerald-400/20 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-mjtitle">
+                                <span class="inline-block bg-mjbg text-mjgold text-[10px] font-black px-1.5 py-0.5 rounded mr-1">${item.no}</span>
+                                <span>${item.title}</span>
+                            </div>
+                            <span class="font-mono font-black text-mjgold text-[11px] shrink-0">${item.pts}</span>
+                        </div>
+                        <p class="text-[11px] text-mjmuted leading-relaxed">${item.desc}</p>
+                    </div>
+                `).join('');
+            } else if (currentRulesTab === 'bunga') {
+                body.innerHTML = `
+                    <div class="bg-mjcard rounded-xl p-3 border border-emerald-400/20 space-y-1.5">
+                        <div class="font-black text-mjtitle">🌹 Bunga Merah (1–4: Musim)</div>
+                        <p class="text-mjmuted">• Setiap Bunga Merah bernilai <b>+1 Tay</b>.<br>• Jika nomor bunga cocok dengan <b>Angin Duduk</b> (1=東, 2=南, 3=西, 4=北), tambah <b>+1 Tay</b> lagi (total +2 Tay).</p>
+                    </div>
+                    <div class="bg-mjcard rounded-xl p-3 border border-emerald-400/20 space-y-1.5">
+                        <div class="font-black text-mjtitle">🪻 Bunga Hitam (1–4: Tumbuhan)</div>
+                        <p class="text-mjmuted">• Bunga Hitam biasa <b>0 Tay</b>, kecuali nomornya cocok dengan <b>Angin Duduk</b> bernilai <b>+1 Tay</b>.</p>
+                    </div>
+                    <div class="bg-mjcard rounded-xl p-3 border border-mjgold/35 space-y-1.5">
+                        <div class="font-black text-mjgold">✨ Bonus Set Bunga Lengkap</div>
+                        <div class="flex justify-between"><span>4 Bunga Hitam Lengkap</span><span class="font-mono font-bold text-mjtitle">+10 Tay</span></div>
+                        <div class="flex justify-between"><span>4 Bunga Merah Lengkap</span><span class="font-mono font-bold text-mjtitle">+20 Tay</span></div>
+                        <div class="flex justify-between"><span>Tujuh Bunga</span><span class="font-mono font-bold text-mjtitle">+30 Tay</span></div>
+                        <div class="flex justify-between"><span>Delapan Bunga Lengkap</span><span class="font-mono font-bold text-mjgold">+60 Tay</span></div>
+                    </div>
+                    <div class="bg-mjcard rounded-xl p-3 border border-emerald-400/20 space-y-1.5">
+                        <div class="font-black text-mjtitle">🃏 Aturan KIM / Joker</div>
+                        <p class="text-mjmuted">• Tiap KIM di tangan: <b>+1 Tay</b> · Tanpa KIM: <b>+3 Tay</b>.<br>• Kim Ciok (Pair KIM): <b>+20 Tay</b> · Kim Thi (3 KIM set): <b>+30 Tay</b> · 4 KIM: <b>+40 Tay</b>.</p>
+                    </div>
+                `;
+            } else if (currentRulesTab === 'kang') {
+                body.innerHTML = `
+                    <div class="bg-mjcard rounded-xl p-3 border border-mjgold/35 space-y-1.5">
+                        <div class="font-black text-mjgold">💎 Rumus Kuartet KANG (Langsung Dibayar)</div>
+                        <p class="text-mjmuted text-[11px]">Tidak masuk hitungan Tay akhir &amp; tidak memutar posisi Bandar:</p>
+                        <div class="flex justify-between pt-1"><span>Kang Terbuka (Biasa)</span><span class="font-mono font-bold text-mjtitle">3 pemain bayar 1 poin (+3)</span></div>
+                        <div class="flex justify-between"><span>Kang Terbuka Cung (Red Dragon)</span><span class="font-mono font-bold text-mjgold">3 pemain bayar 2 poin (+6)</span></div>
+                        <div class="flex justify-between"><span>Kang Tertutup (Biasa)</span><span class="font-mono font-bold text-mjtitle">3 pemain bayar 2 poin (+6)</span></div>
+                        <div class="flex justify-between"><span>Kang Tertutup Cung (Red Dragon)</span><span class="font-mono font-bold text-mjgold">3 pemain bayar 4 poin (+12)</span></div>
+                    </div>
+                    <div class="bg-mjcard rounded-xl p-3 border border-emerald-400/20 space-y-1.5">
+                        <div class="font-black text-mjtitle">🏆 Pembayaran Kemenangan Hu (Min 5 Tay)</div>
+                        <div class="pt-1">
+                            <div class="font-bold text-emerald-300">1. Cu Mo (Menang Ambil Sendiri):</div>
+                            <p class="text-mjmuted">Semua 3 pemain lain bayar <b>Tay × 2</b>. Pemenang menerima total <b>Tay × 6</b>.</p>
+                        </div>
+                        <div class="pt-1">
+                            <div class="font-bold text-emerald-300">2. Buangan (Tile Lemparan):</div>
+                            <p class="text-mjmuted">Pembuang bayar <b>Tay × 2</b>, 2 pemain lainnya bayar <b>Tay × 1</b>. Pemenang menerima total <b>Tay × 4</b>.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div class="bg-red-950/45 rounded-xl p-3 border border-red-400/35 space-y-2">
+                        <div class="font-black text-mjdanger">⚠️ Penalti Hu Kurang (&lt; 5 Tay)</div>
+                        <p class="text-mjmuted">Berlaku jika pemain mendeklarasikan Hu namun total nilainya kurang dari syarat minimal 5 Tay. Ronde langsung berakhir (Bandar berpindah hanya jika pelaku penalti adalah Bandar).</p>
+                        <div class="pt-1">
+                            <div class="font-bold text-mjtitle">1. Tiles Terakhir Ambil Sendiri:</div>
+                            <p class="text-mjmuted">Pelaku penalti bayar <b>-30 poin</b>; masing-masing 3 pemain lain menerima <b>+10 poin</b>.</p>
+                        </div>
+                        <div class="pt-1">
+                            <div class="font-bold text-mjtitle">2. Tiles Terakhir dari Buangan:</div>
+                            <p class="text-mjmuted">Pelaku penalti bayar <b>-20 poin</b>; pemain pembuang menerima <b>+10 poin</b>, dan 2 pemain lainnya menerima <b>+5 poin</b>.</p>
+                        </div>
+                    </div>
+                `;
+            }
         }
 
         function undoLastRound() {
@@ -6890,6 +8385,10 @@
             if (!canEditGame()) return;
             triggerHaptic(40);
             closeResetModal();
+
+            if (roundHistory.length > 0) {
+                archiveCurrentSession(false);
+            }
 
             if (roomCode && isHost) {
                 players.forEach(p => { p.score = 0; });
