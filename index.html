@@ -1565,13 +1565,18 @@
                     <span>CATAT SKOR</span>
                 </button>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="recordDraw()" class="ripple-btn bg-mjcard hover:bg-mjlight text-mjtitle font-extrabold py-3 px-3 rounded-xl shadow-sm transition duration-200 flex items-center justify-center space-x-1.5 text-xs tracking-wide border border-emerald-400/40">
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="recordDraw()" class="ripple-btn bg-mjcard hover:bg-mjlight text-mjtitle font-extrabold py-3 px-2 rounded-xl shadow-sm transition duration-200 flex items-center justify-center space-x-1 text-[11px] sm:text-xs tracking-wide border border-emerald-400/40">
                         <i class="fa-solid fa-handshake"></i>
                         <span>IMBANG</span>
                     </button>
 
-                    <button onclick="openPenaltyModal()" class="ripple-btn bg-mjcard hover:bg-red-950/60 text-mjdanger font-extrabold py-3 px-3 rounded-xl shadow-sm transition duration-200 flex items-center justify-center space-x-1.5 text-xs tracking-wide border border-red-400/45">
+                    <button onclick="openKangModal()" class="ripple-btn bg-mjcard hover:bg-amber-950/50 text-mjgold font-extrabold py-3 px-2 rounded-xl shadow-sm transition duration-200 flex items-center justify-center space-x-1 text-[11px] sm:text-xs tracking-wide border border-mjgold/50">
+                        <i class="fa-solid fa-dice-four"></i>
+                        <span>CATAT KANG</span>
+                    </button>
+
+                    <button onclick="openPenaltyModal()" class="ripple-btn bg-mjcard hover:bg-red-950/60 text-mjdanger font-extrabold py-3 px-2 rounded-xl shadow-sm transition duration-200 flex items-center justify-center space-x-1 text-[11px] sm:text-xs tracking-wide border border-red-400/45">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                         <span>PENALTI</span>
                     </button>
@@ -1848,14 +1853,15 @@
                     <span>BUDI, INI DAPAT BERAPA?</span>
                 </button>
 
-                <div class="flex justify-between items-center pt-2 border-t border-emerald-400/15">
-                    <button onclick="goToStep(2)" class="text-xs font-semibold text-mjmuted hover:text-mjtitle flex items-center space-x-1">
+                <div class="flex justify-between items-center gap-3 pt-2 border-t border-emerald-400/15">
+                    <button onclick="goToStep(2)" class="py-3.5 px-3 text-xs font-semibold text-mjmuted hover:text-mjtitle flex items-center space-x-1 shrink-0">
                         <i class="fa-solid fa-chevron-left"></i>
                         <span>Kembali</span>
                     </button>
 
-                    <button onclick="submitScore()" class="ripple-btn bg-mjgreen hover:bg-mjaccent text-white font-bold py-2.5 px-6 rounded-xl btn-shadow transition text-sm">
-                        Simpan Skor
+                    <button onclick="submitScore()" class="ripple-btn flex-1 bg-mjgreen hover:bg-mjaccent text-white font-extrabold py-3.5 px-5 rounded-2xl btn-shadow transition duration-200 flex items-center justify-center space-x-2 text-lg tracking-wide border-2 border-emerald-400">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Simpan Skor</span>
                     </button>
                 </div>
             </div>
@@ -2023,6 +2029,73 @@
                 </button>
                 <button onclick="submitPenalty()" class="w-full bg-mjdangerbtn hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-sm transition btn-shadow">
                     OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: CATAT KANG                           -->
+    <!-- ========================================== -->
+    <div id="modal-kang" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-mjcard rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-mjgold/35 text-center space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="w-12 h-12 bg-amber-950/70 text-mjgold rounded-full flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-dice-four"></i>
+            </div>
+            <div class="space-y-1">
+                <h3 class="font-black text-2xl tracking-wider text-mjgold">CATAT KANG</h3>
+                <p class="text-xs text-mjmuted">Perolehan kuartet 4 kartu sama (tidak masuk ke poin / tay akhir).</p>
+            </div>
+
+            <!-- Langkah 1: Siapa yang dapat KANG? -->
+            <div class="space-y-2">
+                <p class="text-sm font-semibold text-mjtext">Siapa yang dapat KANG?</p>
+                <div class="grid grid-cols-2 gap-2" id="kang-player-grid">
+                    <!-- Dynamic player buttons -->
+                </div>
+            </div>
+
+            <!-- Langkah 2: Kang Terbuka atau Tertutup? -->
+            <div id="kang-type-container" class="space-y-2 hidden pt-2 border-t border-emerald-400/15">
+                <p class="text-sm font-semibold text-mjtext">Kang Terbuka atau Tertutup?</p>
+                <div class="grid grid-cols-2 gap-2" id="kang-type-grid">
+                    <!-- Dynamic Terbuka / Tertutup buttons -->
+                </div>
+            </div>
+
+            <!-- Langkah 3: Apakah KANG dari Cung (Red Dragon)? -->
+            <div id="kang-cung-container" class="space-y-2 hidden pt-2 border-t border-emerald-400/15">
+                <p class="text-sm font-semibold text-mjtext">Apakah KANG dari Cung (Red Dragon)?</p>
+                <div class="w-7 h-9 mx-auto bg-white/95 rounded-md shadow-sm flex items-center justify-center shrink-0 border-b-2 border-emerald-200 p-0.5">
+                    <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/03-red-dragon.svg"
+                         alt="Cung (Red Dragon)"
+                         class="w-full h-full object-contain select-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2" id="kang-cung-grid">
+                    <!-- Dynamic YA / TIDAK buttons -->
+                </div>
+            </div>
+
+            <!-- Rincian Perubahan Poin & Rumus -->
+            <div id="kang-preview" class="hidden bg-mjbg border border-mjgold/30 rounded-xl p-3 text-left text-xs text-mjtext space-y-1">
+                <!-- Dynamic formula & score change preview -->
+            </div>
+
+            <!-- Tombol BATAL di Langkah 1 & 2 -->
+            <div id="kang-initial-cancel" class="pt-2">
+                <button type="button" onclick="closeKangModal()" class="w-full bg-mjwell hover:bg-[#1D5252] text-mjtext font-bold py-2.5 rounded-xl text-sm transition">
+                    BATAL
+                </button>
+            </div>
+
+            <!-- Tombol BATAL & CATAT KANG di Langkah 3 (langsung muncul karena default TIDAK terpilih) -->
+            <div id="kang-final-actions" class="hidden grid grid-cols-2 gap-3 pt-2">
+                <button type="button" onclick="closeKangModal()" class="w-full bg-mjwell hover:bg-[#1D5252] text-mjtext font-bold py-2.5 rounded-xl text-sm transition">
+                    BATAL
+                </button>
+                <button type="button" onclick="submitKang()" class="ripple-btn w-full bg-mjgold hover:bg-amber-400 text-[#082424] font-extrabold py-2.5 rounded-xl text-sm transition btn-shadow flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-dice-four"></i>
+                    <span>CATAT KANG</span>
                 </button>
             </div>
         </div>
@@ -5909,7 +5982,7 @@
             });
             document.getElementById('final-duration').innerText = formatDuration(finishedAt - startedAt);
 
-            const totalPlayedRounds = roundHistory.filter(r => r.winType !== 'penalti' || r.endsRound).length;
+            const totalPlayedRounds = roundHistory.filter(r => (r.winType !== 'penalti' && r.winType !== 'kang') || r.endsRound).length;
             document.getElementById('final-rounds').innerText = totalPlayedRounds;
 
             // Hitung statistik detail per pemain untuk Fun Badges & Accordion
@@ -5917,17 +5990,20 @@
                 const cumoWins = roundHistory.filter(r => r.winType === 'cumo' && r.winnerIndex === p.id).length;
                 const buanganWins = roundHistory.filter(r => r.winType === 'buangan' && r.winnerIndex === p.id).length;
                 const penaltyCount = roundHistory.filter(r => r.winType === 'penalti' && r.penaltyIndex === p.id).length;
+                const kangCount = roundHistory.filter(r => r.winType === 'kang' && r.kangIndex === p.id).length;
                 return {
                     id: p.id,
                     cumoWins,
                     buanganWins,
                     totalWins: cumoWins + buanganWins,
-                    penaltyCount
+                    penaltyCount,
+                    kangCount
                 };
             });
 
             const maxCumo = Math.max(...playerStats.map(s => s.cumoWins));
             const maxBuangan = Math.max(...playerStats.map(s => s.buanganWins));
+            const maxKang = Math.max(...playerStats.map(s => s.kangCount));
 
             const sorted = [...players].sort((a, b) => b.score - a.score);
             const medal = ['bg-mjgold text-white', 'bg-slate-500 text-white', 'bg-amber-700 text-white', 'bg-mjgreen/15 text-mjtitle'];
@@ -5942,7 +6018,7 @@
                 const badgePopDelay = celebrate ? (podiumFinishTimeSec + i * 0.1) : 0;
                 const formattedScore = player.score > 0 ? '+' + player.score : String(player.score);
 
-                const st = playerStats.find(s => s.id === player.id) || { cumoWins: 0, buanganWins: 0, totalWins: 0, penaltyCount: 0 };
+                const st = playerStats.find(s => s.id === player.id) || { cumoWins: 0, buanganWins: 0, totalWins: 0, penaltyCount: 0, kangCount: 0 };
 
                 // 5E. Lencana Gelar Otomatis (Fun Badges)
                 let funBadges = [];
@@ -5951,6 +6027,9 @@
                 }
                 if (maxBuangan > 0 && st.buanganWins === maxBuangan) {
                     funBadges.push({ icon: '🎯', label: 'Pemburu Buangan', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' });
+                }
+                if (maxKang > 0 && st.kangCount === maxKang) {
+                    funBadges.push({ icon: '💎', label: 'Kolektor Kang', cls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40' });
                 }
                 if (totalPlayedRounds > 0 && st.penaltyCount === 0) {
                     funBadges.push({ icon: '🛡️', label: 'Anti-Penalti', cls: 'bg-sky-500/20 text-sky-200 border-sky-400/40' });
@@ -6004,7 +6083,7 @@
                         <!-- 5F. Micro-Interaction Accordion Rincian Saat Diketuk -->
                         <div class="player-detail-accordion">
                             <div class="player-detail-inner">
-                                <div class="pt-2.5 border-t border-emerald-400/20 grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                                <div class="pt-2.5 border-t border-emerald-400/20 grid grid-cols-4 gap-1.5 text-center text-[11px]">
                                     <div class="bg-mjbg/60 rounded-xl py-1.5 px-1 border border-emerald-400/15">
                                         <span class="block text-mjmuted text-[10px]">🏆 Cu Mo</span>
                                         <span class="font-black text-mjtitle">${st.cumoWins}x</span>
@@ -6012,6 +6091,10 @@
                                     <div class="bg-mjbg/60 rounded-xl py-1.5 px-1 border border-emerald-400/15">
                                         <span class="block text-mjmuted text-[10px]">🎯 Buangan</span>
                                         <span class="font-black text-mjtitle">${st.buanganWins}x</span>
+                                    </div>
+                                    <div class="bg-mjbg/60 rounded-xl py-1.5 px-1 border border-emerald-400/15">
+                                        <span class="block text-mjmuted text-[10px]">💎 Kang</span>
+                                        <span class="font-black text-mjgold">${st.kangCount}x</span>
                                     </div>
                                     <div class="bg-mjbg/60 rounded-xl py-1.5 px-1 border border-emerald-400/15">
                                         <span class="block text-mjmuted text-[10px]">⚠️ Penalti</span>
@@ -6339,16 +6422,19 @@
             [...roundHistory].reverse().forEach((item, idx) => {
                 const changes = item.deltaScores.map((ds, i) => `${players[i].name}: ${ds > 0 ? '+' + ds : ds}`).join(' | ');
                 const isPenalty = item.winType === 'penalti';
+                const isKang = item.winType === 'kang';
                 const typeLabel = item.winType === 'cumo' ? '🏆 Cu Mo'
                     : item.winType === 'imbang' ? '🤝 Imbang'
+                    : isKang ? '💎 Kang'
                     : isPenalty ? (item.penaltyType ? '⚠️ Penalti Hu Kurang' : '⚠️ Penalti')
                     : '🎯 Buangan';
 
                 const isNewestEntry = animateNewest && idx === 0;
+                const titleColorClass = isPenalty ? 'text-mjdanger' : (isKang ? 'text-mjgold' : 'text-mjtitle');
 
                 const logHtml = `
                     <div class="bg-mjbg/60 px-3 py-2 rounded-xl text-xs border border-emerald-400/15 flex flex-col gap-0.5 ${isNewestEntry ? 'history-new-entry' : ''}">
-                        <div class="flex items-center justify-between font-bold ${isPenalty ? 'text-mjdanger' : 'text-mjtitle'}">
+                        <div class="flex items-center justify-between font-bold ${titleColorClass}">
                             <span>R${item.round}: ${escapeHtml(describeRound(item))}</span>
                             <span class="text-[10px] font-semibold bg-mjlight px-2 py-0.5 rounded-full shrink-0 ml-1">${typeof item.roundWind === 'number' ? WINDS[item.roundWind].char + ' · ' : ''}${typeLabel}</span>
                         </div>
@@ -6375,7 +6461,7 @@
                 penaltyIdx: null
             };
 
-            if (lastRound.winType !== 'penalti' || lastRound.endsRound) currentRound--;
+            if ((lastRound.winType !== 'penalti' && lastRound.winType !== 'kang') || lastRound.endsRound) currentRound--;
             saveState(true);
             renderScoreboard();
             renderHistory(false);
@@ -6387,6 +6473,11 @@
             }
             if (item.winType === 'buangan') {
                 return `${item.winnerName} menang Buangan dari ${item.discarderName} (Tay: ${item.points})`;
+            }
+            if (item.winType === 'kang') {
+                const kangTypeLabel = item.kangType === 'tertutup' ? 'Tertutup' : 'Terbuka';
+                const cungSuffix = item.kangIsCung ? ' (Cung)' : '';
+                return `${item.kangName} dapat Kang ${kangTypeLabel}${cungSuffix}`;
             }
             return item.details;
         }
@@ -6568,6 +6659,169 @@
             scrollToTop();
         }
 
+        // --- CATAT KANG ---
+        let selectedKangPlayerIndex = null;
+        let selectedKangType = null;
+        let selectedKangIsCung = false;
+
+        function openKangModal() {
+            if (!canEditGame()) return;
+            triggerHaptic(30);
+            selectedKangPlayerIndex = null;
+            selectedKangType = null;
+            selectedKangIsCung = false;
+            renderKangModal();
+            openModalWithAnim('modal-kang');
+        }
+
+        function closeKangModal() {
+            triggerHaptic(20);
+            document.getElementById('modal-kang').classList.add('hidden');
+        }
+
+        function kangOptionClass(selected) {
+            return `p-3 rounded-xl border-2 font-bold text-sm transition truncate ${selected ? 'border-mjgold bg-mjgold text-[#082424]' : 'border-emerald-400/25 hover:border-mjgold bg-mjbg/40 text-mjtitle'}`;
+        }
+
+        function renderKangModal() {
+            document.getElementById('kang-player-grid').innerHTML = SEAT_ORDER.map((idx) => `
+                <button type="button" onclick="triggerHaptic(20); selectKangPlayer(${idx})" class="${kangOptionClass(idx === selectedKangPlayerIndex)}">
+                    ${escapeHtml(players[idx].name)}
+                </button>
+            `).join('');
+
+            const typeContainer = document.getElementById('kang-type-container');
+            typeContainer.classList.toggle('hidden', selectedKangPlayerIndex === null);
+            document.getElementById('kang-type-grid').innerHTML = [
+                { type: 'terbuka', label: 'TERBUKA' },
+                { type: 'tertutup', label: 'TERTUTUP' }
+            ].map(opt => `
+                <button type="button" onclick="triggerHaptic(20); selectKangType('${opt.type}')" class="${kangOptionClass(opt.type === selectedKangType)}">
+                    ${opt.label}
+                </button>
+            `).join('');
+
+            const showCungStep = selectedKangPlayerIndex !== null && selectedKangType !== null;
+            const cungContainer = document.getElementById('kang-cung-container');
+            cungContainer.classList.toggle('hidden', !showCungStep);
+
+            if (showCungStep) {
+                document.getElementById('kang-cung-grid').innerHTML = [
+                    { val: true, label: 'YA' },
+                    { val: false, label: 'TIDAK' }
+                ].map(opt => `
+                    <button type="button" onclick="triggerHaptic(20); selectKangCung(${opt.val})" class="${kangOptionClass(opt.val === selectedKangIsCung)}">
+                        ${opt.label}
+                    </button>
+                `).join('');
+            }
+
+            const preview = document.getElementById('kang-preview');
+            const initialCancelWrap = document.getElementById('kang-initial-cancel');
+            const finalActionsWrap = document.getElementById('kang-final-actions');
+
+            const deltaScores = computeKangDeltas();
+            if (deltaScores && showCungStep) {
+                const basePay = selectedKangType === 'tertutup' ? 2 : 1;
+                const perPlayerPay = selectedKangIsCung ? basePay * 2 : basePay;
+                const formulaTitle = selectedKangType === 'tertutup'
+                    ? (selectedKangIsCung
+                        ? 'Rumus Kang Tertutup Cung (Red Dragon): Semua pemain lain bayar 4 poin.'
+                        : 'Rumus Kang Tertutup: Semua pemain lain bayar 2 poin.')
+                    : (selectedKangIsCung
+                        ? 'Rumus Kang Terbuka Cung (Red Dragon): Semua pemain lain bayar 2 poin.'
+                        : 'Rumus Kang Terbuka: Semua pemain lain bayar 1 poin.');
+
+                const rowsHtml = SEAT_ORDER.map(idx => {
+                    const ds = deltaScores[idx];
+                    return `<div class="flex justify-between"><span class="truncate">${escapeHtml(players[idx].name)}</span><span class="font-bold font-mono ${ds < 0 ? 'text-mjdanger' : 'text-mjgold'}">${ds > 0 ? '+' + ds : ds}</span></div>`;
+                }).join('');
+
+                preview.innerHTML = `
+                    <div class="text-[11px] font-bold text-mjgold">${formulaTitle}</div>
+                    <div class="text-[10px] text-mjmuted pb-1.5 mb-1.5 border-b border-emerald-400/15">Tidak masuk ke poin / tay akhir ronde (${perPlayerPay} poin × 3 pemain).</div>
+                    <div class="space-y-0.5">${rowsHtml}</div>
+                `;
+                preview.classList.remove('hidden');
+                initialCancelWrap.classList.add('hidden');
+                finalActionsWrap.classList.remove('hidden');
+            } else {
+                preview.classList.add('hidden');
+                initialCancelWrap.classList.remove('hidden');
+                finalActionsWrap.classList.add('hidden');
+            }
+        }
+
+        function computeKangDeltas() {
+            if (selectedKangPlayerIndex === null || selectedKangType === null) return null;
+            const basePay = selectedKangType === 'tertutup' ? 2 : 1;
+            const payEach = selectedKangIsCung ? basePay * 2 : basePay;
+            return players.map((_, idx) => idx === selectedKangPlayerIndex ? payEach * 3 : -payEach);
+        }
+
+        function selectKangPlayer(idx) {
+            selectedKangPlayerIndex = idx;
+            renderKangModal();
+        }
+
+        function selectKangType(type) {
+            selectedKangType = type;
+            renderKangModal();
+        }
+
+        function selectKangCung(isCung) {
+            selectedKangIsCung = isCung;
+            renderKangModal();
+        }
+
+        function submitKang() {
+            if (!canEditGame()) return;
+            triggerHaptic(40);
+            const deltaScores = computeKangDeltas();
+            if (!deltaScores) return;
+
+            players.forEach((p, idx) => {
+                p.score += deltaScores[idx];
+            });
+
+            const kangName = players[selectedKangPlayerIndex].name;
+            const kangTypeLabel = selectedKangType === 'tertutup' ? 'Tertutup' : 'Terbuka';
+            const cungSuffix = selectedKangIsCung ? ' (Cung)' : '';
+            const details = `${kangName} dapat Kang ${kangTypeLabel}${cungSuffix}`;
+
+            roundHistory.push({
+                round: currentRound,
+                winType: 'kang',
+                kangType: selectedKangType,
+                kangIsCung: selectedKangIsCung,
+                kangIndex: selectedKangPlayerIndex,
+                kangName: kangName,
+                roundWind: getRoundWindIndex(),
+                dealerIndex: getDealerIndex(),
+                dealerRotated: false,
+                endsRound: false,
+                winnerIndex: null,
+                winnerName: null,
+                discarderName: null,
+                points: 0,
+                details: details,
+                deltaScores: deltaScores
+            });
+
+            lastRoundEventInfo = {
+                type: 'kang',
+                deltas: [...deltaScores],
+                penaltyIdx: null
+            };
+
+            saveState(true);
+            renderScoreboard();
+            renderHistory(true);
+            closeKangModal();
+            scrollToTop();
+            showToast(`${details} dicatat!`);
+        }
+
         // --- RENAME ---
         let renamingIndex = null;
 
@@ -6597,6 +6851,7 @@
             players[renamingIndex].name = newName;
             roundHistory.forEach(item => {
                 if (item.winnerIndex === renamingIndex) item.winnerName = newName;
+                if (item.kangIndex === renamingIndex) item.kangName = newName;
                 if (item.discarderName === oldName) item.discarderName = newName;
                 item.details = describeRound(item);
             });
