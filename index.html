@@ -2369,6 +2369,135 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- MODAL: PETUNJUK CARA SCAN TILES (AI VISION) -->
+    <!-- ========================================== -->
+    <div id="modal-scan-guide" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-mjbg rounded-3xl max-w-md w-full shadow-2xl border border-mjgold/40 overflow-hidden flex flex-col max-h-[92vh]">
+            <header class="bg-mjheader text-white py-3.5 px-4 flex items-center justify-between border-b border-emerald-400/20 shrink-0">
+                <div class="flex items-center space-x-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-mjgold text-[#082424] flex items-center justify-center text-base font-black shrink-0">
+                        <i class="fa-solid fa-camera"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-black text-sm tracking-wider uppercase text-mjtitle">PETUNJUK CARA SCAN</h3>
+                        <p class="text-[11px] text-mjmuted">Susun kartu per baris agar terbaca akurat</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeScanGuideModal()" aria-label="Tutup petunjuk scan" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/80 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </header>
+
+            <div class="p-4 overflow-y-auto flex-grow space-y-3 text-xs text-mjtext">
+                <p class="text-xs text-mjmuted leading-relaxed">
+                    Susun seluruh batu Mahjong <strong class="text-mjtitle">sesuai setnya per baris dari atas ke bawah</strong> sebelum difoto. Kartu bunga di pinggir akan diabaikan otomatis.
+                </p>
+
+                <!-- Ilustrasi Pola Standar -->
+                <div class="bg-mjcard border border-emerald-400/25 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-mjtitle text-xs">1. Pola Standar (4 Set + 1 Pair = 5 Baris)</span>
+                    </div>
+                    <div class="bg-mjbg/85 border border-emerald-400/15 rounded-xl p-2.5 space-y-1.5 font-mono text-[10px]">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-mjmuted shrink-0">Baris 1 (Set 1):</span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">1萬</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">2萬</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">3萬</span>
+                                <span class="text-mjmuted text-[9px]">(3–4 tile)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-mjmuted shrink-0">Baris 2 (Set 2):</span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">5筒</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">5筒</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">5筒</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white/70 text-[#082424] font-black border border-dashed border-slate-400">5筒</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-mjmuted shrink-0">Baris 3 (Set 3):</span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">4索</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">5索</span>
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-700 text-amber-300 font-black border border-amber-400">KIM</span>
+                                <span class="text-mjmuted text-[9px]">(dibalik)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-mjmuted shrink-0">Baris 4 (Set 4):</span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">東</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">東</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-[#082424] font-black">東</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-emerald-400/15">
+                            <span class="text-mjgold font-bold shrink-0">Baris 5 (Pair):</span>
+                            <div class="flex items-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-white text-red-600 font-black">中</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white text-red-600 font-black">中</span>
+                                <span class="text-mjmuted text-[9px]">(2 tile)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-mjmuted">Mendukung Pung (3 sama), Chow (3 urut), maupun Kong (4 sama).</p>
+                </div>
+
+                <!-- Ilustrasi Pola 7 Pair -->
+                <div class="bg-mjcard border border-emerald-400/25 rounded-2xl p-3 space-y-2">
+                    <div class="font-extrabold text-mjtitle text-xs">2. Pola 7 Pair (Chi Tuei = 7 Baris)</div>
+                    <div class="bg-mjbg/85 border border-emerald-400/15 rounded-xl p-2.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[10px]">
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 1:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">2萬</span> <span class="px-1 rounded bg-white text-[#082424] font-black">2萬</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 5:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">8筒</span> <span class="px-1 rounded bg-white text-[#082424] font-black">8筒</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 2:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">4萬</span> <span class="px-1 rounded bg-white text-[#082424] font-black">4萬</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 6:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">1索</span> <span class="px-1 rounded bg-white text-[#082424] font-black">1索</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 3:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">7萬</span> <span class="px-1 rounded bg-white text-[#082424] font-black">7萬</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 7:</span><span><span class="px-1 rounded bg-white text-emerald-700 font-black">發</span> <span class="px-1 rounded bg-emerald-700 text-amber-300 font-black border border-amber-400">KIM</span></span></div>
+                        <div class="flex items-center justify-between"><span class="text-mjmuted">Baris 4:</span><span><span class="px-1 rounded bg-white text-[#082424] font-black">3筒</span> <span class="px-1 rounded bg-white text-[#082424] font-black">3筒</span></span></div>
+                    </div>
+                    <p class="text-[11px] text-mjmuted">Susun 7 baris dari atas ke bawah, masing-masing 2 tiles (1 pair).</p>
+                </div>
+
+                <!-- Aturan Joker / KIM -->
+                <div class="bg-amber-950/45 border border-mjgold/45 rounded-2xl p-3 flex items-center gap-3">
+                    <div class="w-11 h-14 rounded-lg bg-gradient-to-br from-emerald-700 to-emerald-900 border-2 border-mjgold flex flex-col items-center justify-center shrink-0 shadow-md">
+                        <i class="fa-solid fa-rotate text-mjgold text-sm"></i>
+                        <span class="text-[8px] font-black text-amber-200 mt-0.5">TERBALIK</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <div class="font-extrabold text-mjgold text-xs">Aturan Wajib Kartu Joker (KIM)</div>
+                        <p class="text-[11px] text-amber-100/90 leading-relaxed">
+                            <strong>Semua kartu Joker / KIM wajib dibalik</strong> (tertutup / menampilkan bagian belakang tile) saat difoto agar AI mengenalinya sebagai Joker.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <input type="file" id="scan-tiles-file-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanTilesFileChange(event)">
+            <input type="file" id="scan-tiles-gallery-input" accept="image/*" class="hidden" onchange="handleScanTilesFileChange(event)">
+
+            <footer class="bg-mjcard border-t border-emerald-400/20 p-3 space-y-2 shrink-0">
+                <button type="button" onclick="triggerScanCameraInput()" class="ripple-btn w-full min-h-[48px] bg-mjgold hover:bg-amber-400 text-[#082424] font-extrabold py-3 px-4 rounded-xl text-sm transition btn-shadow flex items-center justify-center gap-2 border-2 border-amber-300">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Buka Kamera / Ambil Foto</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="triggerScanGalleryInput()" class="min-h-[44px] bg-mjwell hover:bg-[#1D5252] text-mjtitle border border-emerald-400/30 font-bold py-2 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-images"></i>
+                        <span>Pilih dari Galeri</span>
+                    </button>
+                    <button type="button" onclick="closeScanGuideModal()" class="min-h-[44px] bg-mjbg hover:bg-[#143D3D] text-mjmuted border border-emerald-400/20 font-bold py-2 px-3 rounded-xl text-xs transition">
+                        Batal
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <!-- Screenshot library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
@@ -5459,7 +5588,7 @@
                     if (concealedLocked) meld.isOpen = false;
                     let slotsHtml = '';
 
-                    for (let s = 0; s < 3; s++) {
+                    for (let s = 0; s < meld.tiles.length; s++) {
                         slotsHtml += buildSlotHtml('standard', i, s, meld.tiles[s]);
                     }
 
@@ -5571,8 +5700,25 @@
                 `;
             }).join('');
 
+            const cooldownSec = typeof getScanCooldownRemainingSeconds === 'function' ? getScanCooldownRemainingSeconds() : 0;
+            const isScanning = typeof scanTilesState !== 'undefined' && scanTilesState.isScanning;
+            const scanBtnLabel = isScanning
+                ? 'Memproses foto kartu...'
+                : (cooldownSec > 0 ? `📷 SCAN TILES · Tunggu ${cooldownSec} dtk` : '📷 SCAN TILES');
+            const scanBannerHtml = typeof renderScanBannerHtml === 'function' ? renderScanBannerHtml() : '';
+
             content.innerHTML = `
                 <div class="text-sm font-bold text-mjtitle mb-2 pb-1 border-b-2 border-mjgold">3. Masukkan Kartu Pemenang</div>
+
+                <div class="mb-2.5">
+                    <button type="button" id="btn-scan-tiles" onclick="triggerHaptic(25); onClickScanTiles()"
+                        ${isScanning ? 'disabled' : ''}
+                        class="ripple-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 border ${isScanning ? 'bg-mjlight/70 text-mjmuted border-emerald-400/20 cursor-wait' : (cooldownSec > 0 ? 'bg-mjcard text-mjgold border-mjgold/50 hover:bg-mjlight' : 'bg-mjgold hover:bg-amber-400 text-[#082424] border-amber-300 btn-shadow')}">
+                        <span id="btn-scan-tiles-text" class="tabular-nums">${scanBtnLabel}</span>
+                    </button>
+                </div>
+
+                <div id="scan-tiles-banner" class="${scanBannerHtml ? 'mb-2.5' : 'hidden'}">${scanBannerHtml}</div>
                 
                 <div class="flex bg-[#1D5252] p-1 rounded-xl mb-3">
                     <button class="flex-1 py-1.5 text-[11px] font-bold rounded-lg ${scorerState.handMode === 'standard' ? 'bg-mjcard text-mjtitle shadow-sm' : 'text-mjmuted'}" onclick="triggerHaptic(20); switchHandMode('standard')">Standar (4 Set + Pair)</button>
@@ -5660,8 +5806,10 @@
             };
 
             if (activeSlotTarget.mode === 'standard') {
-                scorerState.standardMelds[activeSlotTarget.groupIndex].tiles[activeSlotTarget.slotIndex] = tileId;
-                if (activeSlotTarget.slotIndex < (activeSlotTarget.groupIndex === 4 ? 1 : 2)) {
+                const currentTiles = scorerState.standardMelds[activeSlotTarget.groupIndex].tiles;
+                currentTiles[activeSlotTarget.slotIndex] = tileId;
+                const maxSlotIdx = currentTiles.length - 1;
+                if (activeSlotTarget.slotIndex < maxSlotIdx) {
                     activeSlotTarget.slotIndex++;
                 } else if (activeSlotTarget.groupIndex < 4) {
                     activeSlotTarget.groupIndex++;
@@ -6204,11 +6352,10 @@
         }
 
         function isTripletSet(tiles) {
-            if (!tiles || tiles.length !== 3 || tiles.includes(null)) return false;
+            if (!tiles || (tiles.length !== 3 && tiles.length !== 4) || tiles.includes(null)) return false;
             let nonKim = tiles.filter(t => t !== 'kim');
             if (nonKim.length <= 1) return true;
-            if (nonKim.length === 2) return nonKim[0] === nonKim[1];
-            return nonKim[0] === nonKim[1] && nonKim[1] === nonKim[2];
+            return nonKim.every(t => t === nonKim[0]);
         }
 
         function isPairSet(tiles) {
@@ -8469,6 +8616,392 @@
             div.innerText = text;
             return div.innerHTML;
         }
+
+        // ==========================================
+        // 4. SCAN TILES AI VISION MODULE & ADAPTER
+        // ==========================================
+        // Ganti URL di bawah dengan endpoint Cloudflare Worker Anda setelah deploy `worker.js`
+        const SCAN_TILES_WORKER_URL = window.SCAN_TILES_WORKER_URL || 'https://skormahjong-scan.budijoe.workers.dev/';
+        const SCAN_DEVICE_ID_KEY = 'skormahjong_device_id';
+        const SCAN_COOLDOWN_KEY = 'skormahjong_scan_cooldown_until';
+        const SCAN_COOLDOWN_SECONDS = 15;
+
+        const SCAN_MESSAGES = {
+            TABLE_LIMIT_REACHED: 'Batas scan kamera harian untuk meja ini sudah tercapai — silakan ketuk kartu secara manual di bawah.',
+            DEVICE_LIMIT_REACHED: 'Batas scan kamera harian untuk perangkat ini sudah tercapai — silakan ketuk kartu secara manual di bawah.',
+            COOLDOWN_ACTIVE: 'Jeda antar scan aktif — tunggu beberapa detik atau ketuk kartu manual di bawah.',
+            SERVER_BUSY: 'Server scan kamera sedang sibuk — silakan ketuk kartu secara manual di bawah.'
+        };
+
+        const scanTilesState = {
+            isScanning: false,
+            bannerMessage: '',
+            bannerType: 'warning',
+            cooldownTimerId: null
+        };
+
+        const YDSP_SCAN_ADAPTER = {
+            getRoomCode() {
+                if (typeof roomCode === 'string' && /^\d{6}$/.test(roomCode.trim())) {
+                    return roomCode.trim();
+                }
+                return null;
+            },
+            getDeviceId() {
+                try {
+                    let id = localStorage.getItem(SCAN_DEVICE_ID_KEY);
+                    if (id && id.length >= 8) return id;
+                    id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+                        ? crypto.randomUUID()
+                        : `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+                    localStorage.setItem(SCAN_DEVICE_ID_KEY, id);
+                    return id;
+                } catch {
+                    if (!window.__scanFallbackDeviceId) {
+                        window.__scanFallbackDeviceId = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+                    }
+                    return window.__scanFallbackDeviceId;
+                }
+            },
+            getKimTile() {
+                const candidate = (typeof window.kimTile === 'string' && window.kimTile)
+                    || (scorerState && typeof scorerState.kimTile === 'string' && scorerState.kimTile)
+                    || 'kim';
+                const exists = standardTiles.some(t => t.id === candidate);
+                return exists ? candidate : 'kim';
+            },
+            mapVisionTileToScorerId(rawCode) {
+                if (!rawCode || typeof rawCode !== 'string') return null;
+                const code = rawCode.trim();
+                if (code.toUpperCase() === 'JOKER' || code.toLowerCase() === 'kim') {
+                    return this.getKimTile();
+                }
+                const lower = code.toLowerCase();
+                const aliasMap = {
+                    east: 'tung',
+                    south: 'nan',
+                    west: 'si',
+                    north: 'pei',
+                    pat: 'pai',
+                    pai: 'pai',
+                    cung: 'cung',
+                    fat: 'fat',
+                    tung: 'tung',
+                    nan: 'nan',
+                    si: 'si',
+                    pei: 'pei'
+                };
+                const mapped = aliasMap[lower] || lower;
+                return standardTiles.some(t => t.id === mapped) ? mapped : null;
+            },
+            applyScannedHand(visionResult) {
+                if (!visionResult || !Array.isArray(visionResult.rows)) return false;
+
+                const mappedRows = visionResult.rows
+                    .filter(row => Array.isArray(row))
+                    .map(row => row.map(code => this.mapVisionTileToScorerId(code)).filter(Boolean))
+                    .filter(row => row.length > 0);
+
+                if (mappedRows.length === 0) return false;
+
+                const isSevenPairs =
+                    visionResult.pattern === 'seven_pairs' ||
+                    (mappedRows.length === 7 && mappedRows.every(row => row.length === 2));
+
+                const concealedLocked = isConcealedOnlyWinWay(scorerState.winWay);
+
+                if (isSevenPairs) {
+                    scorerState.handMode = 'seven_pairs';
+                    const pairs = [];
+                    for (let i = 0; i < 7; i++) {
+                        const row = mappedRows[i] || [];
+                        pairs.push([row[0] || null, row[1] || null]);
+                    }
+                    scorerState.sevenPairs = pairs;
+                } else {
+                    scorerState.handMode = 'standard';
+                    const melds = [];
+                    for (let i = 0; i < 4; i++) {
+                        const row = mappedRows[i] || [];
+                        const prevOpen = scorerState.standardMelds[i] ? scorerState.standardMelds[i].isOpen : false;
+                        const tiles = row.length >= 4
+                            ? [row[0] || null, row[1] || null, row[2] || null, row[3] || null]
+                            : [row[0] || null, row[1] || null, row[2] || null];
+                        melds.push({
+                            tiles,
+                            isOpen: concealedLocked ? false : prevOpen
+                        });
+                    }
+                    const pairRow = mappedRows[4] || [];
+                    melds.push({
+                        tiles: [pairRow[0] || null, pairRow[1] || null],
+                        isOpen: false
+                    });
+                    scorerState.standardMelds = melds;
+                }
+
+                activeSlotTarget = { mode: scorerState.handMode, groupIndex: 0, slotIndex: 0 };
+                lastSnappedSlot = null;
+                saveScorerDraft();
+                clearScanBanner();
+                renderScorer(null);
+
+                const modeLabel = isSevenPairs ? '7 Pair (Chi Tuei)' : 'Standar (4 Set + Pair)';
+                if (visionResult.confidence === 'low') {
+                    showToast(`Kartu terisi (${modeLabel}). Mohon cek ulang sebelum SELANJUTNYA.`);
+                } else {
+                    showToast(`✅ Scan berhasil (${modeLabel})! Cek kartu lalu tekan SELANJUTNYA.`);
+                }
+                return true;
+            }
+        };
+
+        function getScanCooldownRemainingSeconds() {
+            try {
+                const until = Number(localStorage.getItem(SCAN_COOLDOWN_KEY) || '0');
+                const diff = until - Date.now();
+                return diff > 0 ? Math.ceil(diff / 1000) : 0;
+            } catch {
+                return 0;
+            }
+        }
+
+        function setScanCooldown(seconds = SCAN_COOLDOWN_SECONDS) {
+            const safeSec = Math.max(1, Math.ceil(seconds));
+            try {
+                localStorage.setItem(SCAN_COOLDOWN_KEY, String(Date.now() + safeSec * 1000));
+            } catch {}
+            ensureScanCooldownTicker();
+            updateScanTilesButtonUI();
+        }
+
+        function ensureScanCooldownTicker() {
+            if (scanTilesState.cooldownTimerId) {
+                clearInterval(scanTilesState.cooldownTimerId);
+                scanTilesState.cooldownTimerId = null;
+            }
+            if (getScanCooldownRemainingSeconds() <= 0) return;
+
+            scanTilesState.cooldownTimerId = setInterval(() => {
+                const remaining = getScanCooldownRemainingSeconds();
+                updateScanTilesButtonUI();
+                if (remaining <= 0) {
+                    clearInterval(scanTilesState.cooldownTimerId);
+                    scanTilesState.cooldownTimerId = null;
+                    if (scanTilesState.bannerMessage === SCAN_MESSAGES.COOLDOWN_ACTIVE) {
+                        clearScanBanner();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateScanTilesButtonUI() {
+            const btn = document.getElementById('btn-scan-tiles');
+            const labelEl = document.getElementById('btn-scan-tiles-text');
+            if (!btn || !labelEl) return;
+
+            const remaining = getScanCooldownRemainingSeconds();
+            if (scanTilesState.isScanning) {
+                btn.disabled = true;
+                btn.className = 'ripple-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 border bg-mjlight/70 text-mjmuted border-emerald-400/20 cursor-wait';
+                labelEl.textContent = 'Memproses foto kartu...';
+            } else if (remaining > 0) {
+                btn.disabled = false;
+                btn.className = 'ripple-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 border bg-mjcard text-mjgold border-mjgold/50 hover:bg-mjlight';
+                labelEl.textContent = `📷 SCAN TILES · Tunggu ${remaining} dtk`;
+            } else {
+                btn.disabled = false;
+                btn.className = 'ripple-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 border bg-mjgold hover:bg-amber-400 text-[#082424] border-amber-300 btn-shadow';
+                labelEl.textContent = '📷 SCAN TILES';
+            }
+        }
+
+        function renderScanBannerHtml() {
+            if (!scanTilesState.bannerMessage) return '';
+            const isDanger = scanTilesState.bannerType === 'error';
+            const boxClass = isDanger
+                ? 'bg-red-950/65 border-red-400/50 text-red-100'
+                : 'bg-amber-950/65 border-mjgold/50 text-amber-100';
+            const iconClass = isDanger ? 'fa-circle-exclamation text-mjdanger' : 'fa-clock text-mjgold';
+            return `
+                <div role="alert" class="rounded-xl border px-3 py-2.5 text-xs flex items-start justify-between gap-2 ${boxClass}">
+                    <div class="flex items-start gap-2 leading-relaxed">
+                        <i class="fa-solid ${iconClass} mt-0.5 shrink-0"></i>
+                        <span>${escapeHtml(scanTilesState.bannerMessage)}</span>
+                    </div>
+                    <button type="button" onclick="clearScanBanner()" aria-label="Tutup pemberitahuan" class="text-white/70 hover:text-white px-1 py-0.5 shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function showScanBanner(message, type = 'warning') {
+            scanTilesState.bannerMessage = message;
+            scanTilesState.bannerType = type;
+            const wrap = document.getElementById('scan-tiles-banner');
+            if (wrap) {
+                wrap.innerHTML = renderScanBannerHtml();
+                wrap.classList.remove('hidden');
+            }
+        }
+
+        function clearScanBanner() {
+            scanTilesState.bannerMessage = '';
+            const wrap = document.getElementById('scan-tiles-banner');
+            if (wrap) {
+                wrap.innerHTML = '';
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function onClickScanTiles() {
+            if (scanTilesState.isScanning) return;
+            const remaining = getScanCooldownRemainingSeconds();
+            if (remaining > 0) {
+                ensureScanCooldownTicker();
+                showScanBanner(SCAN_MESSAGES.COOLDOWN_ACTIVE, 'warning');
+                return;
+            }
+            openScanGuideModal();
+        }
+
+        function openScanGuideModal() {
+            openModalWithAnim('modal-scan-guide');
+        }
+
+        function closeScanGuideModal() {
+            const modal = document.getElementById('modal-scan-guide');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function triggerScanCameraInput() {
+            triggerHaptic(20);
+            const input = document.getElementById('scan-tiles-file-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function triggerScanGalleryInput() {
+            triggerHaptic(20);
+            const input = document.getElementById('scan-tiles-gallery-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function compressImageForScan(file, maxWidth = 1024, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+                    img.onload = () => {
+                        let targetWidth = img.naturalWidth || img.width;
+                        let targetHeight = img.naturalHeight || img.height;
+                        if (!targetWidth || !targetHeight) {
+                            reject(new Error('Dimensi gambar tidak valid.'));
+                            return;
+                        }
+                        if (targetWidth > maxWidth) {
+                            const ratio = maxWidth / targetWidth;
+                            targetWidth = maxWidth;
+                            targetHeight = Math.round(targetHeight * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetWidth;
+                        canvas.height = targetHeight;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            reject(new Error('Canvas tidak tersedia.'));
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(dataUrl.replace(/^data:image\/jpeg;base64,/, ''));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleScanTilesFileChange(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            closeScanGuideModal();
+
+            const remaining = getScanCooldownRemainingSeconds();
+            if (remaining > 0) {
+                ensureScanCooldownTicker();
+                showScanBanner(SCAN_MESSAGES.COOLDOWN_ACTIVE, 'warning');
+                return;
+            }
+
+            scanTilesState.isScanning = true;
+            clearScanBanner();
+            updateScanTilesButtonUI();
+
+            try {
+                const imageBase64 = await compressImageForScan(file, 1024, 0.8);
+                const payload = {
+                    imageBase64,
+                    roomCode: YDSP_SCAN_ADAPTER.getRoomCode(),
+                    deviceId: YDSP_SCAN_ADAPTER.getDeviceId()
+                };
+
+                const response = await fetch(SCAN_TILES_WORKER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch {
+                    data = null;
+                }
+
+                if (!response.ok) {
+                    const errCode = data && data.error ? data.error : '';
+                    if (errCode === 'TABLE_LIMIT_REACHED') {
+                        showScanBanner(SCAN_MESSAGES.TABLE_LIMIT_REACHED, 'error');
+                    } else if (errCode === 'DEVICE_LIMIT_REACHED') {
+                        showScanBanner(SCAN_MESSAGES.DEVICE_LIMIT_REACHED, 'error');
+                    } else if (errCode === 'COOLDOWN_ACTIVE') {
+                        const retrySec = Number(data && data.retryAfterSeconds) || SCAN_COOLDOWN_SECONDS;
+                        setScanCooldown(retrySec);
+                        showScanBanner(SCAN_MESSAGES.COOLDOWN_ACTIVE, 'warning');
+                    } else {
+                        showScanBanner(SCAN_MESSAGES.SERVER_BUSY, 'error');
+                    }
+                    return;
+                }
+
+                setScanCooldown(
+                    (data && data.quota && Number(data.quota.cooldownSeconds)) || SCAN_COOLDOWN_SECONDS
+                );
+
+                const applied = YDSP_SCAN_ADAPTER.applyScannedHand(data);
+                if (!applied) {
+                    showScanBanner(SCAN_MESSAGES.SERVER_BUSY, 'error');
+                }
+            } catch {
+                showScanBanner(SCAN_MESSAGES.SERVER_BUSY, 'error');
+            } finally {
+                scanTilesState.isScanning = false;
+                updateScanTilesButtonUI();
+            }
+        }
+
+        // Pulihkan ticker cooldown jika halaman/modal dibuka ulang saat jeda masih berjalan
+        ensureScanCooldownTicker();
         
         if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
