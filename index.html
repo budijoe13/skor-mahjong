@@ -1379,48 +1379,59 @@
     <canvas id="confettiCanvas"></canvas>
 
     <!-- Header App -->
-    <header class="w-full bg-mjheader text-white border-b border-emerald-400/15 shadow-md py-3.5 px-4 sticky top-0 z-30 shrink-0">
-        <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2.5 min-w-0">
-                <div class="w-8 h-10 bg-white/95 rounded-lg shadow-sm flex items-center justify-center shrink-0 border-b-2 border-emerald-200">
-                    <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/44-joker-clown.svg" 
-                         alt="發" 
-                         class="w-full h-full object-contain select-none">
+    <header class="w-full bg-mjheader text-white border-b border-emerald-400/15 shadow-md py-2.5 px-4 sticky top-0 z-30 shrink-0">
+        <div class="max-w-lg mx-auto space-y-2">
+            <!-- Baris 1: Identitas & Kontrol Utilitas -->
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-2.5 min-w-0">
+                    <div class="w-8 h-10 bg-white/95 rounded-lg shadow-sm flex items-center justify-center shrink-0 border-b-2 border-emerald-200">
+                        <img src="https://raw.githubusercontent.com/budijoe13/skor-mahjong/main/svg/44-joker-clown.svg" 
+                             alt="發" 
+                             class="w-full h-full object-contain select-none">
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <h1 class="text-base sm:text-lg font-black tracking-wider uppercase truncate">SKOR MAHJONG</h1>
+                        <p class="text-[10px] font-semibold tracking-wide text-white/75 truncate">Sistem Bandung YDSP</p>
+                    </div>
                 </div>
-                <div class="leading-tight min-w-0">
-                    <h1 class="text-base sm:text-lg font-black tracking-wider uppercase whitespace-nowrap">SKOR MAHJONG</h1>
-                    <p class="text-[10px] font-semibold tracking-wide text-white/75">Sistem Bandung YDSP</p>
+
+                <div class="flex items-center space-x-1.5 shrink-0">
+                    <!-- Indikator Screen Wake Lock (Layar Anti-Mati) -->
+                    <button type="button" id="wake-lock-indicator" onclick="handleWakeLockBadgeTap()" title="Layar Anti-Mati Otomatis (Screen Wake Lock)"
+                        class="hidden relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span id="wake-lock-dot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    </button>
+
+                    <!-- Tombol Mute / Kontrol Suara & Getar -->
+                    <button type="button" id="btn-sound-toggle" onclick="toggleSoundMute()" title="Matikan / Nyalakan Efek Suara & Getar"
+                        aria-label="Kontrol Suara dan Getar"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-xs transition active:scale-95">
+                        <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button type="button" onclick="openRulesCheatSheetModal()" title="Panduan Saku Aturan YDSP (Offline)"
+                        aria-label="Panduan Saku Aturan YDSP"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-sm font-black transition active:scale-95">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-                <button type="button" id="room-badge" onclick="openRoomShareModal()" title="Ketuk untuk QR Code & Bagikan Link Room"
-                    class="hidden bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full text-[11px] font-extrabold backdrop-blur-sm border border-white/25 flex items-center space-x-1.5 transition active:scale-95">
+            <!-- Baris 2 (Muncul hanya saat Room Online aktif) -->
+            <button type="button" id="room-badge" onclick="openRoomShareModal()" title="Ketuk untuk QR Code & Bagikan Link Room"
+                class="hidden w-full bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-xl text-xs font-extrabold backdrop-blur-sm border border-emerald-400/30 flex items-center justify-between gap-2 transition active:scale-[0.99]">
+                <div class="flex items-center space-x-2 min-w-0">
                     <span id="room-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                    <span id="header-room-code" class="font-mono tracking-wider text-mjgold">000000</span>
-                    <span id="header-room-role" class="text-[9px] bg-white/20 px-1.5 py-0.2 rounded uppercase">HOST</span>
-                    <i class="fa-solid fa-qrcode text-[11px] text-white/90"></i>
-                </button>
-
-                <!-- Indikator Screen Wake Lock (Layar Anti-Mati) -->
-                <button type="button" id="wake-lock-indicator" onclick="handleWakeLockBadgeTap()" title="Layar Anti-Mati Otomatis (Screen Wake Lock)"
-                    class="hidden relative w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95">
-                    <i class="fa-solid fa-mobile-screen"></i>
-                    <span id="wake-lock-dot" class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                </button>
-
-                <!-- Tombol Mute / Kontrol Suara & Getar -->
-                <button type="button" id="btn-sound-toggle" onclick="toggleSoundMute()" title="Matikan / Nyalakan Efek Suara & Getar"
-                    aria-label="Kontrol Suara dan Getar"
-                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-xs transition active:scale-95">
-                    <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
-                </button>
-
-                <button type="button" onclick="openRulesCheatSheetModal()" title="Panduan Saku Aturan YDSP (Offline)"
-                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-mjtitle flex items-center justify-center text-sm font-black transition active:scale-95">
-                    <i class="fa-solid fa-question"></i>
-                </button>
-            </div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-mjmuted shrink-0">Meja</span>
+                    <span id="header-room-code" class="font-mono text-sm tracking-widest text-mjgold tabular-nums">000000</span>
+                    <span id="header-room-role" class="text-[9px] bg-white/15 text-mjtitle px-1.5 py-0.5 rounded uppercase shrink-0">HOST</span>
+                </div>
+                <div class="flex items-center space-x-1.5 text-[11px] font-bold text-mjtitle shrink-0">
+                    <span>QR &amp; Bagikan</span>
+                    <i class="fa-solid fa-qrcode text-xs text-mjgold"></i>
+                </div>
+            </button>
         </div>
     </header>
 
@@ -4059,12 +4070,12 @@
             indicator.classList.remove('hidden');
             if (isActive) {
                 indicator.title = 'Layar Anti-Mati Aktif (Ketuk untuk mematikan)';
-                indicator.className = 'relative w-8 h-8 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95';
-                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+                indicator.className = 'relative w-9 h-9 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xs transition active:scale-95';
+                if (dot) dot.className = 'absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
             } else {
                 indicator.title = 'Layar Anti-Mati Nonaktif (Ketuk untuk mengaktifkan)';
-                indicator.className = 'relative w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-mjmuted flex items-center justify-center text-xs transition active:scale-95';
-                if (dot) dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-slate-400';
+                indicator.className = 'relative w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-mjmuted flex items-center justify-center text-xs transition active:scale-95';
+                if (dot) dot.className = 'absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-slate-400';
             }
         }
 
